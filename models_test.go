@@ -366,6 +366,14 @@ func TestSettersUpdateModelRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetFieldOverrides", func(t *testing.T) {
+		obj := &UpdateModelRequest{}
+		var fernTestValueFieldOverrides map[string]*ModelModelFieldOverride
+		obj.SetFieldOverrides(fernTestValueFieldOverrides)
+		assert.Equal(t, fernTestValueFieldOverrides, obj.FieldOverrides)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetFields", func(t *testing.T) {
 		obj := &UpdateModelRequest{}
 		var fernTestValueFields []string
@@ -573,6 +581,37 @@ func TestSettersMarkExplicitUpdateModelRequest(t *testing.T) {
 
 		// Act
 		obj.SetEnricher(fernTestValueEnricher)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFieldOverrides_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateModelRequest{}
+		var fernTestValueFieldOverrides map[string]*ModelModelFieldOverride
+
+		// Act
+		obj.SetFieldOverrides(fernTestValueFieldOverrides)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -910,6 +949,14 @@ func TestSettersCreateModelRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetFieldOverrides", func(t *testing.T) {
+		obj := &CreateModelRequest{}
+		var fernTestValueFieldOverrides map[string]*ModelModelFieldOverride
+		obj.SetFieldOverrides(fernTestValueFieldOverrides)
+		assert.Equal(t, fernTestValueFieldOverrides, obj.FieldOverrides)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetFields", func(t *testing.T) {
 		obj := &CreateModelRequest{}
 		var fernTestValueFields []string
@@ -1097,6 +1144,39 @@ func TestGettersCreateModelRequest(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnricher() // Should return zero value
+	})
+
+	t.Run("GetFieldOverrides", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateModelRequest{}
+		var expected map[string]*ModelModelFieldOverride
+		obj.FieldOverrides = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFieldOverrides(), "getter should return the property value")
+	})
+
+	t.Run("GetFieldOverrides_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateModelRequest{}
+		obj.FieldOverrides = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFieldOverrides(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFieldOverrides_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateModelRequest
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFieldOverrides() // Should return zero value
 	})
 
 	t.Run("GetFields", func(t *testing.T) {
@@ -1457,6 +1537,37 @@ func TestSettersMarkExplicitCreateModelRequest(t *testing.T) {
 
 		// Act
 		obj.SetEnricher(fernTestValueEnricher)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFieldOverrides_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateModelRequest{}
+		var fernTestValueFieldOverrides map[string]*ModelModelFieldOverride
+
+		// Act
+		obj.SetFieldOverrides(fernTestValueFieldOverrides)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2236,6 +2347,77 @@ func TestSettersMarkExplicitModelListResponseEnvelope(t *testing.T) {
 
 		// Act
 		obj.SetData(fernTestValueData)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersModelModelFieldOverride(t *testing.T) {
+	t.Run("SetType", func(t *testing.T) {
+		obj := &ModelModelFieldOverride{}
+		var fernTestValueType ModelModelFieldOverrideType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersModelModelFieldOverride(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ModelModelFieldOverride{}
+		var expected ModelModelFieldOverrideType
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ModelModelFieldOverride
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitModelModelFieldOverride(t *testing.T) {
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ModelModelFieldOverride{}
+		var fernTestValueType ModelModelFieldOverrideType
+
+		// Act
+		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5036,6 +5218,39 @@ func TestJSONMarshalingModelListResponseEnvelope(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingModelModelFieldOverride(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ModelModelFieldOverride{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ModelModelFieldOverride
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ModelModelFieldOverride
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ModelModelFieldOverride
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingModelModelFieldRequest(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -5397,6 +5612,22 @@ func TestStringModelListResponseEnvelope(t *testing.T) {
 	})
 }
 
+func TestStringModelModelFieldOverride(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ModelModelFieldOverride{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ModelModelFieldOverride
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringModelModelFieldRequest(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -5541,6 +5772,70 @@ func TestStringRelationTo(t *testing.T) {
 	})
 }
 
+func TestEnumModelModelFieldOverrideType(t *testing.T) {
+	t.Run("NewFromString_string", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("string")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("string"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_number", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("number")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("number"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_boolean", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("boolean")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("boolean"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_datetime", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("datetime")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("datetime"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_array", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("array")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("array"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_object", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("object")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("object"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_binary", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelModelFieldOverrideTypeFromString("binary")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelModelFieldOverrideType("binary"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewModelModelFieldOverrideTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewModelModelFieldOverrideTypeFromString("string")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestExtraPropertiesCreateModelRequest(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -5628,6 +5923,29 @@ func TestExtraPropertiesModelListResponseEnvelope(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ModelListResponseEnvelope
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesModelModelFieldOverride(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ModelModelFieldOverride{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ModelModelFieldOverride
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

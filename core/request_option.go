@@ -70,8 +70,8 @@ func (r *RequestOptions) cloneHeader() http.Header {
 	headers := r.HTTPHeader.Clone()
 	headers.Set("X-Fern-Language", "Go")
 	headers.Set("X-Fern-SDK-Name", "github.com/polytomic/polytomic-go/v25")
-	headers.Set("X-Fern-SDK-Version", "v25.9.13")
-	headers.Set("User-Agent", "github.com/polytomic/polytomic-go/25.9.13")
+	headers.Set("X-Fern-SDK-Version", "v25.9.14")
+	headers.Set("User-Agent", "github.com/polytomic/polytomic-go/25.9.14")
 	return headers
 }
 

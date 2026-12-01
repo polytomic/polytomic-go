@@ -1839,20 +1839,23 @@ func (c *ConnectionResponseEnvelope) String() string {
 }
 
 var (
-	connectionTypeFieldCapabilities           = big.NewInt(1 << 0)
-	connectionTypeFieldConfigurationForm      = big.NewInt(1 << 1)
-	connectionTypeFieldEnvConfig              = big.NewInt(1 << 2)
-	connectionTypeFieldID                     = big.NewInt(1 << 3)
-	connectionTypeFieldInitialConfiguration   = big.NewInt(1 << 4)
-	connectionTypeFieldLogoDarkURL            = big.NewInt(1 << 5)
-	connectionTypeFieldLogoURL                = big.NewInt(1 << 6)
-	connectionTypeFieldName                   = big.NewInt(1 << 7)
-	connectionTypeFieldOauthPrompt            = big.NewInt(1 << 8)
-	connectionTypeFieldSupportsReadOnlyAccess = big.NewInt(1 << 9)
-	connectionTypeFieldUseOauth               = big.NewInt(1 << 10)
+	connectionTypeFieldAliases                = big.NewInt(1 << 0)
+	connectionTypeFieldCapabilities           = big.NewInt(1 << 1)
+	connectionTypeFieldConfigurationForm      = big.NewInt(1 << 2)
+	connectionTypeFieldEnvConfig              = big.NewInt(1 << 3)
+	connectionTypeFieldID                     = big.NewInt(1 << 4)
+	connectionTypeFieldInitialConfiguration   = big.NewInt(1 << 5)
+	connectionTypeFieldLogoDarkURL            = big.NewInt(1 << 6)
+	connectionTypeFieldLogoURL                = big.NewInt(1 << 7)
+	connectionTypeFieldName                   = big.NewInt(1 << 8)
+	connectionTypeFieldOauthPrompt            = big.NewInt(1 << 9)
+	connectionTypeFieldSupportsReadOnlyAccess = big.NewInt(1 << 10)
+	connectionTypeFieldUseOauth               = big.NewInt(1 << 11)
 )
 
 type ConnectionType struct {
+	// Alternate names or search terms used to find this connection type
+	Aliases              []string                       `json:"aliases,omitempty" url:"aliases,omitempty"`
 	Capabilities         *BackendConnectionCapabilities `json:"capabilities" url:"capabilities"`
 	ConfigurationForm    *ConnectionForm                `json:"configurationForm,omitempty" url:"configurationForm,omitempty"`
 	EnvConfig            map[string]any                 `json:"envConfig,omitempty" url:"envConfig,omitempty"`
@@ -1871,6 +1874,13 @@ type ConnectionType struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *ConnectionType) GetAliases() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Aliases
 }
 
 func (c *ConnectionType) GetCapabilities() *BackendConnectionCapabilities {
@@ -1962,6 +1972,13 @@ func (c *ConnectionType) require(field *big.Int) {
 		c.explicitFields = big.NewInt(0)
 	}
 	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetAliases sets the Aliases field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionType) SetAliases(aliases []string) {
+	c.Aliases = aliases
+	c.require(connectionTypeFieldAliases)
 }
 
 // SetCapabilities sets the Capabilities field and marks it as non-optional;

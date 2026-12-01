@@ -132,6 +132,14 @@ func TestSettersGetIdentityResponseSchema(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetIsSupport", func(t *testing.T) {
+		obj := &GetIdentityResponseSchema{}
+		var fernTestValueIsSupport *bool
+		obj.SetIsSupport(fernTestValueIsSupport)
+		assert.Equal(t, fernTestValueIsSupport, obj.IsSupport)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetIsSystem", func(t *testing.T) {
 		obj := &GetIdentityResponseSchema{}
 		var fernTestValueIsSystem *bool
@@ -338,6 +346,39 @@ func TestGettersGetIdentityResponseSchema(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIsPartner() // Should return zero value
+	})
+
+	t.Run("GetIsSupport", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetIdentityResponseSchema{}
+		var expected *bool
+		obj.IsSupport = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIsSupport(), "getter should return the property value")
+	})
+
+	t.Run("GetIsSupport_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetIdentityResponseSchema{}
+		obj.IsSupport = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetIsSupport(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetIsSupport_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetIdentityResponseSchema
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIsSupport() // Should return zero value
 	})
 
 	t.Run("GetIsSystem", func(t *testing.T) {
@@ -640,6 +681,37 @@ func TestSettersMarkExplicitGetIdentityResponseSchema(t *testing.T) {
 
 		// Act
 		obj.SetIsPartner(fernTestValueIsPartner)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIsSupport_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetIdentityResponseSchema{}
+		var fernTestValueIsSupport *bool
+
+		// Act
+		obj.SetIsSupport(fernTestValueIsSupport)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1849,6 +1921,14 @@ func TestSettersIdentityCredentialSchema(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSupportAccess", func(t *testing.T) {
+		obj := &IdentityCredentialSchema{}
+		var fernTestValueSupportAccess *IdentityCredentialSupportAccessSchema
+		obj.SetSupportAccess(fernTestValueSupportAccess)
+		assert.Equal(t, fernTestValueSupportAccess, obj.SupportAccess)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersIdentityCredentialSchema(t *testing.T) {
@@ -2083,6 +2163,39 @@ func TestGettersIdentityCredentialSchema(t *testing.T) {
 		_ = obj.GetOauthResource() // Should return zero value
 	})
 
+	t.Run("GetSupportAccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSchema{}
+		var expected *IdentityCredentialSupportAccessSchema
+		obj.SupportAccess = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSupportAccess(), "getter should return the property value")
+	})
+
+	t.Run("GetSupportAccess_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSchema{}
+		obj.SupportAccess = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSupportAccess(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSupportAccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IdentityCredentialSchema
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSupportAccess() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitIdentityCredentialSchema(t *testing.T) {
@@ -2280,6 +2393,190 @@ func TestSettersMarkExplicitIdentityCredentialSchema(t *testing.T) {
 
 		// Act
 		obj.SetOauthResource(fernTestValueOauthResource)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSupportAccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSchema{}
+		var fernTestValueSupportAccess *IdentityCredentialSupportAccessSchema
+
+		// Act
+		obj.SetSupportAccess(fernTestValueSupportAccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersIdentityCredentialSupportAccessSchema(t *testing.T) {
+	t.Run("SetRequestID", func(t *testing.T) {
+		obj := &IdentityCredentialSupportAccessSchema{}
+		var fernTestValueRequestID *string
+		obj.SetRequestID(fernTestValueRequestID)
+		assert.Equal(t, fernTestValueRequestID, obj.RequestID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSupportUserID", func(t *testing.T) {
+		obj := &IdentityCredentialSupportAccessSchema{}
+		var fernTestValueSupportUserID *string
+		obj.SetSupportUserID(fernTestValueSupportUserID)
+		assert.Equal(t, fernTestValueSupportUserID, obj.SupportUserID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersIdentityCredentialSupportAccessSchema(t *testing.T) {
+	t.Run("GetRequestID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+		var expected *string
+		obj.RequestID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRequestID(), "getter should return the property value")
+	})
+
+	t.Run("GetRequestID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+		obj.RequestID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRequestID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRequestID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IdentityCredentialSupportAccessSchema
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequestID() // Should return zero value
+	})
+
+	t.Run("GetSupportUserID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+		var expected *string
+		obj.SupportUserID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSupportUserID(), "getter should return the property value")
+	})
+
+	t.Run("GetSupportUserID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+		obj.SupportUserID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSupportUserID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSupportUserID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IdentityCredentialSupportAccessSchema
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSupportUserID() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitIdentityCredentialSupportAccessSchema(t *testing.T) {
+	t.Run("SetRequestID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+		var fernTestValueRequestID *string
+
+		// Act
+		obj.SetRequestID(fernTestValueRequestID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSupportUserID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+		var fernTestValueSupportUserID *string
+
+		// Act
+		obj.SetSupportUserID(fernTestValueSupportUserID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2536,6 +2833,39 @@ func TestJSONMarshalingIdentityCredentialSchema(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingIdentityCredentialSupportAccessSchema(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IdentityCredentialSupportAccessSchema{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled IdentityCredentialSupportAccessSchema
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj IdentityCredentialSupportAccessSchema
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj IdentityCredentialSupportAccessSchema
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestStringGetIdentityResponseEnvelope(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -2643,6 +2973,22 @@ func TestStringIdentityCredentialSchema(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *IdentityCredentialSchema
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringIdentityCredentialSupportAccessSchema(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &IdentityCredentialSupportAccessSchema{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IdentityCredentialSupportAccessSchema
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -2804,6 +3150,29 @@ func TestExtraPropertiesIdentityCredentialSchema(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *IdentityCredentialSchema
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesIdentityCredentialSupportAccessSchema(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &IdentityCredentialSupportAccessSchema{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IdentityCredentialSupportAccessSchema
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

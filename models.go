@@ -247,15 +247,16 @@ var (
 	updateModelRequestFieldConfiguration    = big.NewInt(1 << 2)
 	updateModelRequestFieldConnectionID     = big.NewInt(1 << 3)
 	updateModelRequestFieldEnricher         = big.NewInt(1 << 4)
-	updateModelRequestFieldFields           = big.NewInt(1 << 5)
-	updateModelRequestFieldIdentifier       = big.NewInt(1 << 6)
-	updateModelRequestFieldLabels           = big.NewInt(1 << 7)
-	updateModelRequestFieldName             = big.NewInt(1 << 8)
-	updateModelRequestFieldOrganizationID   = big.NewInt(1 << 9)
-	updateModelRequestFieldPolicies         = big.NewInt(1 << 10)
-	updateModelRequestFieldRefresh          = big.NewInt(1 << 11)
-	updateModelRequestFieldRelations        = big.NewInt(1 << 12)
-	updateModelRequestFieldTrackingColumns  = big.NewInt(1 << 13)
+	updateModelRequestFieldFieldOverrides   = big.NewInt(1 << 5)
+	updateModelRequestFieldFields           = big.NewInt(1 << 6)
+	updateModelRequestFieldIdentifier       = big.NewInt(1 << 7)
+	updateModelRequestFieldLabels           = big.NewInt(1 << 8)
+	updateModelRequestFieldName             = big.NewInt(1 << 9)
+	updateModelRequestFieldOrganizationID   = big.NewInt(1 << 10)
+	updateModelRequestFieldPolicies         = big.NewInt(1 << 11)
+	updateModelRequestFieldRefresh          = big.NewInt(1 << 12)
+	updateModelRequestFieldRelations        = big.NewInt(1 << 13)
+	updateModelRequestFieldTrackingColumns  = big.NewInt(1 << 14)
 )
 
 type UpdateModelRequest struct {
@@ -269,6 +270,8 @@ type UpdateModelRequest struct {
 	ConnectionID string `json:"connection_id" url:"-"`
 	// Enrichment to apply to the model
 	Enricher *Enrichment `json:"enricher,omitempty" url:"-"`
+	// Type updates keyed by exact source field name, for models that support type selection. Applies only to detected source fields and does not publish them. Omitted entries retain their current types; an empty or omitted map leaves all types unchanged.
+	FieldOverrides map[string]*ModelModelFieldOverride `json:"field_overrides,omitempty" url:"-"`
 	// Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 	Fields []string `json:"fields,omitempty" url:"-"`
 	// Source field name of the model's unique identifier
@@ -332,6 +335,13 @@ func (u *UpdateModelRequest) SetConnectionID(connectionID string) {
 func (u *UpdateModelRequest) SetEnricher(enricher *Enrichment) {
 	u.Enricher = enricher
 	u.require(updateModelRequestFieldEnricher)
+}
+
+// SetFieldOverrides sets the FieldOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateModelRequest) SetFieldOverrides(fieldOverrides map[string]*ModelModelFieldOverride) {
+	u.FieldOverrides = fieldOverrides
+	u.require(updateModelRequestFieldFieldOverrides)
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -423,14 +433,15 @@ var (
 	createModelRequestFieldConfiguration    = big.NewInt(1 << 1)
 	createModelRequestFieldConnectionID     = big.NewInt(1 << 2)
 	createModelRequestFieldEnricher         = big.NewInt(1 << 3)
-	createModelRequestFieldFields           = big.NewInt(1 << 4)
-	createModelRequestFieldIdentifier       = big.NewInt(1 << 5)
-	createModelRequestFieldLabels           = big.NewInt(1 << 6)
-	createModelRequestFieldName             = big.NewInt(1 << 7)
-	createModelRequestFieldOrganizationID   = big.NewInt(1 << 8)
-	createModelRequestFieldPolicies         = big.NewInt(1 << 9)
-	createModelRequestFieldRelations        = big.NewInt(1 << 10)
-	createModelRequestFieldTrackingColumns  = big.NewInt(1 << 11)
+	createModelRequestFieldFieldOverrides   = big.NewInt(1 << 4)
+	createModelRequestFieldFields           = big.NewInt(1 << 5)
+	createModelRequestFieldIdentifier       = big.NewInt(1 << 6)
+	createModelRequestFieldLabels           = big.NewInt(1 << 7)
+	createModelRequestFieldName             = big.NewInt(1 << 8)
+	createModelRequestFieldOrganizationID   = big.NewInt(1 << 9)
+	createModelRequestFieldPolicies         = big.NewInt(1 << 10)
+	createModelRequestFieldRelations        = big.NewInt(1 << 11)
+	createModelRequestFieldTrackingColumns  = big.NewInt(1 << 12)
 )
 
 type CreateModelRequest struct {
@@ -442,6 +453,8 @@ type CreateModelRequest struct {
 	ConnectionID string `json:"connection_id" url:"connection_id"`
 	// Enrichment to apply to the model
 	Enricher *Enrichment `json:"enricher,omitempty" url:"enricher,omitempty"`
+	// Type updates keyed by exact source field name, for models that support type selection. Applies only to detected source fields and does not publish them. Omitted entries retain their current types; an empty or omitted map leaves all types unchanged.
+	FieldOverrides map[string]*ModelModelFieldOverride `json:"field_overrides,omitempty" url:"field_overrides,omitempty"`
 	// Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 	Fields []string `json:"fields,omitempty" url:"fields,omitempty"`
 	// Source field name of the model's unique identifier
@@ -492,6 +505,13 @@ func (c *CreateModelRequest) GetEnricher() *Enrichment {
 		return nil
 	}
 	return c.Enricher
+}
+
+func (c *CreateModelRequest) GetFieldOverrides() map[string]*ModelModelFieldOverride {
+	if c == nil {
+		return nil
+	}
+	return c.FieldOverrides
 }
 
 func (c *CreateModelRequest) GetFields() []string {
@@ -590,6 +610,13 @@ func (c *CreateModelRequest) SetConnectionID(connectionID string) {
 func (c *CreateModelRequest) SetEnricher(enricher *Enrichment) {
 	c.Enricher = enricher
 	c.require(createModelRequestFieldEnricher)
+}
+
+// SetFieldOverrides sets the FieldOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateModelRequest) SetFieldOverrides(fieldOverrides map[string]*ModelModelFieldOverride) {
+	c.FieldOverrides = fieldOverrides
+	c.require(createModelRequestFieldFieldOverrides)
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -1019,6 +1046,129 @@ func (m *ModelListResponseEnvelope) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", m)
+}
+
+var (
+	modelModelFieldOverrideFieldType = big.NewInt(1 << 0)
+)
+
+type ModelModelFieldOverride struct {
+	// Effective field type
+	Type ModelModelFieldOverrideType `json:"type" url:"type"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *ModelModelFieldOverride) GetType() ModelModelFieldOverrideType {
+	if m == nil {
+		return ""
+	}
+	return m.Type
+}
+
+func (m *ModelModelFieldOverride) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *ModelModelFieldOverride) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelModelFieldOverride) SetType(type_ ModelModelFieldOverrideType) {
+	m.Type = type_
+	m.require(modelModelFieldOverrideFieldType)
+}
+
+func (m *ModelModelFieldOverride) UnmarshalJSON(data []byte) error {
+	type unmarshaler ModelModelFieldOverride
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = ModelModelFieldOverride(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *ModelModelFieldOverride) MarshalJSON() ([]byte, error) {
+	type embed ModelModelFieldOverride
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *ModelModelFieldOverride) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+// Effective field type
+type ModelModelFieldOverrideType string
+
+const (
+	ModelModelFieldOverrideTypeString   ModelModelFieldOverrideType = "string"
+	ModelModelFieldOverrideTypeNumber   ModelModelFieldOverrideType = "number"
+	ModelModelFieldOverrideTypeBoolean  ModelModelFieldOverrideType = "boolean"
+	ModelModelFieldOverrideTypeDatetime ModelModelFieldOverrideType = "datetime"
+	ModelModelFieldOverrideTypeArray    ModelModelFieldOverrideType = "array"
+	ModelModelFieldOverrideTypeObject   ModelModelFieldOverrideType = "object"
+	ModelModelFieldOverrideTypeBinary   ModelModelFieldOverrideType = "binary"
+)
+
+func NewModelModelFieldOverrideTypeFromString(s string) (ModelModelFieldOverrideType, error) {
+	switch s {
+	case "string":
+		return ModelModelFieldOverrideTypeString, nil
+	case "number":
+		return ModelModelFieldOverrideTypeNumber, nil
+	case "boolean":
+		return ModelModelFieldOverrideTypeBoolean, nil
+	case "datetime":
+		return ModelModelFieldOverrideTypeDatetime, nil
+	case "array":
+		return ModelModelFieldOverrideTypeArray, nil
+	case "object":
+		return ModelModelFieldOverrideTypeObject, nil
+	case "binary":
+		return ModelModelFieldOverrideTypeBinary, nil
+	}
+	var t ModelModelFieldOverrideType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m ModelModelFieldOverrideType) Ptr() *ModelModelFieldOverrideType {
+	return &m
 }
 
 var (

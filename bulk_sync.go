@@ -3648,21 +3648,24 @@ func (i IngestionStatusLevel) Ptr() *IngestionStatusLevel {
 
 var (
 	schemaConfigurationFieldDataCutoffTimestamp = big.NewInt(1 << 0)
-	schemaConfigurationFieldDisableDataCutoff   = big.NewInt(1 << 1)
-	schemaConfigurationFieldEnabled             = big.NewInt(1 << 2)
-	schemaConfigurationFieldExcludedFields      = big.NewInt(1 << 3)
-	schemaConfigurationFieldFields              = big.NewInt(1 << 4)
-	schemaConfigurationFieldFilters             = big.NewInt(1 << 5)
-	schemaConfigurationFieldHistoryEnabled      = big.NewInt(1 << 6)
-	schemaConfigurationFieldID                  = big.NewInt(1 << 7)
-	schemaConfigurationFieldPartitionKey        = big.NewInt(1 << 8)
-	schemaConfigurationFieldTrackingField       = big.NewInt(1 << 9)
-	schemaConfigurationFieldUserOutputName      = big.NewInt(1 << 10)
+	schemaConfigurationFieldDeletePropagation   = big.NewInt(1 << 1)
+	schemaConfigurationFieldDisableDataCutoff   = big.NewInt(1 << 2)
+	schemaConfigurationFieldEnabled             = big.NewInt(1 << 3)
+	schemaConfigurationFieldExcludedFields      = big.NewInt(1 << 4)
+	schemaConfigurationFieldFields              = big.NewInt(1 << 5)
+	schemaConfigurationFieldFilters             = big.NewInt(1 << 6)
+	schemaConfigurationFieldHistoryEnabled      = big.NewInt(1 << 7)
+	schemaConfigurationFieldID                  = big.NewInt(1 << 8)
+	schemaConfigurationFieldPartitionKey        = big.NewInt(1 << 9)
+	schemaConfigurationFieldTrackingField       = big.NewInt(1 << 10)
+	schemaConfigurationFieldUserOutputName      = big.NewInt(1 << 11)
 )
 
 type SchemaConfiguration struct {
 	// Per-schema cutoff; source records older than this are excluded
 	DataCutoffTimestamp *time.Time `json:"data_cutoff_timestamp,omitempty" url:"data_cutoff_timestamp,omitempty"`
+	// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
+	DeletePropagation *SchemaConfigurationDeletePropagation `json:"delete_propagation,omitempty" url:"delete_propagation,omitempty"`
 	// Whether data cutoff is disabled for this schema
 	DisableDataCutoff *bool `json:"disable_data_cutoff,omitempty" url:"disable_data_cutoff,omitempty"`
 	// Whether the schema is enabled for syncing
@@ -3696,6 +3699,13 @@ func (s *SchemaConfiguration) GetDataCutoffTimestamp() *time.Time {
 		return nil
 	}
 	return s.DataCutoffTimestamp
+}
+
+func (s *SchemaConfiguration) GetDeletePropagation() *SchemaConfigurationDeletePropagation {
+	if s == nil {
+		return nil
+	}
+	return s.DeletePropagation
 }
 
 func (s *SchemaConfiguration) GetDisableDataCutoff() *bool {
@@ -3787,6 +3797,13 @@ func (s *SchemaConfiguration) require(field *big.Int) {
 func (s *SchemaConfiguration) SetDataCutoffTimestamp(dataCutoffTimestamp *time.Time) {
 	s.DataCutoffTimestamp = dataCutoffTimestamp
 	s.require(schemaConfigurationFieldDataCutoffTimestamp)
+}
+
+// SetDeletePropagation sets the DeletePropagation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SchemaConfiguration) SetDeletePropagation(deletePropagation *SchemaConfigurationDeletePropagation) {
+	s.DeletePropagation = deletePropagation
+	s.require(schemaConfigurationFieldDeletePropagation)
 }
 
 // SetDisableDataCutoff sets the DisableDataCutoff field and marks it as non-optional;
@@ -3907,6 +3924,32 @@ func (s *SchemaConfiguration) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
+type SchemaConfigurationDeletePropagation string
+
+const (
+	SchemaConfigurationDeletePropagationInherit SchemaConfigurationDeletePropagation = "inherit"
+	SchemaConfigurationDeletePropagationSoft    SchemaConfigurationDeletePropagation = "soft"
+	SchemaConfigurationDeletePropagationHard    SchemaConfigurationDeletePropagation = "hard"
+)
+
+func NewSchemaConfigurationDeletePropagationFromString(s string) (SchemaConfigurationDeletePropagation, error) {
+	switch s {
+	case "inherit":
+		return SchemaConfigurationDeletePropagationInherit, nil
+	case "soft":
+		return SchemaConfigurationDeletePropagationSoft, nil
+	case "hard":
+		return SchemaConfigurationDeletePropagationHard, nil
+	}
+	var t SchemaConfigurationDeletePropagation
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SchemaConfigurationDeletePropagation) Ptr() *SchemaConfigurationDeletePropagation {
+	return &s
 }
 
 type SchemaConfigurationFieldsItem struct {

@@ -2490,6 +2490,14 @@ func TestSettersBulkSchema(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDeletePropagation", func(t *testing.T) {
+		obj := &BulkSchema{}
+		var fernTestValueDeletePropagation *BulkSchemaDeletePropagation
+		obj.SetDeletePropagation(fernTestValueDeletePropagation)
+		assert.Equal(t, fernTestValueDeletePropagation, obj.DeletePropagation)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinationHistoryOutputName", func(t *testing.T) {
 		obj := &BulkSchema{}
 		var fernTestValueDestinationHistoryOutputName *string
@@ -2620,6 +2628,39 @@ func TestGettersBulkSchema(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDataCutoffTimestamp() // Should return zero value
+	})
+
+	t.Run("GetDeletePropagation", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkSchema{}
+		var expected *BulkSchemaDeletePropagation
+		obj.DeletePropagation = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeletePropagation(), "getter should return the property value")
+	})
+
+	t.Run("GetDeletePropagation_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkSchema{}
+		obj.DeletePropagation = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeletePropagation(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeletePropagation_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BulkSchema
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeletePropagation() // Should return zero value
 	})
 
 	t.Run("GetDestinationHistoryOutputName", func(t *testing.T) {
@@ -3029,6 +3070,37 @@ func TestSettersMarkExplicitBulkSchema(t *testing.T) {
 
 		// Act
 		obj.SetDataCutoffTimestamp(fernTestValueDataCutoffTimestamp)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeletePropagation_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkSchema{}
+		var fernTestValueDeletePropagation *BulkSchemaDeletePropagation
+
+		// Act
+		obj.SetDeletePropagation(fernTestValueDeletePropagation)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3516,6 +3588,14 @@ func TestSettersBulkSchemaListItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDeletePropagation", func(t *testing.T) {
+		obj := &BulkSchemaListItem{}
+		var fernTestValueDeletePropagation *BulkSchemaListItemDeletePropagation
+		obj.SetDeletePropagation(fernTestValueDeletePropagation)
+		assert.Equal(t, fernTestValueDeletePropagation, obj.DeletePropagation)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinationHistoryOutputName", func(t *testing.T) {
 		obj := &BulkSchemaListItem{}
 		var fernTestValueDestinationHistoryOutputName *string
@@ -3622,6 +3702,39 @@ func TestGettersBulkSchemaListItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDataCutoffTimestamp() // Should return zero value
+	})
+
+	t.Run("GetDeletePropagation", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkSchemaListItem{}
+		var expected *BulkSchemaListItemDeletePropagation
+		obj.DeletePropagation = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeletePropagation(), "getter should return the property value")
+	})
+
+	t.Run("GetDeletePropagation_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkSchemaListItem{}
+		obj.DeletePropagation = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeletePropagation(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeletePropagation_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BulkSchemaListItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeletePropagation() // Should return zero value
 	})
 
 	t.Run("GetDestinationHistoryOutputName", func(t *testing.T) {
@@ -3932,6 +4045,37 @@ func TestSettersMarkExplicitBulkSchemaListItem(t *testing.T) {
 
 		// Act
 		obj.SetDataCutoffTimestamp(fernTestValueDataCutoffTimestamp)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeletePropagation_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkSchemaListItem{}
+		var fernTestValueDeletePropagation *BulkSchemaListItemDeletePropagation
+
+		// Act
+		obj.SetDeletePropagation(fernTestValueDeletePropagation)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -51373,6 +51517,14 @@ func TestSettersSchemaField(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetBlocksIncrementalRead", func(t *testing.T) {
+		obj := &SchemaField{}
+		var fernTestValueBlocksIncrementalRead *bool
+		obj.SetBlocksIncrementalRead(fernTestValueBlocksIncrementalRead)
+		assert.Equal(t, fernTestValueBlocksIncrementalRead, obj.BlocksIncrementalRead)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetID", func(t *testing.T) {
 		obj := &SchemaField{}
 		var fernTestValueID *string
@@ -51394,6 +51546,14 @@ func TestSettersSchemaField(t *testing.T) {
 		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetNonIncrementalReason", func(t *testing.T) {
+		obj := &SchemaField{}
+		var fernTestValueNonIncrementalReason *string
+		obj.SetNonIncrementalReason(fernTestValueNonIncrementalReason)
+		assert.Equal(t, fernTestValueNonIncrementalReason, obj.NonIncrementalReason)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -51497,6 +51657,39 @@ func TestGettersSchemaField(t *testing.T) {
 		_ = obj.GetAssociation() // Should return zero value
 	})
 
+	t.Run("GetBlocksIncrementalRead", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SchemaField{}
+		var expected *bool
+		obj.BlocksIncrementalRead = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBlocksIncrementalRead(), "getter should return the property value")
+	})
+
+	t.Run("GetBlocksIncrementalRead_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SchemaField{}
+		obj.BlocksIncrementalRead = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBlocksIncrementalRead(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBlocksIncrementalRead_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SchemaField
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBlocksIncrementalRead() // Should return zero value
+	})
+
 	t.Run("GetID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -51594,6 +51787,39 @@ func TestGettersSchemaField(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetNonIncrementalReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SchemaField{}
+		var expected *string
+		obj.NonIncrementalReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNonIncrementalReason(), "getter should return the property value")
+	})
+
+	t.Run("GetNonIncrementalReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SchemaField{}
+		obj.NonIncrementalReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNonIncrementalReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNonIncrementalReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SchemaField
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNonIncrementalReason() // Should return zero value
 	})
 
 	t.Run("GetPath", func(t *testing.T) {
@@ -51894,6 +52120,37 @@ func TestSettersMarkExplicitSchemaField(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetBlocksIncrementalRead_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SchemaField{}
+		var fernTestValueBlocksIncrementalRead *bool
+
+		// Act
+		obj.SetBlocksIncrementalRead(fernTestValueBlocksIncrementalRead)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -51964,6 +52221,37 @@ func TestSettersMarkExplicitSchemaField(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNonIncrementalReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SchemaField{}
+		var fernTestValueNonIncrementalReason *string
+
+		// Act
+		obj.SetNonIncrementalReason(fernTestValueNonIncrementalReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -53330,6 +53618,14 @@ func TestSettersSyncDestinationProperties(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetReportsMirrorOperationCounts", func(t *testing.T) {
+		obj := &SyncDestinationProperties{}
+		var fernTestValueReportsMirrorOperationCounts *bool
+		obj.SetReportsMirrorOperationCounts(fernTestValueReportsMirrorOperationCounts)
+		assert.Equal(t, fernTestValueReportsMirrorOperationCounts, obj.ReportsMirrorOperationCounts)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRequiresConfiguration", func(t *testing.T) {
 		obj := &SyncDestinationProperties{}
 		var fernTestValueRequiresConfiguration *bool
@@ -53609,6 +53905,39 @@ func TestGettersSyncDestinationProperties(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPrimaryMetadataObject() // Should return zero value
+	})
+
+	t.Run("GetReportsMirrorOperationCounts", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SyncDestinationProperties{}
+		var expected *bool
+		obj.ReportsMirrorOperationCounts = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReportsMirrorOperationCounts(), "getter should return the property value")
+	})
+
+	t.Run("GetReportsMirrorOperationCounts_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SyncDestinationProperties{}
+		obj.ReportsMirrorOperationCounts = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReportsMirrorOperationCounts(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReportsMirrorOperationCounts_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SyncDestinationProperties
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReportsMirrorOperationCounts() // Should return zero value
 	})
 
 	t.Run("GetRequiresConfiguration", func(t *testing.T) {
@@ -54107,6 +54436,37 @@ func TestSettersMarkExplicitSyncDestinationProperties(t *testing.T) {
 
 		// Act
 		obj.SetPrimaryMetadataObject(fernTestValuePrimaryMetadataObject)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetReportsMirrorOperationCounts_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SyncDestinationProperties{}
+		var fernTestValueReportsMirrorOperationCounts *bool
+
+		// Act
+		obj.SetReportsMirrorOperationCounts(fernTestValueReportsMirrorOperationCounts)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -67792,6 +68152,42 @@ func TestEnumBulkScheduleSyncMode(t *testing.T) {
 	})
 }
 
+func TestEnumBulkSchemaDeletePropagation(t *testing.T) {
+	t.Run("NewFromString_inherit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBulkSchemaDeletePropagationFromString("inherit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BulkSchemaDeletePropagation("inherit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_soft", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBulkSchemaDeletePropagationFromString("soft")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BulkSchemaDeletePropagation("soft"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hard", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBulkSchemaDeletePropagationFromString("hard")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BulkSchemaDeletePropagation("hard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewBulkSchemaDeletePropagationFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewBulkSchemaDeletePropagationFromString("inherit")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumBulkSchemaExecutionStatus(t *testing.T) {
 	t.Run("NewFromString_created", func(t *testing.T) {
 		t.Parallel()
@@ -67863,6 +68259,42 @@ func TestEnumBulkSchemaExecutionStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewBulkSchemaExecutionStatusFromString("created")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumBulkSchemaListItemDeletePropagation(t *testing.T) {
+	t.Run("NewFromString_inherit", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBulkSchemaListItemDeletePropagationFromString("inherit")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BulkSchemaListItemDeletePropagation("inherit"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_soft", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBulkSchemaListItemDeletePropagationFromString("soft")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BulkSchemaListItemDeletePropagation("soft"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hard", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewBulkSchemaListItemDeletePropagationFromString("hard")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, BulkSchemaListItemDeletePropagation("hard"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewBulkSchemaListItemDeletePropagationFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewBulkSchemaListItemDeletePropagationFromString("inherit")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

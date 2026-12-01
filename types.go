@@ -1212,23 +1212,26 @@ func (b BulkScheduleSyncMode) Ptr() *BulkScheduleSyncMode {
 
 var (
 	bulkSchemaFieldDataCutoffTimestamp          = big.NewInt(1 << 0)
-	bulkSchemaFieldDestinationHistoryOutputName = big.NewInt(1 << 1)
-	bulkSchemaFieldDisableDataCutoff            = big.NewInt(1 << 2)
-	bulkSchemaFieldEnabled                      = big.NewInt(1 << 3)
-	bulkSchemaFieldExcludedFields               = big.NewInt(1 << 4)
-	bulkSchemaFieldFields                       = big.NewInt(1 << 5)
-	bulkSchemaFieldFilters                      = big.NewInt(1 << 6)
-	bulkSchemaFieldHistoryEnabled               = big.NewInt(1 << 7)
-	bulkSchemaFieldID                           = big.NewInt(1 << 8)
-	bulkSchemaFieldOutputName                   = big.NewInt(1 << 9)
-	bulkSchemaFieldPartitionKey                 = big.NewInt(1 << 10)
-	bulkSchemaFieldTrackingField                = big.NewInt(1 << 11)
-	bulkSchemaFieldUserOutputName               = big.NewInt(1 << 12)
+	bulkSchemaFieldDeletePropagation            = big.NewInt(1 << 1)
+	bulkSchemaFieldDestinationHistoryOutputName = big.NewInt(1 << 2)
+	bulkSchemaFieldDisableDataCutoff            = big.NewInt(1 << 3)
+	bulkSchemaFieldEnabled                      = big.NewInt(1 << 4)
+	bulkSchemaFieldExcludedFields               = big.NewInt(1 << 5)
+	bulkSchemaFieldFields                       = big.NewInt(1 << 6)
+	bulkSchemaFieldFilters                      = big.NewInt(1 << 7)
+	bulkSchemaFieldHistoryEnabled               = big.NewInt(1 << 8)
+	bulkSchemaFieldID                           = big.NewInt(1 << 9)
+	bulkSchemaFieldOutputName                   = big.NewInt(1 << 10)
+	bulkSchemaFieldPartitionKey                 = big.NewInt(1 << 11)
+	bulkSchemaFieldTrackingField                = big.NewInt(1 << 12)
+	bulkSchemaFieldUserOutputName               = big.NewInt(1 << 13)
 )
 
 type BulkSchema struct {
 	// Records older than this timestamp are excluded from sync runs.
 	DataCutoffTimestamp *time.Time `json:"data_cutoff_timestamp,omitempty" url:"data_cutoff_timestamp,omitempty"`
+	// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Always present in responses; when patching, omit it to keep the current value or send inherit to reset it.
+	DeletePropagation *BulkSchemaDeletePropagation `json:"delete_propagation,omitempty" url:"delete_propagation,omitempty"`
 	// Name of the companion history table. Present only when history is enabled on a destination that supports it. This value is computed and ignored on input.
 	DestinationHistoryOutputName *string `json:"destination_history_output_name,omitempty" url:"destination_history_output_name,omitempty"`
 	// When true, the sync ignores any configured data_cutoff_timestamp for this schema.
@@ -1266,6 +1269,13 @@ func (b *BulkSchema) GetDataCutoffTimestamp() *time.Time {
 		return nil
 	}
 	return b.DataCutoffTimestamp
+}
+
+func (b *BulkSchema) GetDeletePropagation() *BulkSchemaDeletePropagation {
+	if b == nil {
+		return nil
+	}
+	return b.DeletePropagation
 }
 
 func (b *BulkSchema) GetDestinationHistoryOutputName() *string {
@@ -1371,6 +1381,13 @@ func (b *BulkSchema) require(field *big.Int) {
 func (b *BulkSchema) SetDataCutoffTimestamp(dataCutoffTimestamp *time.Time) {
 	b.DataCutoffTimestamp = dataCutoffTimestamp
 	b.require(bulkSchemaFieldDataCutoffTimestamp)
+}
+
+// SetDeletePropagation sets the DeletePropagation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSchema) SetDeletePropagation(deletePropagation *BulkSchemaDeletePropagation) {
+	b.DeletePropagation = deletePropagation
+	b.require(bulkSchemaFieldDeletePropagation)
 }
 
 // SetDestinationHistoryOutputName sets the DestinationHistoryOutputName field and marks it as non-optional;
@@ -1507,6 +1524,32 @@ func (b *BulkSchema) String() string {
 	return fmt.Sprintf("%#v", b)
 }
 
+// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Always present in responses; when patching, omit it to keep the current value or send inherit to reset it.
+type BulkSchemaDeletePropagation string
+
+const (
+	BulkSchemaDeletePropagationInherit BulkSchemaDeletePropagation = "inherit"
+	BulkSchemaDeletePropagationSoft    BulkSchemaDeletePropagation = "soft"
+	BulkSchemaDeletePropagationHard    BulkSchemaDeletePropagation = "hard"
+)
+
+func NewBulkSchemaDeletePropagationFromString(s string) (BulkSchemaDeletePropagation, error) {
+	switch s {
+	case "inherit":
+		return BulkSchemaDeletePropagationInherit, nil
+	case "soft":
+		return BulkSchemaDeletePropagationSoft, nil
+	case "hard":
+		return BulkSchemaDeletePropagationHard, nil
+	}
+	var t BulkSchemaDeletePropagation
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSchemaDeletePropagation) Ptr() *BulkSchemaDeletePropagation {
+	return &b
+}
+
 var (
 	bulkSchemaEnvelopeFieldData = big.NewInt(1 << 0)
 )
@@ -1637,20 +1680,23 @@ func (b BulkSchemaExecutionStatus) Ptr() *BulkSchemaExecutionStatus {
 
 var (
 	bulkSchemaListItemFieldDataCutoffTimestamp          = big.NewInt(1 << 0)
-	bulkSchemaListItemFieldDestinationHistoryOutputName = big.NewInt(1 << 1)
-	bulkSchemaListItemFieldDisableDataCutoff            = big.NewInt(1 << 2)
-	bulkSchemaListItemFieldEnabled                      = big.NewInt(1 << 3)
-	bulkSchemaListItemFieldHistoryEnabled               = big.NewInt(1 << 4)
-	bulkSchemaListItemFieldID                           = big.NewInt(1 << 5)
-	bulkSchemaListItemFieldOutputName                   = big.NewInt(1 << 6)
-	bulkSchemaListItemFieldPartitionKey                 = big.NewInt(1 << 7)
-	bulkSchemaListItemFieldTrackingField                = big.NewInt(1 << 8)
-	bulkSchemaListItemFieldUserOutputName               = big.NewInt(1 << 9)
+	bulkSchemaListItemFieldDeletePropagation            = big.NewInt(1 << 1)
+	bulkSchemaListItemFieldDestinationHistoryOutputName = big.NewInt(1 << 2)
+	bulkSchemaListItemFieldDisableDataCutoff            = big.NewInt(1 << 3)
+	bulkSchemaListItemFieldEnabled                      = big.NewInt(1 << 4)
+	bulkSchemaListItemFieldHistoryEnabled               = big.NewInt(1 << 5)
+	bulkSchemaListItemFieldID                           = big.NewInt(1 << 6)
+	bulkSchemaListItemFieldOutputName                   = big.NewInt(1 << 7)
+	bulkSchemaListItemFieldPartitionKey                 = big.NewInt(1 << 8)
+	bulkSchemaListItemFieldTrackingField                = big.NewInt(1 << 9)
+	bulkSchemaListItemFieldUserOutputName               = big.NewInt(1 << 10)
 )
 
 type BulkSchemaListItem struct {
 	// Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
 	DataCutoffTimestamp *time.Time `json:"data_cutoff_timestamp,omitempty" url:"data_cutoff_timestamp,omitempty"`
+	// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them
+	DeletePropagation *BulkSchemaListItemDeletePropagation `json:"delete_propagation,omitempty" url:"delete_propagation,omitempty"`
 	// Name of the companion history table. Present only when history is enabled on a destination that supports it.
 	DestinationHistoryOutputName *string `json:"destination_history_output_name,omitempty" url:"destination_history_output_name,omitempty"`
 	// When true, the sync ignores any configured data_cutoff_timestamp and syncs the full history of this schema.
@@ -1682,6 +1728,13 @@ func (b *BulkSchemaListItem) GetDataCutoffTimestamp() *time.Time {
 		return nil
 	}
 	return b.DataCutoffTimestamp
+}
+
+func (b *BulkSchemaListItem) GetDeletePropagation() *BulkSchemaListItemDeletePropagation {
+	if b == nil {
+		return nil
+	}
+	return b.DeletePropagation
 }
 
 func (b *BulkSchemaListItem) GetDestinationHistoryOutputName() *string {
@@ -1766,6 +1819,13 @@ func (b *BulkSchemaListItem) require(field *big.Int) {
 func (b *BulkSchemaListItem) SetDataCutoffTimestamp(dataCutoffTimestamp *time.Time) {
 	b.DataCutoffTimestamp = dataCutoffTimestamp
 	b.require(bulkSchemaListItemFieldDataCutoffTimestamp)
+}
+
+// SetDeletePropagation sets the DeletePropagation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSchemaListItem) SetDeletePropagation(deletePropagation *BulkSchemaListItemDeletePropagation) {
+	b.DeletePropagation = deletePropagation
+	b.require(bulkSchemaListItemFieldDeletePropagation)
 }
 
 // SetDestinationHistoryOutputName sets the DestinationHistoryOutputName field and marks it as non-optional;
@@ -1879,6 +1939,32 @@ func (b *BulkSchemaListItem) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", b)
+}
+
+// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them
+type BulkSchemaListItemDeletePropagation string
+
+const (
+	BulkSchemaListItemDeletePropagationInherit BulkSchemaListItemDeletePropagation = "inherit"
+	BulkSchemaListItemDeletePropagationSoft    BulkSchemaListItemDeletePropagation = "soft"
+	BulkSchemaListItemDeletePropagationHard    BulkSchemaListItemDeletePropagation = "hard"
+)
+
+func NewBulkSchemaListItemDeletePropagationFromString(s string) (BulkSchemaListItemDeletePropagation, error) {
+	switch s {
+	case "inherit":
+		return BulkSchemaListItemDeletePropagationInherit, nil
+	case "soft":
+		return BulkSchemaListItemDeletePropagationSoft, nil
+	case "hard":
+		return BulkSchemaListItemDeletePropagationHard, nil
+	}
+	var t BulkSchemaListItemDeletePropagation
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSchemaListItemDeletePropagation) Ptr() *BulkSchemaListItemDeletePropagation {
+	return &b
 }
 
 // Controls which source objects a schedule syncs. Check `capabilities.supports_selective_modes` in [Get bulk sync source](/api-reference/bulk-sync/get-source) to determine whether your source supports selective modes.
@@ -24255,29 +24341,35 @@ func (s *SchemaAssociation) String() string {
 }
 
 var (
-	schemaFieldFieldAssociation        = big.NewInt(1 << 0)
-	schemaFieldFieldID                 = big.NewInt(1 << 1)
-	schemaFieldFieldIsPrimaryKey       = big.NewInt(1 << 2)
-	schemaFieldFieldName               = big.NewInt(1 << 3)
-	schemaFieldFieldPath               = big.NewInt(1 << 4)
-	schemaFieldFieldPrimaryKeyOverride = big.NewInt(1 << 5)
-	schemaFieldFieldRemoteType         = big.NewInt(1 << 6)
-	schemaFieldFieldSourcePrimaryKey   = big.NewInt(1 << 7)
-	schemaFieldFieldType               = big.NewInt(1 << 8)
-	schemaFieldFieldTypeSpec           = big.NewInt(1 << 9)
-	schemaFieldFieldUserManaged        = big.NewInt(1 << 10)
-	schemaFieldFieldValues             = big.NewInt(1 << 11)
+	schemaFieldFieldAssociation           = big.NewInt(1 << 0)
+	schemaFieldFieldBlocksIncrementalRead = big.NewInt(1 << 1)
+	schemaFieldFieldID                    = big.NewInt(1 << 2)
+	schemaFieldFieldIsPrimaryKey          = big.NewInt(1 << 3)
+	schemaFieldFieldName                  = big.NewInt(1 << 4)
+	schemaFieldFieldNonIncrementalReason  = big.NewInt(1 << 5)
+	schemaFieldFieldPath                  = big.NewInt(1 << 6)
+	schemaFieldFieldPrimaryKeyOverride    = big.NewInt(1 << 7)
+	schemaFieldFieldRemoteType            = big.NewInt(1 << 8)
+	schemaFieldFieldSourcePrimaryKey      = big.NewInt(1 << 9)
+	schemaFieldFieldType                  = big.NewInt(1 << 10)
+	schemaFieldFieldTypeSpec              = big.NewInt(1 << 11)
+	schemaFieldFieldUserManaged           = big.NewInt(1 << 12)
+	schemaFieldFieldValues                = big.NewInt(1 << 13)
 )
 
 type SchemaField struct {
 	// Reference this field holds to records in other schemas
 	Association *SchemaAssociation `json:"association,omitempty" url:"association,omitempty"`
+	// Whether including this field can prevent an otherwise incremental bulk read. Available on source schema detail when Polytomic can assess the field. A false value does not guarantee that a specific bulk sync reads incrementally.
+	BlocksIncrementalRead *bool `json:"blocks_incremental_read,omitempty" url:"blocks_incremental_read,omitempty"`
 	// Schema field ID
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
 	// Whether this field is part of the schema's primary key, including any user override
 	IsPrimaryKey *bool `json:"is_primary_key,omitempty" url:"is_primary_key,omitempty"`
 	// Display name of the field
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Human-readable explanation when the field blocks incremental reads and the source provides a reason
+	NonIncrementalReason *string `json:"non_incremental_reason,omitempty" url:"non_incremental_reason,omitempty"`
 	// JSONPath used to extract the field from each source record; only meaningful for document-style backends
 	Path *string `json:"path,omitempty" url:"path,omitempty"`
 	// The user-set primary key status for this field, which takes precedence over source_primary_key; omitted when no override is set
@@ -24309,6 +24401,13 @@ func (s *SchemaField) GetAssociation() *SchemaAssociation {
 	return s.Association
 }
 
+func (s *SchemaField) GetBlocksIncrementalRead() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.BlocksIncrementalRead
+}
+
 func (s *SchemaField) GetID() *string {
 	if s == nil {
 		return nil
@@ -24328,6 +24427,13 @@ func (s *SchemaField) GetName() *string {
 		return nil
 	}
 	return s.Name
+}
+
+func (s *SchemaField) GetNonIncrementalReason() *string {
+	if s == nil {
+		return nil
+	}
+	return s.NonIncrementalReason
 }
 
 func (s *SchemaField) GetPath() *string {
@@ -24407,6 +24513,13 @@ func (s *SchemaField) SetAssociation(association *SchemaAssociation) {
 	s.require(schemaFieldFieldAssociation)
 }
 
+// SetBlocksIncrementalRead sets the BlocksIncrementalRead field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SchemaField) SetBlocksIncrementalRead(blocksIncrementalRead *bool) {
+	s.BlocksIncrementalRead = blocksIncrementalRead
+	s.require(schemaFieldFieldBlocksIncrementalRead)
+}
+
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SchemaField) SetID(id *string) {
@@ -24426,6 +24539,13 @@ func (s *SchemaField) SetIsPrimaryKey(isPrimaryKey *bool) {
 func (s *SchemaField) SetName(name *string) {
 	s.Name = name
 	s.require(schemaFieldFieldName)
+}
+
+// SetNonIncrementalReason sets the NonIncrementalReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SchemaField) SetNonIncrementalReason(nonIncrementalReason *string) {
+	s.NonIncrementalReason = nonIncrementalReason
+	s.require(schemaFieldFieldNonIncrementalReason)
 }
 
 // SetPath sets the Path field and marks it as non-optional;
@@ -25045,16 +25165,17 @@ var (
 	syncDestinationPropertiesFieldNewTargetLabel                = big.NewInt(1 << 3)
 	syncDestinationPropertiesFieldOptionalTargetMappings        = big.NewInt(1 << 4)
 	syncDestinationPropertiesFieldPrimaryMetadataObject         = big.NewInt(1 << 5)
-	syncDestinationPropertiesFieldRequiresConfiguration         = big.NewInt(1 << 6)
-	syncDestinationPropertiesFieldSupportsFieldCreation         = big.NewInt(1 << 7)
-	syncDestinationPropertiesFieldSupportsFieldEncryption       = big.NewInt(1 << 8)
-	syncDestinationPropertiesFieldSupportsFieldTypeSelection    = big.NewInt(1 << 9)
-	syncDestinationPropertiesFieldSupportsFilterValueFields     = big.NewInt(1 << 10)
-	syncDestinationPropertiesFieldSupportsIdentityFieldCreation = big.NewInt(1 << 11)
-	syncDestinationPropertiesFieldSupportsMultipleIdentities    = big.NewInt(1 << 12)
-	syncDestinationPropertiesFieldSupportsTargetFilters         = big.NewInt(1 << 13)
-	syncDestinationPropertiesFieldTargetCreator                 = big.NewInt(1 << 14)
-	syncDestinationPropertiesFieldUseFieldNamesAsLabels         = big.NewInt(1 << 15)
+	syncDestinationPropertiesFieldReportsMirrorOperationCounts  = big.NewInt(1 << 6)
+	syncDestinationPropertiesFieldRequiresConfiguration         = big.NewInt(1 << 7)
+	syncDestinationPropertiesFieldSupportsFieldCreation         = big.NewInt(1 << 8)
+	syncDestinationPropertiesFieldSupportsFieldEncryption       = big.NewInt(1 << 9)
+	syncDestinationPropertiesFieldSupportsFieldTypeSelection    = big.NewInt(1 << 10)
+	syncDestinationPropertiesFieldSupportsFilterValueFields     = big.NewInt(1 << 11)
+	syncDestinationPropertiesFieldSupportsIdentityFieldCreation = big.NewInt(1 << 12)
+	syncDestinationPropertiesFieldSupportsMultipleIdentities    = big.NewInt(1 << 13)
+	syncDestinationPropertiesFieldSupportsTargetFilters         = big.NewInt(1 << 14)
+	syncDestinationPropertiesFieldTargetCreator                 = big.NewInt(1 << 15)
+	syncDestinationPropertiesFieldUseFieldNamesAsLabels         = big.NewInt(1 << 16)
 )
 
 type SyncDestinationProperties struct {
@@ -25070,6 +25191,8 @@ type SyncDestinationProperties struct {
 	OptionalTargetMappings *bool `json:"optional_target_mappings,omitempty" url:"optional_target_mappings,omitempty"`
 	// For destinations with multiple metadata dictionaries, identifies which dictionary new custom properties should be added to
 	PrimaryMetadataObject *string `json:"primary_metadata_object,omitempty" url:"primary_metadata_object,omitempty"`
+	// True if Mirror executions report added and removed membership counts
+	ReportsMirrorOperationCounts *bool `json:"reports_mirror_operation_counts,omitempty" url:"reports_mirror_operation_counts,omitempty"`
 	// True if the destination requires target-level configuration before a sync can run
 	RequiresConfiguration *bool `json:"requires_configuration,omitempty" url:"requires_configuration,omitempty"`
 	// True if a sync may create new fields on this target as part of mapping
@@ -25138,6 +25261,13 @@ func (s *SyncDestinationProperties) GetPrimaryMetadataObject() *string {
 		return nil
 	}
 	return s.PrimaryMetadataObject
+}
+
+func (s *SyncDestinationProperties) GetReportsMirrorOperationCounts() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ReportsMirrorOperationCounts
 }
 
 func (s *SyncDestinationProperties) GetRequiresConfiguration() *bool {
@@ -25264,6 +25394,13 @@ func (s *SyncDestinationProperties) SetOptionalTargetMappings(optionalTargetMapp
 func (s *SyncDestinationProperties) SetPrimaryMetadataObject(primaryMetadataObject *string) {
 	s.PrimaryMetadataObject = primaryMetadataObject
 	s.require(syncDestinationPropertiesFieldPrimaryMetadataObject)
+}
+
+// SetReportsMirrorOperationCounts sets the ReportsMirrorOperationCounts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SyncDestinationProperties) SetReportsMirrorOperationCounts(reportsMirrorOperationCounts *bool) {
+	s.ReportsMirrorOperationCounts = reportsMirrorOperationCounts
+	s.require(syncDestinationPropertiesFieldReportsMirrorOperationCounts)
 }
 
 // SetRequiresConfiguration sets the RequiresConfiguration field and marks it as non-optional;

@@ -100,11 +100,12 @@ var (
 	getIdentityResponseSchemaFieldID               = big.NewInt(1 << 2)
 	getIdentityResponseSchemaFieldIsOrganization   = big.NewInt(1 << 3)
 	getIdentityResponseSchemaFieldIsPartner        = big.NewInt(1 << 4)
-	getIdentityResponseSchemaFieldIsSystem         = big.NewInt(1 << 5)
-	getIdentityResponseSchemaFieldIsUser           = big.NewInt(1 << 6)
-	getIdentityResponseSchemaFieldOrganizationID   = big.NewInt(1 << 7)
-	getIdentityResponseSchemaFieldOrganizationName = big.NewInt(1 << 8)
-	getIdentityResponseSchemaFieldRole             = big.NewInt(1 << 9)
+	getIdentityResponseSchemaFieldIsSupport        = big.NewInt(1 << 5)
+	getIdentityResponseSchemaFieldIsSystem         = big.NewInt(1 << 6)
+	getIdentityResponseSchemaFieldIsUser           = big.NewInt(1 << 7)
+	getIdentityResponseSchemaFieldOrganizationID   = big.NewInt(1 << 8)
+	getIdentityResponseSchemaFieldOrganizationName = big.NewInt(1 << 9)
+	getIdentityResponseSchemaFieldRole             = big.NewInt(1 << 10)
 )
 
 type GetIdentityResponseSchema struct {
@@ -118,6 +119,8 @@ type GetIdentityResponseSchema struct {
 	IsOrganization *bool `json:"is_organization,omitempty" url:"is_organization,omitempty"`
 	// Whether the caller is using a partner key
 	IsPartner *bool `json:"is_partner,omitempty" url:"is_partner,omitempty"`
+	// Whether the caller holds temporary support access to this customer
+	IsSupport *bool `json:"is_support,omitempty" url:"is_support,omitempty"`
 	// Whether the caller is a system actor
 	IsSystem *bool `json:"is_system,omitempty" url:"is_system,omitempty"`
 	// Whether the caller is a user
@@ -169,6 +172,13 @@ func (g *GetIdentityResponseSchema) GetIsPartner() *bool {
 		return nil
 	}
 	return g.IsPartner
+}
+
+func (g *GetIdentityResponseSchema) GetIsSupport() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.IsSupport
 }
 
 func (g *GetIdentityResponseSchema) GetIsSystem() *bool {
@@ -253,6 +263,13 @@ func (g *GetIdentityResponseSchema) SetIsOrganization(isOrganization *bool) {
 func (g *GetIdentityResponseSchema) SetIsPartner(isPartner *bool) {
 	g.IsPartner = isPartner
 	g.require(getIdentityResponseSchemaFieldIsPartner)
+}
+
+// SetIsSupport sets the IsSupport field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetIdentityResponseSchema) SetIsSupport(isSupport *bool) {
+	g.IsSupport = isSupport
+	g.require(getIdentityResponseSchemaFieldIsSupport)
 }
 
 // SetIsSystem sets the IsSystem field and marks it as non-optional;
@@ -833,6 +850,7 @@ var (
 	identityCredentialSchemaFieldMode          = big.NewInt(1 << 4)
 	identityCredentialSchemaFieldOauthClientID = big.NewInt(1 << 5)
 	identityCredentialSchemaFieldOauthResource = big.NewInt(1 << 6)
+	identityCredentialSchemaFieldSupportAccess = big.NewInt(1 << 7)
 )
 
 type IdentityCredentialSchema struct {
@@ -850,6 +868,8 @@ type IdentityCredentialSchema struct {
 	OauthClientID *string `json:"oauth_client_id,omitempty" url:"oauth_client_id,omitempty"`
 	// Protected resource URL this OAuth-issued credential is bound to
 	OauthResource *string `json:"oauth_resource,omitempty" url:"oauth_resource,omitempty"`
+	// Authoritative request and support principal for temporary support access
+	SupportAccess *IdentityCredentialSupportAccessSchema `json:"support_access,omitempty" url:"support_access,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -905,6 +925,13 @@ func (i *IdentityCredentialSchema) GetOauthResource() *string {
 		return nil
 	}
 	return i.OauthResource
+}
+
+func (i *IdentityCredentialSchema) GetSupportAccess() *IdentityCredentialSupportAccessSchema {
+	if i == nil {
+		return nil
+	}
+	return i.SupportAccess
 }
 
 func (i *IdentityCredentialSchema) GetExtraProperties() map[string]interface{} {
@@ -970,6 +997,13 @@ func (i *IdentityCredentialSchema) SetOauthResource(oauthResource *string) {
 	i.require(identityCredentialSchemaFieldOauthResource)
 }
 
+// SetSupportAccess sets the SupportAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityCredentialSchema) SetSupportAccess(supportAccess *IdentityCredentialSupportAccessSchema) {
+	i.SupportAccess = supportAccess
+	i.require(identityCredentialSchemaFieldSupportAccess)
+}
+
 func (i *IdentityCredentialSchema) UnmarshalJSON(data []byte) error {
 	type embed IdentityCredentialSchema
 	var unmarshaler = struct {
@@ -1006,6 +1040,108 @@ func (i *IdentityCredentialSchema) MarshalJSON() ([]byte, error) {
 }
 
 func (i *IdentityCredentialSchema) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	identityCredentialSupportAccessSchemaFieldRequestID     = big.NewInt(1 << 0)
+	identityCredentialSupportAccessSchemaFieldSupportUserID = big.NewInt(1 << 1)
+)
+
+type IdentityCredentialSupportAccessSchema struct {
+	// Approved support access request ID
+	RequestID *string `json:"request_id,omitempty" url:"request_id,omitempty"`
+	// Active support user backing this grant
+	SupportUserID *string `json:"support_user_id,omitempty" url:"support_user_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *IdentityCredentialSupportAccessSchema) GetRequestID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.RequestID
+}
+
+func (i *IdentityCredentialSupportAccessSchema) GetSupportUserID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SupportUserID
+}
+
+func (i *IdentityCredentialSupportAccessSchema) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *IdentityCredentialSupportAccessSchema) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetRequestID sets the RequestID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityCredentialSupportAccessSchema) SetRequestID(requestID *string) {
+	i.RequestID = requestID
+	i.require(identityCredentialSupportAccessSchemaFieldRequestID)
+}
+
+// SetSupportUserID sets the SupportUserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IdentityCredentialSupportAccessSchema) SetSupportUserID(supportUserID *string) {
+	i.SupportUserID = supportUserID
+	i.require(identityCredentialSupportAccessSchemaFieldSupportUserID)
+}
+
+func (i *IdentityCredentialSupportAccessSchema) UnmarshalJSON(data []byte) error {
+	type unmarshaler IdentityCredentialSupportAccessSchema
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = IdentityCredentialSupportAccessSchema(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *IdentityCredentialSupportAccessSchema) MarshalJSON() ([]byte, error) {
+	type embed IdentityCredentialSupportAccessSchema
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *IdentityCredentialSupportAccessSchema) String() string {
 	if i == nil {
 		return "<nil>"
 	}

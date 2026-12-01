@@ -4,6 +4,7 @@ package bulksync
 
 import (
 	json "encoding/json"
+	fmt "fmt"
 	v25 "github.com/polytomic/polytomic-go/v25"
 	internal "github.com/polytomic/polytomic-go/v25/internal"
 	big "math/big"
@@ -85,20 +86,23 @@ func (u *UpdateBulkSyncSchemasRequest) MarshalJSON() ([]byte, error) {
 
 var (
 	updateBulkSchemaFieldDataCutoffTimestamp = big.NewInt(1 << 0)
-	updateBulkSchemaFieldDisableDataCutoff   = big.NewInt(1 << 1)
-	updateBulkSchemaFieldEnabled             = big.NewInt(1 << 2)
-	updateBulkSchemaFieldExcludedFields      = big.NewInt(1 << 3)
-	updateBulkSchemaFieldFields              = big.NewInt(1 << 4)
-	updateBulkSchemaFieldFilters             = big.NewInt(1 << 5)
-	updateBulkSchemaFieldHistoryEnabled      = big.NewInt(1 << 6)
-	updateBulkSchemaFieldPartitionKey        = big.NewInt(1 << 7)
-	updateBulkSchemaFieldTrackingField       = big.NewInt(1 << 8)
-	updateBulkSchemaFieldUserOutputName      = big.NewInt(1 << 9)
+	updateBulkSchemaFieldDeletePropagation   = big.NewInt(1 << 1)
+	updateBulkSchemaFieldDisableDataCutoff   = big.NewInt(1 << 2)
+	updateBulkSchemaFieldEnabled             = big.NewInt(1 << 3)
+	updateBulkSchemaFieldExcludedFields      = big.NewInt(1 << 4)
+	updateBulkSchemaFieldFields              = big.NewInt(1 << 5)
+	updateBulkSchemaFieldFilters             = big.NewInt(1 << 6)
+	updateBulkSchemaFieldHistoryEnabled      = big.NewInt(1 << 7)
+	updateBulkSchemaFieldPartitionKey        = big.NewInt(1 << 8)
+	updateBulkSchemaFieldTrackingField       = big.NewInt(1 << 9)
+	updateBulkSchemaFieldUserOutputName      = big.NewInt(1 << 10)
 )
 
 type UpdateBulkSchema struct {
 	// Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
 	DataCutoffTimestamp *time.Time `json:"data_cutoff_timestamp,omitempty" url:"-"`
+	// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
+	DeletePropagation *UpdateBulkSchemaDeletePropagation `json:"delete_propagation,omitempty" url:"-"`
 	// When true, the sync ignores any configured data_cutoff_timestamp for this schema.
 	DisableDataCutoff *bool `json:"disable_data_cutoff,omitempty" url:"-"`
 	// Whether this schema is included in sync runs
@@ -134,6 +138,13 @@ func (u *UpdateBulkSchema) require(field *big.Int) {
 func (u *UpdateBulkSchema) SetDataCutoffTimestamp(dataCutoffTimestamp *time.Time) {
 	u.DataCutoffTimestamp = dataCutoffTimestamp
 	u.require(updateBulkSchemaFieldDataCutoffTimestamp)
+}
+
+// SetDeletePropagation sets the DeletePropagation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBulkSchema) SetDeletePropagation(deletePropagation *UpdateBulkSchemaDeletePropagation) {
+	u.DeletePropagation = deletePropagation
+	u.require(updateBulkSchemaFieldDeletePropagation)
 }
 
 // SetDisableDataCutoff sets the DisableDataCutoff field and marks it as non-optional;
@@ -220,4 +231,30 @@ func (u *UpdateBulkSchema) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+// Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
+type UpdateBulkSchemaDeletePropagation string
+
+const (
+	UpdateBulkSchemaDeletePropagationInherit UpdateBulkSchemaDeletePropagation = "inherit"
+	UpdateBulkSchemaDeletePropagationSoft    UpdateBulkSchemaDeletePropagation = "soft"
+	UpdateBulkSchemaDeletePropagationHard    UpdateBulkSchemaDeletePropagation = "hard"
+)
+
+func NewUpdateBulkSchemaDeletePropagationFromString(s string) (UpdateBulkSchemaDeletePropagation, error) {
+	switch s {
+	case "inherit":
+		return UpdateBulkSchemaDeletePropagationInherit, nil
+	case "soft":
+		return UpdateBulkSchemaDeletePropagationSoft, nil
+	case "hard":
+		return UpdateBulkSchemaDeletePropagationHard, nil
+	}
+	var t UpdateBulkSchemaDeletePropagation
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateBulkSchemaDeletePropagation) Ptr() *UpdateBulkSchemaDeletePropagation {
+	return &u
 }

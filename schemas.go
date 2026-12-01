@@ -278,17 +278,23 @@ func (b *BulkSyncSourceSchemaEnvelope) String() string {
 
 var (
 	bulkSyncSourceStatusFieldCacheStatus         = big.NewInt(1 << 0)
-	bulkSyncSourceStatusFieldLastRefreshFinished = big.NewInt(1 << 1)
-	bulkSyncSourceStatusFieldLastRefreshStarted  = big.NewInt(1 << 2)
+	bulkSyncSourceStatusFieldErrors              = big.NewInt(1 << 1)
+	bulkSyncSourceStatusFieldLastRefreshFinished = big.NewInt(1 << 2)
+	bulkSyncSourceStatusFieldLastRefreshStarted  = big.NewInt(1 << 3)
+	bulkSyncSourceStatusFieldSchemaErrors        = big.NewInt(1 << 4)
 )
 
 type BulkSyncSourceStatus struct {
 	// State of the connection schema cache: uninitialized, initializing, cached, refreshing or errors
 	CacheStatus *string `json:"cache_status,omitempty" url:"cache_status,omitempty"`
+	// Connection-wide errors from the most recently completed schema refresh, retained while a new refresh is in progress. Omitted when empty.
+	Errors []string `json:"errors,omitempty" url:"errors,omitempty"`
 	// When the most recent schema refresh finished
 	LastRefreshFinished *time.Time `json:"last_refresh_finished,omitempty" url:"last_refresh_finished,omitempty"`
 	// When the most recent schema refresh started
 	LastRefreshStarted *time.Time `json:"last_refresh_started,omitempty" url:"last_refresh_started,omitempty"`
+	// Errors for individual schemas from the most recently completed schema refresh, identified by schema_id and retained while a new refresh is in progress. Omitted when empty.
+	SchemaErrors []*SchemaSchemaError `json:"schema_errors,omitempty" url:"schema_errors,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -304,6 +310,13 @@ func (b *BulkSyncSourceStatus) GetCacheStatus() *string {
 	return b.CacheStatus
 }
 
+func (b *BulkSyncSourceStatus) GetErrors() []string {
+	if b == nil {
+		return nil
+	}
+	return b.Errors
+}
+
 func (b *BulkSyncSourceStatus) GetLastRefreshFinished() *time.Time {
 	if b == nil {
 		return nil
@@ -316,6 +329,13 @@ func (b *BulkSyncSourceStatus) GetLastRefreshStarted() *time.Time {
 		return nil
 	}
 	return b.LastRefreshStarted
+}
+
+func (b *BulkSyncSourceStatus) GetSchemaErrors() []*SchemaSchemaError {
+	if b == nil {
+		return nil
+	}
+	return b.SchemaErrors
 }
 
 func (b *BulkSyncSourceStatus) GetExtraProperties() map[string]interface{} {
@@ -339,6 +359,13 @@ func (b *BulkSyncSourceStatus) SetCacheStatus(cacheStatus *string) {
 	b.require(bulkSyncSourceStatusFieldCacheStatus)
 }
 
+// SetErrors sets the Errors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSyncSourceStatus) SetErrors(errors []string) {
+	b.Errors = errors
+	b.require(bulkSyncSourceStatusFieldErrors)
+}
+
 // SetLastRefreshFinished sets the LastRefreshFinished field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (b *BulkSyncSourceStatus) SetLastRefreshFinished(lastRefreshFinished *time.Time) {
@@ -351,6 +378,13 @@ func (b *BulkSyncSourceStatus) SetLastRefreshFinished(lastRefreshFinished *time.
 func (b *BulkSyncSourceStatus) SetLastRefreshStarted(lastRefreshStarted *time.Time) {
 	b.LastRefreshStarted = lastRefreshStarted
 	b.require(bulkSyncSourceStatusFieldLastRefreshStarted)
+}
+
+// SetSchemaErrors sets the SchemaErrors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSyncSourceStatus) SetSchemaErrors(schemaErrors []*SchemaSchemaError) {
+	b.SchemaErrors = schemaErrors
+	b.require(bulkSyncSourceStatusFieldSchemaErrors)
 }
 
 func (b *BulkSyncSourceStatus) UnmarshalJSON(data []byte) error {
@@ -750,6 +784,106 @@ func (s *SchemaRecordsResponseEnvelope) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SchemaRecordsResponseEnvelope) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	schemaSchemaErrorFieldError    = big.NewInt(1 << 0)
+	schemaSchemaErrorFieldSchemaID = big.NewInt(1 << 1)
+)
+
+type SchemaSchemaError struct {
+	Error    *string `json:"error,omitempty" url:"error,omitempty"`
+	SchemaID *string `json:"schema_id,omitempty" url:"schema_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SchemaSchemaError) GetError() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Error
+}
+
+func (s *SchemaSchemaError) GetSchemaID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SchemaID
+}
+
+func (s *SchemaSchemaError) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SchemaSchemaError) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SchemaSchemaError) SetError(error_ *string) {
+	s.Error = error_
+	s.require(schemaSchemaErrorFieldError)
+}
+
+// SetSchemaID sets the SchemaID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SchemaSchemaError) SetSchemaID(schemaID *string) {
+	s.SchemaID = schemaID
+	s.require(schemaSchemaErrorFieldSchemaID)
+}
+
+func (s *SchemaSchemaError) UnmarshalJSON(data []byte) error {
+	type unmarshaler SchemaSchemaError
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SchemaSchemaError(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SchemaSchemaError) MarshalJSON() ([]byte, error) {
+	type embed SchemaSchemaError
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SchemaSchemaError) String() string {
 	if s == nil {
 		return "<nil>"
 	}

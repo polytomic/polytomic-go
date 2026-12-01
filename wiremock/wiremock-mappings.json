@@ -354,7 +354,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"capabilities\": {\n      \"supports_namespaces\": true,\n      \"supports_selective_modes\": true,\n      \"supports_tracking_fields\": true\n    },\n    \"configuration\": {\n      \"key\": \"value\"\n    },\n    \"schemas\": [\n      {\n        \"fields\": [\n          {\n            \"id\": \"email\",\n            \"is_primary_key\": true,\n            \"name\": \"Email\",\n            \"primary_key_override\": true,\n            \"remote_type\": \"varchar(255)\",\n            \"source_primary_key\": false\n          }\n        ],\n        \"id\": \"contact\",\n        \"name\": \"Contact\"\n      }\n    ]\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"capabilities\": {\n      \"supports_namespaces\": true,\n      \"supports_selective_modes\": true,\n      \"supports_tracking_fields\": true\n    },\n    \"configuration\": {\n      \"key\": \"value\"\n    },\n    \"schemas\": [\n      {\n        \"fields\": [\n          {\n            \"blocks_incremental_read\": true,\n            \"id\": \"email\",\n            \"is_primary_key\": true,\n            \"name\": \"Email\",\n            \"non_incremental_reason\": \"Formula depends on the current date or time\",\n            \"primary_key_override\": true,\n            \"remote_type\": \"varchar(255)\",\n            \"source_primary_key\": false\n          }\n        ],\n        \"id\": \"contact\",\n        \"name\": \"Contact\"\n      }\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -421,7 +421,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"capabilities\": {\n        \"destination\": true,\n        \"enrichment\": false,\n        \"logging\": false,\n        \"orchestration\": false,\n        \"source\": true\n      },\n      \"envConfig\": {\n        \"key\": \"value\"\n      },\n      \"id\": \"postgresql\",\n      \"initialConfiguration\": {\n        \"key\": \"value\"\n      },\n      \"logo_dark_url\": \"https://connect-assets.polytomic.com/logos/dark/postgresql.svg\",\n      \"logo_url\": \"https://connect-assets.polytomic.com/logos/postgresql.svg\",\n      \"name\": \"PostgreSQL\",\n      \"supports_read_only_access\": true,\n      \"use_oauth\": true\n    }\n  ]\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"aliases\": [\n        \"aliases\"\n      ],\n      \"capabilities\": {\n        \"destination\": true,\n        \"enrichment\": false,\n        \"logging\": false,\n        \"orchestration\": false,\n        \"source\": true\n      },\n      \"envConfig\": {\n        \"key\": \"value\"\n      },\n      \"id\": \"postgresql\",\n      \"initialConfiguration\": {\n        \"key\": \"value\"\n      },\n      \"logo_dark_url\": \"https://connect-assets.polytomic.com/logos/dark/postgresql.svg\",\n      \"logo_url\": \"https://connect-assets.polytomic.com/logos/postgresql.svg\",\n      \"name\": \"PostgreSQL\",\n      \"supports_read_only_access\": true,\n      \"use_oauth\": true\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1036,7 +1036,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"association\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"reference_to\": [\n        \"reference_to\"\n      ],\n      \"referenced_field\": \"referenced_field\"\n    },\n    \"id\": \"email\",\n    \"is_primary_key\": true,\n    \"name\": \"Email\",\n    \"path\": \"path\",\n    \"primary_key_override\": true,\n    \"remote_type\": \"varchar(255)\",\n    \"source_primary_key\": false,\n    \"type\": \"unknown\",\n    \"type_spec\": {\n      \"key\": \"value\"\n    },\n    \"user_managed\": true,\n    \"values\": [\n      {}\n    ]\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"association\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"reference_to\": [\n        \"reference_to\"\n      ],\n      \"referenced_field\": \"referenced_field\"\n    },\n    \"blocks_incremental_read\": true,\n    \"id\": \"email\",\n    \"is_primary_key\": true,\n    \"name\": \"Email\",\n    \"non_incremental_reason\": \"Formula depends on the current date or time\",\n    \"path\": \"path\",\n    \"primary_key_override\": true,\n    \"remote_type\": \"varchar(255)\",\n    \"source_primary_key\": false,\n    \"type\": \"unknown\",\n    \"type_spec\": {\n      \"key\": \"value\"\n    },\n    \"user_managed\": true,\n    \"values\": [\n      {}\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1186,7 +1186,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"cache_status\": \"cached\",\n    \"last_refresh_finished\": \"2023-04-25T12:00:00Z\",\n    \"last_refresh_started\": \"2023-04-25T12:00:00Z\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"cache_status\": \"cached\",\n    \"errors\": [\n      \"errors\"\n    ],\n    \"last_refresh_finished\": \"2023-04-25T12:00:00Z\",\n    \"last_refresh_started\": \"2023-04-25T12:00:00Z\",\n    \"schema_errors\": [\n      {}\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1225,7 +1225,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"fields\": [\n      {\n        \"id\": \"email\",\n        \"is_primary_key\": true,\n        \"name\": \"Email\",\n        \"primary_key_override\": true,\n        \"remote_type\": \"varchar(255)\",\n        \"source_primary_key\": false\n      }\n    ],\n    \"id\": \"contact\",\n    \"name\": \"Contact\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"fields\": [\n      {\n        \"blocks_incremental_read\": true,\n        \"id\": \"email\",\n        \"is_primary_key\": true,\n        \"name\": \"Email\",\n        \"non_incremental_reason\": \"Formula depends on the current date or time\",\n        \"primary_key_override\": true,\n        \"remote_type\": \"varchar(255)\",\n        \"source_primary_key\": false\n      }\n    ],\n    \"id\": \"contact\",\n    \"name\": \"Contact\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2616,7 +2616,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"credential\": {\n      \"api_key_profile\": {\n        \"capabilities\": {\n          \"query\": {\n            \"connection_ids\": [\n              \"248df4b7-aa70-47b8-a036-33ac447e668d\"\n            ]\n          },\n          \"schemas\": {\n            \"connection_ids\": [\n              \"248df4b7-aa70-47b8-a036-33ac447e668d\"\n            ]\n          }\n        },\n        \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n        \"kind\": \"scoped_data\",\n        \"name\": \"Sales ops agent\"\n      },\n      \"expires_at\": \"2024-01-15T09:30:00Z\",\n      \"harbor\": {\n        \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n        \"name\": \"Sales ops Harbor\"\n      },\n      \"method\": \"api_key\",\n      \"mode\": \"read_only\",\n      \"oauth_client_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"oauth_resource\": \"oauth_resource\"\n    },\n    \"email\": \"mail@example.com\",\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"is_organization\": false,\n    \"is_partner\": false,\n    \"is_system\": false,\n    \"is_user\": true,\n    \"organization_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"organization_name\": \"My Organization\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"credential\": {\n      \"api_key_profile\": {\n        \"capabilities\": {\n          \"query\": {\n            \"connection_ids\": [\n              \"248df4b7-aa70-47b8-a036-33ac447e668d\"\n            ]\n          },\n          \"schemas\": {\n            \"connection_ids\": [\n              \"248df4b7-aa70-47b8-a036-33ac447e668d\"\n            ]\n          }\n        },\n        \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n        \"kind\": \"scoped_data\",\n        \"name\": \"Sales ops agent\"\n      },\n      \"expires_at\": \"2024-01-15T09:30:00Z\",\n      \"harbor\": {\n        \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n        \"name\": \"Sales ops Harbor\"\n      },\n      \"method\": \"api_key\",\n      \"mode\": \"read_only\",\n      \"oauth_client_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"oauth_resource\": \"oauth_resource\",\n      \"support_access\": {\n        \"request_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n        \"support_user_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\"\n      }\n    },\n    \"email\": \"mail@example.com\",\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"is_organization\": false,\n    \"is_partner\": false,\n    \"is_support\": true,\n    \"is_system\": false,\n    \"is_user\": true,\n    \"organization_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"organization_name\": \"My Organization\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4316,7 +4316,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n      \"destination_history_output_name\": \"contact__history\",\n      \"disable_data_cutoff\": false,\n      \"enabled\": true,\n      \"history_enabled\": false,\n      \"id\": \"Contact\",\n      \"output_name\": \"contact\",\n      \"partition_key\": \"email\",\n      \"tracking_field\": \"updated_at\",\n      \"user_output_name\": \"my_contact\"\n    }\n  ]\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n      \"delete_propagation\": \"inherit\",\n      \"destination_history_output_name\": \"contact__history\",\n      \"disable_data_cutoff\": false,\n      \"enabled\": true,\n      \"history_enabled\": false,\n      \"id\": \"Contact\",\n      \"output_name\": \"contact\",\n      \"partition_key\": \"email\",\n      \"tracking_field\": \"updated_at\",\n      \"user_output_name\": \"my_contact\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4352,7 +4352,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n      \"destination_history_output_name\": \"contact__history\",\n      \"disable_data_cutoff\": false,\n      \"enabled\": true,\n      \"excluded_fields\": [\n        \"ssn\"\n      ],\n      \"history_enabled\": false,\n      \"id\": \"Contact\",\n      \"output_name\": \"contact\",\n      \"partition_key\": \"email\",\n      \"tracking_field\": \"updated_at\",\n      \"user_output_name\": \"my_contact\"\n    }\n  ]\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n      \"delete_propagation\": \"inherit\",\n      \"destination_history_output_name\": \"contact__history\",\n      \"disable_data_cutoff\": false,\n      \"enabled\": true,\n      \"excluded_fields\": [\n        \"ssn\"\n      ],\n      \"history_enabled\": false,\n      \"id\": \"Contact\",\n      \"output_name\": \"contact\",\n      \"partition_key\": \"email\",\n      \"tracking_field\": \"updated_at\",\n      \"user_output_name\": \"my_contact\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4391,7 +4391,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n    \"destination_history_output_name\": \"contact__history\",\n    \"disable_data_cutoff\": false,\n    \"enabled\": true,\n    \"excluded_fields\": [\n      \"ssn\"\n    ],\n    \"history_enabled\": false,\n    \"id\": \"Contact\",\n    \"output_name\": \"contact\",\n    \"partition_key\": \"email\",\n    \"tracking_field\": \"updated_at\",\n    \"user_output_name\": \"my_contact\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n    \"delete_propagation\": \"inherit\",\n    \"destination_history_output_name\": \"contact__history\",\n    \"disable_data_cutoff\": false,\n    \"enabled\": true,\n    \"excluded_fields\": [\n      \"ssn\"\n    ],\n    \"history_enabled\": false,\n    \"id\": \"Contact\",\n    \"output_name\": \"contact\",\n    \"partition_key\": \"email\",\n    \"tracking_field\": \"updated_at\",\n    \"user_output_name\": \"my_contact\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4430,7 +4430,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n    \"destination_history_output_name\": \"contact__history\",\n    \"disable_data_cutoff\": false,\n    \"enabled\": true,\n    \"excluded_fields\": [\n      \"ssn\"\n    ],\n    \"history_enabled\": false,\n    \"id\": \"Contact\",\n    \"output_name\": \"contact\",\n    \"partition_key\": \"email\",\n    \"tracking_field\": \"updated_at\",\n    \"user_output_name\": \"my_contact\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"data_cutoff_timestamp\": \"2023-04-25T12:00:00Z\",\n    \"delete_propagation\": \"inherit\",\n    \"destination_history_output_name\": \"contact__history\",\n    \"disable_data_cutoff\": false,\n    \"enabled\": true,\n    \"excluded_fields\": [\n      \"ssn\"\n    ],\n    \"history_enabled\": false,\n    \"id\": \"Contact\",\n    \"output_name\": \"contact\",\n    \"partition_key\": \"email\",\n    \"tracking_field\": \"updated_at\",\n    \"user_output_name\": \"my_contact\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5039,7 +5039,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"fields\": [\n      {\n        \"id\": \"email\",\n        \"is_primary_key\": true,\n        \"name\": \"Email\",\n        \"primary_key_override\": true,\n        \"remote_type\": \"varchar(255)\",\n        \"source_primary_key\": false\n      }\n    ],\n    \"id\": \"contact\",\n    \"name\": \"Contact\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"fields\": [\n      {\n        \"blocks_incremental_read\": true,\n        \"id\": \"email\",\n        \"is_primary_key\": true,\n        \"name\": \"Email\",\n        \"non_incremental_reason\": \"Formula depends on the current date or time\",\n        \"primary_key_override\": true,\n        \"remote_type\": \"varchar(255)\",\n        \"source_primary_key\": false\n      }\n    ],\n    \"id\": \"contact\",\n    \"name\": \"Contact\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -7027,7 +7027,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"fields\": [\n      {\n        \"association\": false,\n        \"createable\": true,\n        \"description\": \"Field description\",\n        \"encryptable\": false,\n        \"filter_functions\": [\n          {\n            \"label\": \"equals\",\n            \"multi_value\": false,\n            \"requires_value\": true\n          }\n        ],\n        \"filterable\": true,\n        \"id\": \"field1\",\n        \"identity_functions\": [\n          {\n            \"id\": \"Equality\",\n            \"label\": \"Equality\"\n          }\n        ],\n        \"multiple_associations\": false,\n        \"name\": \"Field\",\n        \"required\": true,\n        \"source_type\": \"string\",\n        \"supports_identity\": false,\n        \"type\": \"string\",\n        \"updateable\": true\n      }\n    ],\n    \"id\": \"database.table\",\n    \"modes\": [\n      {\n        \"description\": \"Create records when they don't exist; don't update existing ones\",\n        \"label\": \"Create\",\n        \"mode\": \"create\",\n        \"requires_identity\": true,\n        \"supports_field_sync_mode\": false,\n        \"supports_target_filters\": false\n      }\n    ],\n    \"name\": \"Table\",\n    \"properties\": {\n      \"does_not_report_operation_counts\": true,\n      \"identity_logics\": [\n        \"identity_logics\"\n      ],\n      \"mappings_not_required\": true,\n      \"new_target_label\": \"new_target_label\",\n      \"optional_target_mappings\": true,\n      \"primary_metadata_object\": \"primary_metadata_object\",\n      \"requires_configuration\": true,\n      \"supports_field_creation\": true,\n      \"supports_field_encryption\": true,\n      \"supports_field_type_selection\": true,\n      \"supports_filter_value_fields\": true,\n      \"supports_identity_field_creation\": true,\n      \"supports_multiple_identities\": true,\n      \"supports_target_filters\": true,\n      \"target_creator\": true,\n      \"use_field_names_as_labels\": true\n    },\n    \"refreshed_at\": \"2024-01-01T00:00:00Z\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"fields\": [\n      {\n        \"association\": false,\n        \"createable\": true,\n        \"description\": \"Field description\",\n        \"encryptable\": false,\n        \"filter_functions\": [\n          {\n            \"label\": \"equals\",\n            \"multi_value\": false,\n            \"requires_value\": true\n          }\n        ],\n        \"filterable\": true,\n        \"id\": \"field1\",\n        \"identity_functions\": [\n          {\n            \"id\": \"Equality\",\n            \"label\": \"Equality\"\n          }\n        ],\n        \"multiple_associations\": false,\n        \"name\": \"Field\",\n        \"required\": true,\n        \"source_type\": \"string\",\n        \"supports_identity\": false,\n        \"type\": \"string\",\n        \"updateable\": true\n      }\n    ],\n    \"id\": \"database.table\",\n    \"modes\": [\n      {\n        \"description\": \"Create records when they don't exist; don't update existing ones\",\n        \"label\": \"Create\",\n        \"mode\": \"create\",\n        \"requires_identity\": true,\n        \"supports_field_sync_mode\": false,\n        \"supports_target_filters\": false\n      }\n    ],\n    \"name\": \"Table\",\n    \"properties\": {\n      \"does_not_report_operation_counts\": true,\n      \"identity_logics\": [\n        \"identity_logics\"\n      ],\n      \"mappings_not_required\": true,\n      \"new_target_label\": \"new_target_label\",\n      \"optional_target_mappings\": true,\n      \"primary_metadata_object\": \"primary_metadata_object\",\n      \"reports_mirror_operation_counts\": true,\n      \"requires_configuration\": true,\n      \"supports_field_creation\": true,\n      \"supports_field_encryption\": true,\n      \"supports_field_type_selection\": true,\n      \"supports_filter_value_fields\": true,\n      \"supports_identity_field_creation\": true,\n      \"supports_multiple_identities\": true,\n      \"supports_target_filters\": true,\n      \"target_creator\": true,\n      \"use_field_names_as_labels\": true\n    },\n    \"refreshed_at\": \"2024-01-01T00:00:00Z\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }

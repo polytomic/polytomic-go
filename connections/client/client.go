@@ -248,6 +248,12 @@ func (c *Client) Create(
 //
 // Each session can create or reconnect one Connection.
 //
+// To set fields before Connect opens, send `configuration` with a single-entry
+// `whitelist` for a new Connection. Connect hides the fields you supply and asks
+// for any remaining fields. For example, to select the Data Manager API for
+// Google Ads, send `whitelist: ["googleads"]` and
+// `configuration: {"use_data_manager_apis": true}`.
+//
 // See also:
 //
 // - [Embedding authentication](../../../guides/embedding-authentication), a guide to using Polytomic Connect.

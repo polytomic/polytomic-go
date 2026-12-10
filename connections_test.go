@@ -19,6 +19,14 @@ func TestSettersConnectCardRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetConfiguration", func(t *testing.T) {
+		obj := &ConnectCardRequest{}
+		var fernTestValueConfiguration map[string]any
+		obj.SetConfiguration(fernTestValueConfiguration)
+		assert.Equal(t, fernTestValueConfiguration, obj.Configuration)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetConnection", func(t *testing.T) {
 		obj := &ConnectCardRequest{}
 		var fernTestValueConnection *string
@@ -102,6 +110,37 @@ func TestSettersMarkExplicitConnectCardRequest(t *testing.T) {
 
 		// Act
 		obj.SetAccess(fernTestValueAccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetConfiguration_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectCardRequest{}
+		var fernTestValueConfiguration map[string]any
+
+		// Act
+		obj.SetConfiguration(fernTestValueConfiguration)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2151,6 +2190,14 @@ func TestSettersMarkExplicitConnectCardResponseEnvelope(t *testing.T) {
 }
 
 func TestSettersConnectSessionResponse(t *testing.T) {
+	t.Run("SetConfigurationSeed", func(t *testing.T) {
+		obj := &ConnectSessionResponse{}
+		var fernTestValueConfigurationSeed map[string]any
+		obj.SetConfigurationSeed(fernTestValueConfigurationSeed)
+		assert.Equal(t, fernTestValueConfigurationSeed, obj.ConfigurationSeed)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetConnectionID", func(t *testing.T) {
 		obj := &ConnectSessionResponse{}
 		var fernTestValueConnectionID *string
@@ -2234,6 +2281,39 @@ func TestSettersConnectSessionResponse(t *testing.T) {
 }
 
 func TestGettersConnectSessionResponse(t *testing.T) {
+	t.Run("GetConfigurationSeed", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectSessionResponse{}
+		var expected map[string]any
+		obj.ConfigurationSeed = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetConfigurationSeed(), "getter should return the property value")
+	})
+
+	t.Run("GetConfigurationSeed_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectSessionResponse{}
+		obj.ConfigurationSeed = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetConfigurationSeed(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetConfigurationSeed_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectSessionResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetConfigurationSeed() // Should return zero value
+	})
+
 	t.Run("GetConnectionID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2567,6 +2647,37 @@ func TestGettersConnectSessionResponse(t *testing.T) {
 }
 
 func TestSettersMarkExplicitConnectSessionResponse(t *testing.T) {
+	t.Run("SetConfigurationSeed_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectSessionResponse{}
+		var fernTestValueConfigurationSeed map[string]any
+
+		// Act
+		obj.SetConfigurationSeed(fernTestValueConfigurationSeed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetConnectionID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange

@@ -8,10 +8,10 @@
       "path": "github.com/polytomic/polytomic-go/v25"
     }
   },
-  "originGitCommit": "29c7c145ac6df9d5391783204bf7bf934f92e3d5",
+  "originGitCommit": "260882a8ae2af394e5e23c34ecfc034554685321",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "25.9.14",
+  "requestedVersion": "25.10.1",
   "ciProvider": "github",
-  "sdkVersion": "v25.9.14"
+  "sdkVersion": "v25.10.1"
 }

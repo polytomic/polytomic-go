@@ -10,6 +10,7 @@ import (
 	events "github.com/polytomic/polytomic-go/v25/events"
 	harborsclient "github.com/polytomic/polytomic-go/v25/harbors/client"
 	identity "github.com/polytomic/polytomic-go/v25/identity"
+	integrationsclient "github.com/polytomic/polytomic-go/v25/integrations/client"
 	internal "github.com/polytomic/polytomic-go/v25/internal"
 	jobs "github.com/polytomic/polytomic-go/v25/jobs"
 	models "github.com/polytomic/polytomic-go/v25/models"
@@ -21,7 +22,7 @@ import (
 	permissionsclient "github.com/polytomic/polytomic-go/v25/permissions/client"
 	queryrunner "github.com/polytomic/polytomic-go/v25/queryrunner"
 	recordviewlinks "github.com/polytomic/polytomic-go/v25/recordviewlinks"
-	schemas "github.com/polytomic/polytomic-go/v25/schemas"
+	schemasclient "github.com/polytomic/polytomic-go/v25/schemas/client"
 	temporarycredentials "github.com/polytomic/polytomic-go/v25/temporarycredentials"
 	users "github.com/polytomic/polytomic-go/v25/users"
 	webhooks "github.com/polytomic/polytomic-go/v25/webhooks"
@@ -31,7 +32,7 @@ type Client struct {
 	BulkSync             *client.Client
 	Connections          *connectionsclient.Client
 	QueryRunner          *queryrunner.Client
-	Schemas              *schemas.Client
+	Schemas              *schemasclient.Client
 	Models               *models.Client
 	ModelSync            *modelsyncclient.Client
 	Entities             *entities.Client
@@ -46,6 +47,7 @@ type Client struct {
 	RecordViewLinks      *recordviewlinks.Client
 	TemporaryCredentials *temporarycredentials.Client
 	Webhooks             *webhooks.Client
+	Integrations         *integrationsclient.Client
 	Permissions          *permissionsclient.Client
 
 	options *core.RequestOptions
@@ -63,7 +65,7 @@ func NewClient(opts ...option.RequestOption) *Client {
 		BulkSync:             client.NewClient(options),
 		Connections:          connectionsclient.NewClient(options),
 		QueryRunner:          queryrunner.NewClient(options),
-		Schemas:              schemas.NewClient(options),
+		Schemas:              schemasclient.NewClient(options),
 		Models:               models.NewClient(options),
 		ModelSync:            modelsyncclient.NewClient(options),
 		Entities:             entities.NewClient(options),
@@ -78,6 +80,7 @@ func NewClient(opts ...option.RequestOption) *Client {
 		RecordViewLinks:      recordviewlinks.NewClient(options),
 		TemporaryCredentials: temporarycredentials.NewClient(options),
 		Webhooks:             webhooks.NewClient(options),
+		Integrations:         integrationsclient.NewClient(options),
 		Permissions:          permissionsclient.NewClient(options),
 		options:              options,
 		baseURL:              options.BaseURL,

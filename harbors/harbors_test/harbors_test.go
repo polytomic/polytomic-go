@@ -284,6 +284,175 @@ func TestHarborsRunQueryWithWireMock(
 	VerifyRequestCount(t, "TestHarborsRunQueryWithWireMock", "POST", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/query", nil, 1)
 }
 
+func TestHarborsListScheduledTasksWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Harbors.ListScheduledTasks(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestHarborsListScheduledTasksWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestHarborsListScheduledTasksWithWireMock", "GET", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/scheduled-tasks", nil, 1)
+}
+
+func TestHarborsCreateScheduledTaskWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.CreateHarborScheduledTaskRequest{
+		ChannelID: "channel_id",
+		Name:      "name",
+		Prompt:    "prompt",
+		Schedule: &polytomic.ScheduledtaskScheduledTaskScheduleDefinition{
+			Frequency: polytomic.ScheduledtaskScheduledTaskScheduleDefinitionFrequencyHourly,
+			Timezone:  "America/New_York",
+		},
+	}
+	_, invocationErr := client.Harbors.CreateScheduledTask(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestHarborsCreateScheduledTaskWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestHarborsCreateScheduledTaskWithWireMock", "POST", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/scheduled-tasks", nil, 1)
+}
+
+func TestHarborsGetScheduledTaskWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Harbors.GetScheduledTask(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"task_name",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestHarborsGetScheduledTaskWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestHarborsGetScheduledTaskWithWireMock", "GET", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/scheduled-tasks/task_name", nil, 1)
+}
+
+func TestHarborsUpdateScheduledTaskWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.UpdateHarborScheduledTaskRequest{
+		ChannelID: "channel_id",
+		Prompt:    "prompt",
+		Schedule: &polytomic.ScheduledtaskScheduledTaskScheduleDefinition{
+			Frequency: polytomic.ScheduledtaskScheduledTaskScheduleDefinitionFrequencyHourly,
+			Timezone:  "America/New_York",
+		},
+	}
+	_, invocationErr := client.Harbors.UpdateScheduledTask(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"task_name",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestHarborsUpdateScheduledTaskWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestHarborsUpdateScheduledTaskWithWireMock", "PUT", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/scheduled-tasks/task_name", nil, 1)
+}
+
+func TestHarborsActivateScheduledTaskWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.ActivateHarborScheduledTaskRequest{
+		Active: true,
+	}
+	_, invocationErr := client.Harbors.ActivateScheduledTask(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"task_name",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestHarborsActivateScheduledTaskWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestHarborsActivateScheduledTaskWithWireMock", "POST", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/scheduled-tasks/task_name/activate", nil, 1)
+}
+
+func TestHarborsRunScheduledTaskWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.RunHarborScheduledTaskRequest{
+		Publish: true,
+	}
+	_, invocationErr := client.Harbors.RunScheduledTask(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"task_name",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestHarborsRunScheduledTaskWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestHarborsRunScheduledTaskWithWireMock", "POST", "/api/harbors/248df4b7-aa70-47b8-a036-33ac447e668d/scheduled-tasks/task_name/run", nil, 1)
+}
+
 func TestHarborsGetStatusWithWireMock(
 	t *testing.T,
 ) {

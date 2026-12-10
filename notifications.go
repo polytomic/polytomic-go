@@ -10,6 +10,63 @@ import (
 )
 
 var (
+	setSlackNotificationRequestFieldChannelID      = big.NewInt(1 << 0)
+	setSlackNotificationRequestFieldInstallationID = big.NewInt(1 << 1)
+)
+
+type SetSlackNotificationRequest struct {
+	// ID of an eligible Slack channel where Polytomic is invited
+	ChannelID string `json:"channel_id" url:"-"`
+	// Organization-specific installation ID from the Slack workspace list
+	InstallationID string `json:"installation_id" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetSlackNotificationRequest) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSlackNotificationRequest) SetChannelID(channelID string) {
+	s.ChannelID = channelID
+	s.require(setSlackNotificationRequestFieldChannelID)
+}
+
+// SetInstallationID sets the InstallationID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSlackNotificationRequest) SetInstallationID(installationID string) {
+	s.InstallationID = installationID
+	s.require(setSlackNotificationRequestFieldInstallationID)
+}
+
+func (s *SetSlackNotificationRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetSlackNotificationRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetSlackNotificationRequest(body)
+	return nil
+}
+
+func (s *SetSlackNotificationRequest) MarshalJSON() ([]byte, error) {
+	type embed SetSlackNotificationRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	globalErrorSubscribersRequestFieldEmails = big.NewInt(1 << 0)
 )
 

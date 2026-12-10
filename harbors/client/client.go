@@ -332,6 +332,207 @@ func (c *Client) RunQuery(
 	return response.Body, nil
 }
 
+// Lists a Harbor's scheduled tasks for callers with Harbor Edit.
+//
+// Example:
+//
+//	client.Harbors.ListScheduledTasks(
+//	    context.TODO(),
+//	    "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	)
+func (c *Client) ListScheduledTasks(
+	ctx context.Context,
+	// Unique identifier of the Harbor
+	harborID string,
+	opts ...option.RequestOption,
+) (*polytomic.HarborScheduledTaskListEnvelope, error) {
+	response, err := c.WithRawResponse.ListScheduledTasks(
+		ctx,
+		harborID,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Creates a named scheduled task for callers with Harbor Edit.
+//
+// Example:
+//
+//	request := &polytomic.CreateHarborScheduledTaskRequest{
+//	    ChannelID: "channel_id",
+//	    Name: "name",
+//	    Prompt: "prompt",
+//	    Schedule: &polytomic.ScheduledtaskScheduledTaskScheduleDefinition{
+//	        Frequency: polytomic.ScheduledtaskScheduledTaskScheduleDefinitionFrequencyHourly,
+//	        Timezone: "America/New_York",
+//	    },
+//	}
+//	client.Harbors.CreateScheduledTask(
+//	    context.TODO(),
+//	    "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	    request,
+//	)
+func (c *Client) CreateScheduledTask(
+	ctx context.Context,
+	// Unique identifier of the Harbor
+	harborID string,
+	request *polytomic.CreateHarborScheduledTaskRequest,
+	opts ...option.IdempotentRequestOption,
+) (*polytomic.HarborScheduledTaskEnvelope, error) {
+	response, err := c.WithRawResponse.CreateScheduledTask(
+		ctx,
+		harborID,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Returns a scheduled task and its latest run status for callers with Harbor Edit.
+//
+// Example:
+//
+//	client.Harbors.GetScheduledTask(
+//	    context.TODO(),
+//	    "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	    "task_name",
+//	)
+func (c *Client) GetScheduledTask(
+	ctx context.Context,
+	// Unique identifier of the Harbor
+	harborID string,
+	// Name of the scheduled task within the Harbor
+	taskName string,
+	opts ...option.RequestOption,
+) (*polytomic.HarborScheduledTaskEnvelope, error) {
+	response, err := c.WithRawResponse.GetScheduledTask(
+		ctx,
+		harborID,
+		taskName,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Updates an existing scheduled task for callers with Harbor Edit.
+//
+// Example:
+//
+//	request := &polytomic.UpdateHarborScheduledTaskRequest{
+//	    ChannelID: "channel_id",
+//	    Prompt: "prompt",
+//	    Schedule: &polytomic.ScheduledtaskScheduledTaskScheduleDefinition{
+//	        Frequency: polytomic.ScheduledtaskScheduledTaskScheduleDefinitionFrequencyHourly,
+//	        Timezone: "America/New_York",
+//	    },
+//	}
+//	client.Harbors.UpdateScheduledTask(
+//	    context.TODO(),
+//	    "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	    "task_name",
+//	    request,
+//	)
+func (c *Client) UpdateScheduledTask(
+	ctx context.Context,
+	// Unique identifier of the Harbor
+	harborID string,
+	// Name of the scheduled task within the Harbor
+	taskName string,
+	request *polytomic.UpdateHarborScheduledTaskRequest,
+	opts ...option.IdempotentRequestOption,
+) (*polytomic.HarborScheduledTaskEnvelope, error) {
+	response, err := c.WithRawResponse.UpdateScheduledTask(
+		ctx,
+		harborID,
+		taskName,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Sets whether a scheduled task is active for callers with Harbor Edit.
+//
+// Example:
+//
+//	request := &polytomic.ActivateHarborScheduledTaskRequest{
+//	    Active: true,
+//	}
+//	client.Harbors.ActivateScheduledTask(
+//	    context.TODO(),
+//	    "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	    "task_name",
+//	    request,
+//	)
+func (c *Client) ActivateScheduledTask(
+	ctx context.Context,
+	// Unique identifier of the Harbor
+	harborID string,
+	// Name of the scheduled task within the Harbor
+	taskName string,
+	request *polytomic.ActivateHarborScheduledTaskRequest,
+	opts ...option.IdempotentRequestOption,
+) (*polytomic.HarborScheduledTaskActivationEnvelope, error) {
+	response, err := c.WithRawResponse.ActivateScheduledTask(
+		ctx,
+		harborID,
+		taskName,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Queues a run of an enabled scheduled task for callers with Harbor Edit.
+//
+// Example:
+//
+//	request := &polytomic.RunHarborScheduledTaskRequest{
+//	    Publish: true,
+//	}
+//	client.Harbors.RunScheduledTask(
+//	    context.TODO(),
+//	    "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	    "task_name",
+//	    request,
+//	)
+func (c *Client) RunScheduledTask(
+	ctx context.Context,
+	// Unique identifier of the Harbor
+	harborID string,
+	// Name of the scheduled task within the Harbor
+	taskName string,
+	request *polytomic.RunHarborScheduledTaskRequest,
+	opts ...option.IdempotentRequestOption,
+) (*polytomic.QueuedHarborScheduledTaskEnvelope, error) {
+	response, err := c.WithRawResponse.RunScheduledTask(
+		ctx,
+		harborID,
+		taskName,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Returns raw Polytomic refresh evidence for datasets written to a Harbor.
 //
 // Each pipeline corresponds to a bulk sync or model sync that writes at least one

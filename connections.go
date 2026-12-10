@@ -12,20 +12,23 @@ import (
 
 var (
 	connectCardRequestFieldAccess              = big.NewInt(1 << 0)
-	connectCardRequestFieldConnection          = big.NewInt(1 << 1)
-	connectCardRequestFieldDark                = big.NewInt(1 << 2)
-	connectCardRequestFieldName                = big.NewInt(1 << 3)
-	connectCardRequestFieldOrganizationID      = big.NewInt(1 << 4)
-	connectCardRequestFieldRedirectURL         = big.NewInt(1 << 5)
-	connectCardRequestFieldTTL                 = big.NewInt(1 << 6)
-	connectCardRequestFieldType                = big.NewInt(1 << 7)
-	connectCardRequestFieldUseOrganizationName = big.NewInt(1 << 8)
-	connectCardRequestFieldWhitelist           = big.NewInt(1 << 9)
+	connectCardRequestFieldConfiguration       = big.NewInt(1 << 1)
+	connectCardRequestFieldConnection          = big.NewInt(1 << 2)
+	connectCardRequestFieldDark                = big.NewInt(1 << 3)
+	connectCardRequestFieldName                = big.NewInt(1 << 4)
+	connectCardRequestFieldOrganizationID      = big.NewInt(1 << 5)
+	connectCardRequestFieldRedirectURL         = big.NewInt(1 << 6)
+	connectCardRequestFieldTTL                 = big.NewInt(1 << 7)
+	connectCardRequestFieldType                = big.NewInt(1 << 8)
+	connectCardRequestFieldUseOrganizationName = big.NewInt(1 << 9)
+	connectCardRequestFieldWhitelist           = big.NewInt(1 << 10)
 )
 
 type ConnectCardRequest struct {
 	// Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
 	Access []ConnectAccessLevel `json:"access,omitempty" url:"-"`
+	// Partial, non-credential configuration for a new connection of exactly one type. The supplied fields are locked and hidden in Connect.
+	Configuration map[string]any `json:"configuration,omitempty" url:"-"`
 	// The id of an existing connection to update
 	Connection *string `json:"connection,omitempty" url:"-"`
 	// Whether to use the dark theme for the Connect modal
@@ -61,6 +64,13 @@ func (c *ConnectCardRequest) require(field *big.Int) {
 func (c *ConnectCardRequest) SetAccess(access []ConnectAccessLevel) {
 	c.Access = access
 	c.require(connectCardRequestFieldAccess)
+}
+
+// SetConfiguration sets the Configuration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectCardRequest) SetConfiguration(configuration map[string]any) {
+	c.Configuration = configuration
+	c.require(connectCardRequestFieldConfiguration)
 }
 
 // SetConnection sets the Connection field and marks it as non-optional;
@@ -1024,19 +1034,22 @@ func (c *ConnectCardResponseEnvelope) String() string {
 }
 
 var (
-	connectSessionResponseFieldConnectionID     = big.NewInt(1 << 0)
-	connectSessionResponseFieldDark             = big.NewInt(1 << 1)
-	connectSessionResponseFieldExpiresAt        = big.NewInt(1 << 2)
-	connectSessionResponseFieldID               = big.NewInt(1 << 3)
-	connectSessionResponseFieldLogo             = big.NewInt(1 << 4)
-	connectSessionResponseFieldName             = big.NewInt(1 << 5)
-	connectSessionResponseFieldOrganizationName = big.NewInt(1 << 6)
-	connectSessionResponseFieldRedirectURL      = big.NewInt(1 << 7)
-	connectSessionResponseFieldType             = big.NewInt(1 << 8)
-	connectSessionResponseFieldWhitelist        = big.NewInt(1 << 9)
+	connectSessionResponseFieldConfigurationSeed = big.NewInt(1 << 0)
+	connectSessionResponseFieldConnectionID      = big.NewInt(1 << 1)
+	connectSessionResponseFieldDark              = big.NewInt(1 << 2)
+	connectSessionResponseFieldExpiresAt         = big.NewInt(1 << 3)
+	connectSessionResponseFieldID                = big.NewInt(1 << 4)
+	connectSessionResponseFieldLogo              = big.NewInt(1 << 5)
+	connectSessionResponseFieldName              = big.NewInt(1 << 6)
+	connectSessionResponseFieldOrganizationName  = big.NewInt(1 << 7)
+	connectSessionResponseFieldRedirectURL       = big.NewInt(1 << 8)
+	connectSessionResponseFieldType              = big.NewInt(1 << 9)
+	connectSessionResponseFieldWhitelist         = big.NewInt(1 << 10)
 )
 
 type ConnectSessionResponse struct {
+	// Locked configuration settings supplied by the caller. Each key identifies a field the Connect user cannot change.
+	ConfigurationSeed map[string]any `json:"configuration_seed,omitempty" url:"configuration_seed,omitempty"`
 	// Existing or newly-created connection bound to this session
 	ConnectionID *string `json:"connection_id,omitempty" url:"connection_id,omitempty"`
 	// Whether the Connect modal uses the dark theme
@@ -1063,6 +1076,13 @@ type ConnectSessionResponse struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *ConnectSessionResponse) GetConfigurationSeed() map[string]any {
+	if c == nil {
+		return nil
+	}
+	return c.ConfigurationSeed
 }
 
 func (c *ConnectSessionResponse) GetConnectionID() *string {
@@ -1147,6 +1167,13 @@ func (c *ConnectSessionResponse) require(field *big.Int) {
 		c.explicitFields = big.NewInt(0)
 	}
 	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetConfigurationSeed sets the ConfigurationSeed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectSessionResponse) SetConfigurationSeed(configurationSeed map[string]any) {
+	c.ConfigurationSeed = configurationSeed
+	c.require(connectSessionResponseFieldConfigurationSeed)
 }
 
 // SetConnectionID sets the ConnectionID field and marks it as non-optional;

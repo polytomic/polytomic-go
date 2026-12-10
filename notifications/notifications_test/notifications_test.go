@@ -77,6 +77,77 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
+func TestNotificationsGetGlobalErrorSlackChannelWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Notifications.GetGlobalErrorSlackChannel(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestNotificationsGetGlobalErrorSlackChannelWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestNotificationsGetGlobalErrorSlackChannelWithWireMock", "GET", "/api/notifications/global-error-slack-channel", nil, 1)
+}
+
+func TestNotificationsSetGlobalErrorSlackChannelWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.SetSlackNotificationRequest{
+		ChannelID:      "channel_id",
+		InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
+	}
+	_, invocationErr := client.Notifications.SetGlobalErrorSlackChannel(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestNotificationsSetGlobalErrorSlackChannelWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestNotificationsSetGlobalErrorSlackChannelWithWireMock", "PUT", "/api/notifications/global-error-slack-channel", nil, 1)
+}
+
+func TestNotificationsDeleteGlobalErrorSlackChannelWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Notifications.DeleteGlobalErrorSlackChannel(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestNotificationsDeleteGlobalErrorSlackChannelWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestNotificationsDeleteGlobalErrorSlackChannelWithWireMock", "DELETE", "/api/notifications/global-error-slack-channel", nil, 1)
+}
+
 func TestNotificationsGetGlobalErrorSubscribersWithWireMock(
 	t *testing.T,
 ) {

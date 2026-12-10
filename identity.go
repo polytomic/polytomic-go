@@ -105,7 +105,8 @@ var (
 	getIdentityResponseSchemaFieldIsUser           = big.NewInt(1 << 7)
 	getIdentityResponseSchemaFieldOrganizationID   = big.NewInt(1 << 8)
 	getIdentityResponseSchemaFieldOrganizationName = big.NewInt(1 << 9)
-	getIdentityResponseSchemaFieldRole             = big.NewInt(1 << 10)
+	getIdentityResponseSchemaFieldPartnerID        = big.NewInt(1 << 10)
+	getIdentityResponseSchemaFieldRole             = big.NewInt(1 << 11)
 )
 
 type GetIdentityResponseSchema struct {
@@ -129,6 +130,8 @@ type GetIdentityResponseSchema struct {
 	OrganizationID *string `json:"organization_id,omitempty" url:"organization_id,omitempty"`
 	// The name of the organization the caller belongs to
 	OrganizationName *string `json:"organization_name,omitempty" url:"organization_name,omitempty"`
+	// The ID of the authenticated partner
+	PartnerID *string `json:"partner_id,omitempty" url:"partner_id,omitempty"`
 	// Deprecated legacy role name. Populated only for user callers.
 	Role *string `json:"role,omitempty" url:"role,omitempty"`
 
@@ -207,6 +210,13 @@ func (g *GetIdentityResponseSchema) GetOrganizationName() *string {
 		return nil
 	}
 	return g.OrganizationName
+}
+
+func (g *GetIdentityResponseSchema) GetPartnerID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.PartnerID
 }
 
 func (g *GetIdentityResponseSchema) GetRole() *string {
@@ -298,6 +308,13 @@ func (g *GetIdentityResponseSchema) SetOrganizationID(organizationID *string) {
 func (g *GetIdentityResponseSchema) SetOrganizationName(organizationName *string) {
 	g.OrganizationName = organizationName
 	g.require(getIdentityResponseSchemaFieldOrganizationName)
+}
+
+// SetPartnerID sets the PartnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetIdentityResponseSchema) SetPartnerID(partnerID *string) {
+	g.PartnerID = partnerID
+	g.require(getIdentityResponseSchemaFieldPartnerID)
 }
 
 // SetRole sets the Role field and marks it as non-optional;
@@ -1060,9 +1077,9 @@ var (
 )
 
 type IdentityCredentialSupportAccessSchema struct {
-	// Approved support access request ID
+	// Support access request ID
 	RequestID *string `json:"request_id,omitempty" url:"request_id,omitempty"`
-	// Active support user backing this grant
+	// Active support user backing a staff-approved grant
 	SupportUserID *string `json:"support_user_id,omitempty" url:"support_user_id,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

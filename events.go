@@ -2662,12 +2662,13 @@ func (e *EventingSyncCompletedEvent) String() string {
 var (
 	eventingSyncCompletedWithErrorsEventFieldError              = big.NewInt(1 << 0)
 	eventingSyncCompletedWithErrorsEventFieldExecutionID        = big.NewInt(1 << 1)
-	eventingSyncCompletedWithErrorsEventFieldNumberOfErrors     = big.NewInt(1 << 2)
-	eventingSyncCompletedWithErrorsEventFieldNumberOfWarnings   = big.NewInt(1 << 3)
-	eventingSyncCompletedWithErrorsEventFieldOrganizationID     = big.NewInt(1 << 4)
-	eventingSyncCompletedWithErrorsEventFieldSyncID             = big.NewInt(1 << 5)
-	eventingSyncCompletedWithErrorsEventFieldSyncName           = big.NewInt(1 << 6)
-	eventingSyncCompletedWithErrorsEventFieldTargetConnectionID = big.NewInt(1 << 7)
+	eventingSyncCompletedWithErrorsEventFieldLogsURL            = big.NewInt(1 << 2)
+	eventingSyncCompletedWithErrorsEventFieldNumberOfErrors     = big.NewInt(1 << 3)
+	eventingSyncCompletedWithErrorsEventFieldNumberOfWarnings   = big.NewInt(1 << 4)
+	eventingSyncCompletedWithErrorsEventFieldOrganizationID     = big.NewInt(1 << 5)
+	eventingSyncCompletedWithErrorsEventFieldSyncID             = big.NewInt(1 << 6)
+	eventingSyncCompletedWithErrorsEventFieldSyncName           = big.NewInt(1 << 7)
+	eventingSyncCompletedWithErrorsEventFieldTargetConnectionID = big.NewInt(1 << 8)
 )
 
 type EventingSyncCompletedWithErrorsEvent struct {
@@ -2675,6 +2676,8 @@ type EventingSyncCompletedWithErrorsEvent struct {
 	Error *string `json:"error,omitempty" url:"error,omitempty"`
 	// Execution ID
 	ExecutionID *string `json:"execution_id,omitempty" url:"execution_id,omitempty"`
+	// Endpoint returning the index of record logs produced by this execution, including record errors and warnings. Record logs are written as the execution finishes, so the index can be empty for a few seconds after this event.
+	LogsURL *string `json:"logs_url,omitempty" url:"logs_url,omitempty"`
 	// Number of record errors
 	NumberOfErrors *int64 `json:"number_of_errors,omitempty" url:"number_of_errors,omitempty"`
 	// Number of record warnings
@@ -2707,6 +2710,13 @@ func (e *EventingSyncCompletedWithErrorsEvent) GetExecutionID() *string {
 		return nil
 	}
 	return e.ExecutionID
+}
+
+func (e *EventingSyncCompletedWithErrorsEvent) GetLogsURL() *string {
+	if e == nil {
+		return nil
+	}
+	return e.LogsURL
 }
 
 func (e *EventingSyncCompletedWithErrorsEvent) GetNumberOfErrors() *int64 {
@@ -2777,6 +2787,13 @@ func (e *EventingSyncCompletedWithErrorsEvent) SetError(error_ *string) {
 func (e *EventingSyncCompletedWithErrorsEvent) SetExecutionID(executionID *string) {
 	e.ExecutionID = executionID
 	e.require(eventingSyncCompletedWithErrorsEventFieldExecutionID)
+}
+
+// SetLogsURL sets the LogsURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventingSyncCompletedWithErrorsEvent) SetLogsURL(logsURL *string) {
+	e.LogsURL = logsURL
+	e.require(eventingSyncCompletedWithErrorsEventFieldLogsURL)
 }
 
 // SetNumberOfErrors sets the NumberOfErrors field and marks it as non-optional;
@@ -2867,10 +2884,11 @@ func (e *EventingSyncCompletedWithErrorsEvent) String() string {
 var (
 	eventingSyncFailedEventFieldError              = big.NewInt(1 << 0)
 	eventingSyncFailedEventFieldExecutionID        = big.NewInt(1 << 1)
-	eventingSyncFailedEventFieldOrganizationID     = big.NewInt(1 << 2)
-	eventingSyncFailedEventFieldSyncID             = big.NewInt(1 << 3)
-	eventingSyncFailedEventFieldSyncName           = big.NewInt(1 << 4)
-	eventingSyncFailedEventFieldTargetConnectionID = big.NewInt(1 << 5)
+	eventingSyncFailedEventFieldLogsURL            = big.NewInt(1 << 2)
+	eventingSyncFailedEventFieldOrganizationID     = big.NewInt(1 << 3)
+	eventingSyncFailedEventFieldSyncID             = big.NewInt(1 << 4)
+	eventingSyncFailedEventFieldSyncName           = big.NewInt(1 << 5)
+	eventingSyncFailedEventFieldTargetConnectionID = big.NewInt(1 << 6)
 )
 
 type EventingSyncFailedEvent struct {
@@ -2878,6 +2896,8 @@ type EventingSyncFailedEvent struct {
 	Error *string `json:"error,omitempty" url:"error,omitempty"`
 	// Execution ID
 	ExecutionID *string `json:"execution_id,omitempty" url:"execution_id,omitempty"`
+	// Endpoint returning the index of record logs produced by this execution, including any record errors. Record logs are written as the execution finishes, so the index can be empty for a few seconds after this event.
+	LogsURL *string `json:"logs_url,omitempty" url:"logs_url,omitempty"`
 	// Organization ID
 	OrganizationID *string `json:"organization_id,omitempty" url:"organization_id,omitempty"`
 	// Model Sync ID
@@ -2906,6 +2926,13 @@ func (e *EventingSyncFailedEvent) GetExecutionID() *string {
 		return nil
 	}
 	return e.ExecutionID
+}
+
+func (e *EventingSyncFailedEvent) GetLogsURL() *string {
+	if e == nil {
+		return nil
+	}
+	return e.LogsURL
 }
 
 func (e *EventingSyncFailedEvent) GetOrganizationID() *string {
@@ -2962,6 +2989,13 @@ func (e *EventingSyncFailedEvent) SetError(error_ *string) {
 func (e *EventingSyncFailedEvent) SetExecutionID(executionID *string) {
 	e.ExecutionID = executionID
 	e.require(eventingSyncFailedEventFieldExecutionID)
+}
+
+// SetLogsURL sets the LogsURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventingSyncFailedEvent) SetLogsURL(logsURL *string) {
+	e.LogsURL = logsURL
+	e.require(eventingSyncFailedEventFieldLogsURL)
 }
 
 // SetOrganizationID sets the OrganizationID field and marks it as non-optional;

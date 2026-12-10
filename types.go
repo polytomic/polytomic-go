@@ -6943,6 +6943,1356 @@ func (c *CreateSharedConnectionResponseSchema) String() string {
 }
 
 var (
+	customReportDatasetFieldDefault        = big.NewInt(1 << 0)
+	customReportDatasetFieldID             = big.NewInt(1 << 1)
+	customReportDatasetFieldLabel          = big.NewInt(1 << 2)
+	customReportDatasetFieldRequiresMetric = big.NewInt(1 << 3)
+	customReportDatasetFieldTimeOptions    = big.NewInt(1 << 4)
+)
+
+type CustomReportDataset struct {
+	// Whether a report that names no dataset takes this one. At most one dataset per connection is the default.
+	Default *bool `json:"default,omitempty" url:"default,omitempty"`
+	// Dataset ID
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// Display label of the dataset
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Whether a report on this dataset must select at least one metric
+	RequiresMetric *bool `json:"requires_metric,omitempty" url:"requires_metric,omitempty"`
+	// Supported time breakdowns in display order. The first is the default.
+	TimeOptions []*CustomReportTimeOption `json:"time_options,omitempty" url:"time_options,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportDataset) GetDefault() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Default
+}
+
+func (c *CustomReportDataset) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *CustomReportDataset) GetLabel() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Label
+}
+
+func (c *CustomReportDataset) GetRequiresMetric() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.RequiresMetric
+}
+
+func (c *CustomReportDataset) GetTimeOptions() []*CustomReportTimeOption {
+	if c == nil {
+		return nil
+	}
+	return c.TimeOptions
+}
+
+func (c *CustomReportDataset) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportDataset) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetDefault sets the Default field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportDataset) SetDefault(default_ *bool) {
+	c.Default = default_
+	c.require(customReportDatasetFieldDefault)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportDataset) SetID(id *string) {
+	c.ID = id
+	c.require(customReportDatasetFieldID)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportDataset) SetLabel(label *string) {
+	c.Label = label
+	c.require(customReportDatasetFieldLabel)
+}
+
+// SetRequiresMetric sets the RequiresMetric field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportDataset) SetRequiresMetric(requiresMetric *bool) {
+	c.RequiresMetric = requiresMetric
+	c.require(customReportDatasetFieldRequiresMetric)
+}
+
+// SetTimeOptions sets the TimeOptions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportDataset) SetTimeOptions(timeOptions []*CustomReportTimeOption) {
+	c.TimeOptions = timeOptions
+	c.require(customReportDatasetFieldTimeOptions)
+}
+
+func (c *CustomReportDataset) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportDataset
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportDataset(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportDataset) MarshalJSON() ([]byte, error) {
+	type embed CustomReportDataset
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportDataset) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportDatasetListEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type CustomReportDatasetListEnvelope struct {
+	// Datasets a custom report on the connection may be built on
+	Data []*CustomReportDataset `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportDatasetListEnvelope) GetData() []*CustomReportDataset {
+	if c == nil {
+		return nil
+	}
+	return c.Data
+}
+
+func (c *CustomReportDatasetListEnvelope) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportDatasetListEnvelope) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportDatasetListEnvelope) SetData(data []*CustomReportDataset) {
+	c.Data = data
+	c.require(customReportDatasetListEnvelopeFieldData)
+}
+
+func (c *CustomReportDatasetListEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportDatasetListEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportDatasetListEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportDatasetListEnvelope) MarshalJSON() ([]byte, error) {
+	type embed CustomReportDatasetListEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportDatasetListEnvelope) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type CustomReportEnvelope struct {
+	// The custom report
+	Data *CustomReportResponse `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportEnvelope) GetData() *CustomReportResponse {
+	if c == nil {
+		return nil
+	}
+	return c.Data
+}
+
+func (c *CustomReportEnvelope) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportEnvelope) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportEnvelope) SetData(data *CustomReportResponse) {
+	c.Data = data
+	c.require(customReportEnvelopeFieldData)
+}
+
+func (c *CustomReportEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportEnvelope) MarshalJSON() ([]byte, error) {
+	type embed CustomReportEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportEnvelope) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportFieldFieldGroup            = big.NewInt(1 << 0)
+	customReportFieldFieldID               = big.NewInt(1 << 1)
+	customReportFieldFieldIncompatibleWith = big.NewInt(1 << 2)
+	customReportFieldFieldKind             = big.NewInt(1 << 3)
+	customReportFieldFieldLabel            = big.NewInt(1 << 4)
+	customReportFieldFieldType             = big.NewInt(1 << 5)
+)
+
+type CustomReportField struct {
+	// Related resource the field comes from; absent for the dataset's own fields
+	Group *string `json:"group,omitempty" url:"group,omitempty"`
+	// Field ID, used in fields or time_field
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// Fields in the same dataset that cannot share a report with this one. The relation is symmetric.
+	IncompatibleWith []string `json:"incompatible_with,omitempty" url:"incompatible_with,omitempty"`
+	// How the field shapes a report: the report groups its rows by SEGMENT fields, which it lists as breakdowns; ATTRIBUTE and METRIC fields add columns; TIME fields may be the time field
+	Kind *CustomReportFieldKind `json:"kind,omitempty" url:"kind,omitempty"`
+	// Display label of the field
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Field type
+	Type *UtilFieldType `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportField) GetGroup() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Group
+}
+
+func (c *CustomReportField) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *CustomReportField) GetIncompatibleWith() []string {
+	if c == nil {
+		return nil
+	}
+	return c.IncompatibleWith
+}
+
+func (c *CustomReportField) GetKind() *CustomReportFieldKind {
+	if c == nil {
+		return nil
+	}
+	return c.Kind
+}
+
+func (c *CustomReportField) GetLabel() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Label
+}
+
+func (c *CustomReportField) GetType() *UtilFieldType {
+	if c == nil {
+		return nil
+	}
+	return c.Type
+}
+
+func (c *CustomReportField) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportField) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetGroup sets the Group field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportField) SetGroup(group *string) {
+	c.Group = group
+	c.require(customReportFieldFieldGroup)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportField) SetID(id *string) {
+	c.ID = id
+	c.require(customReportFieldFieldID)
+}
+
+// SetIncompatibleWith sets the IncompatibleWith field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportField) SetIncompatibleWith(incompatibleWith []string) {
+	c.IncompatibleWith = incompatibleWith
+	c.require(customReportFieldFieldIncompatibleWith)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportField) SetKind(kind *CustomReportFieldKind) {
+	c.Kind = kind
+	c.require(customReportFieldFieldKind)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportField) SetLabel(label *string) {
+	c.Label = label
+	c.require(customReportFieldFieldLabel)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportField) SetType(type_ *UtilFieldType) {
+	c.Type = type_
+	c.require(customReportFieldFieldType)
+}
+
+func (c *CustomReportField) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportField
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportField(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportField) MarshalJSON() ([]byte, error) {
+	type embed CustomReportField
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportField) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// How the field shapes a report: the report groups its rows by SEGMENT fields, which it lists as breakdowns; ATTRIBUTE and METRIC fields add columns; TIME fields may be the time field
+type CustomReportFieldKind string
+
+const (
+	CustomReportFieldKindAttribute CustomReportFieldKind = "ATTRIBUTE"
+	CustomReportFieldKindSegment   CustomReportFieldKind = "SEGMENT"
+	CustomReportFieldKindMetric    CustomReportFieldKind = "METRIC"
+	CustomReportFieldKindTime      CustomReportFieldKind = "TIME"
+)
+
+func NewCustomReportFieldKindFromString(s string) (CustomReportFieldKind, error) {
+	switch s {
+	case "ATTRIBUTE":
+		return CustomReportFieldKindAttribute, nil
+	case "SEGMENT":
+		return CustomReportFieldKindSegment, nil
+	case "METRIC":
+		return CustomReportFieldKindMetric, nil
+	case "TIME":
+		return CustomReportFieldKindTime, nil
+	}
+	var t CustomReportFieldKind
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CustomReportFieldKind) Ptr() *CustomReportFieldKind {
+	return &c
+}
+
+var (
+	customReportFieldListEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type CustomReportFieldListEnvelope struct {
+	// Fields of the dataset
+	Data []*CustomReportField `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportFieldListEnvelope) GetData() []*CustomReportField {
+	if c == nil {
+		return nil
+	}
+	return c.Data
+}
+
+func (c *CustomReportFieldListEnvelope) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportFieldListEnvelope) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportFieldListEnvelope) SetData(data []*CustomReportField) {
+	c.Data = data
+	c.require(customReportFieldListEnvelopeFieldData)
+}
+
+func (c *CustomReportFieldListEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportFieldListEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportFieldListEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportFieldListEnvelope) MarshalJSON() ([]byte, error) {
+	type embed CustomReportFieldListEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportFieldListEnvelope) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportListEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type CustomReportListEnvelope struct {
+	// Custom reports on the connection, ordered by name
+	Data []*CustomReportResponse `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportListEnvelope) GetData() []*CustomReportResponse {
+	if c == nil {
+		return nil
+	}
+	return c.Data
+}
+
+func (c *CustomReportListEnvelope) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportListEnvelope) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportListEnvelope) SetData(data []*CustomReportResponse) {
+	c.Data = data
+	c.require(customReportListEnvelopeFieldData)
+}
+
+func (c *CustomReportListEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportListEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportListEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportListEnvelope) MarshalJSON() ([]byte, error) {
+	type embed CustomReportListEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportListEnvelope) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportResponseFieldBreakdowns      = big.NewInt(1 << 0)
+	customReportResponseFieldConnectionID    = big.NewInt(1 << 1)
+	customReportResponseFieldCreatedAt       = big.NewInt(1 << 2)
+	customReportResponseFieldCreatedBy       = big.NewInt(1 << 3)
+	customReportResponseFieldCreatedByType   = big.NewInt(1 << 4)
+	customReportResponseFieldDataset         = big.NewInt(1 << 5)
+	customReportResponseFieldFields          = big.NewInt(1 << 6)
+	customReportResponseFieldID              = big.NewInt(1 << 7)
+	customReportResponseFieldName            = big.NewInt(1 << 8)
+	customReportResponseFieldSchemaID        = big.NewInt(1 << 9)
+	customReportResponseFieldTimeField       = big.NewInt(1 << 10)
+	customReportResponseFieldTimeGranularity = big.NewInt(1 << 11)
+	customReportResponseFieldUpdatedAt       = big.NewInt(1 << 12)
+	customReportResponseFieldUpdatedBy       = big.NewInt(1 << 13)
+	customReportResponseFieldUpdatedByType   = big.NewInt(1 << 14)
+)
+
+type CustomReportResponse struct {
+	// The fields the report groups its rows by: those of SEGMENT kind. Read-only; the server sets them from fields.
+	Breakdowns []string `json:"breakdowns,omitempty" url:"breakdowns,omitempty"`
+	// Connection that holds the report
+	ConnectionID *string `json:"connection_id,omitempty" url:"connection_id,omitempty"`
+	// When the report was created
+	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
+	// Actor that created the report. Null for the system actor.
+	CreatedBy *string `json:"created_by,omitempty" url:"created_by,omitempty"`
+	// Type of actor that created the report
+	CreatedByType *string `json:"created_by_type,omitempty" url:"created_by_type,omitempty"`
+	// Dataset the report is built on
+	Dataset *string `json:"dataset,omitempty" url:"dataset,omitempty"`
+	// IDs of the fields the report includes as columns, in order
+	Fields []string `json:"fields,omitempty" url:"fields,omitempty"`
+	// Unique identifier of the custom report
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// Display name of the report
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Schema the report is listed as on the connection, which destinations name its table after. Derived from the name when the report is created, numbered if another report has it, and fixed after that.
+	SchemaID *string `json:"schema_id,omitempty" url:"schema_id,omitempty"`
+	// Field the report is windowed and keyed on; absent for running totals
+	TimeField *string `json:"time_field,omitempty" url:"time_field,omitempty"`
+	// Grain of the time field
+	TimeGranularity *string `json:"time_granularity,omitempty" url:"time_granularity,omitempty"`
+	// When the report was last changed
+	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
+	// Actor that last changed the report. Null for the system actor.
+	UpdatedBy *string `json:"updated_by,omitempty" url:"updated_by,omitempty"`
+	// Type of actor that last changed the report
+	UpdatedByType *string `json:"updated_by_type,omitempty" url:"updated_by_type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportResponse) GetBreakdowns() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Breakdowns
+}
+
+func (c *CustomReportResponse) GetConnectionID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ConnectionID
+}
+
+func (c *CustomReportResponse) GetCreatedAt() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.CreatedAt
+}
+
+func (c *CustomReportResponse) GetCreatedBy() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CreatedBy
+}
+
+func (c *CustomReportResponse) GetCreatedByType() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CreatedByType
+}
+
+func (c *CustomReportResponse) GetDataset() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Dataset
+}
+
+func (c *CustomReportResponse) GetFields() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Fields
+}
+
+func (c *CustomReportResponse) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *CustomReportResponse) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
+}
+
+func (c *CustomReportResponse) GetSchemaID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.SchemaID
+}
+
+func (c *CustomReportResponse) GetTimeField() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TimeField
+}
+
+func (c *CustomReportResponse) GetTimeGranularity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TimeGranularity
+}
+
+func (c *CustomReportResponse) GetUpdatedAt() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.UpdatedAt
+}
+
+func (c *CustomReportResponse) GetUpdatedBy() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UpdatedBy
+}
+
+func (c *CustomReportResponse) GetUpdatedByType() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UpdatedByType
+}
+
+func (c *CustomReportResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetBreakdowns sets the Breakdowns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetBreakdowns(breakdowns []string) {
+	c.Breakdowns = breakdowns
+	c.require(customReportResponseFieldBreakdowns)
+}
+
+// SetConnectionID sets the ConnectionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetConnectionID(connectionID *string) {
+	c.ConnectionID = connectionID
+	c.require(customReportResponseFieldConnectionID)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetCreatedAt(createdAt *time.Time) {
+	c.CreatedAt = createdAt
+	c.require(customReportResponseFieldCreatedAt)
+}
+
+// SetCreatedBy sets the CreatedBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetCreatedBy(createdBy *string) {
+	c.CreatedBy = createdBy
+	c.require(customReportResponseFieldCreatedBy)
+}
+
+// SetCreatedByType sets the CreatedByType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetCreatedByType(createdByType *string) {
+	c.CreatedByType = createdByType
+	c.require(customReportResponseFieldCreatedByType)
+}
+
+// SetDataset sets the Dataset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetDataset(dataset *string) {
+	c.Dataset = dataset
+	c.require(customReportResponseFieldDataset)
+}
+
+// SetFields sets the Fields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetFields(fields []string) {
+	c.Fields = fields
+	c.require(customReportResponseFieldFields)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetID(id *string) {
+	c.ID = id
+	c.require(customReportResponseFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetName(name *string) {
+	c.Name = name
+	c.require(customReportResponseFieldName)
+}
+
+// SetSchemaID sets the SchemaID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetSchemaID(schemaID *string) {
+	c.SchemaID = schemaID
+	c.require(customReportResponseFieldSchemaID)
+}
+
+// SetTimeField sets the TimeField field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetTimeField(timeField *string) {
+	c.TimeField = timeField
+	c.require(customReportResponseFieldTimeField)
+}
+
+// SetTimeGranularity sets the TimeGranularity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetTimeGranularity(timeGranularity *string) {
+	c.TimeGranularity = timeGranularity
+	c.require(customReportResponseFieldTimeGranularity)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetUpdatedAt(updatedAt *time.Time) {
+	c.UpdatedAt = updatedAt
+	c.require(customReportResponseFieldUpdatedAt)
+}
+
+// SetUpdatedBy sets the UpdatedBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetUpdatedBy(updatedBy *string) {
+	c.UpdatedBy = updatedBy
+	c.require(customReportResponseFieldUpdatedBy)
+}
+
+// SetUpdatedByType sets the UpdatedByType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportResponse) SetUpdatedByType(updatedByType *string) {
+	c.UpdatedByType = updatedByType
+	c.require(customReportResponseFieldUpdatedByType)
+}
+
+func (c *CustomReportResponse) UnmarshalJSON(data []byte) error {
+	type embed CustomReportResponse
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
+		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*c = CustomReportResponse(unmarshaler.embed)
+	c.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	c.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportResponse) MarshalJSON() ([]byte, error) {
+	type embed CustomReportResponse
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
+		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
+	}{
+		embed:     embed(*c),
+		CreatedAt: internal.NewOptionalDateTime(c.CreatedAt),
+		UpdatedAt: internal.NewOptionalDateTime(c.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportTimeOptionFieldDescription = big.NewInt(1 << 0)
+	customReportTimeOptionFieldField       = big.NewInt(1 << 1)
+	customReportTimeOptionFieldGranularity = big.NewInt(1 << 2)
+	customReportTimeOptionFieldLabel       = big.NewInt(1 << 3)
+)
+
+type CustomReportTimeOption struct {
+	// What the option produces
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Time field the option binds; empty for no time breakdown
+	Field *string `json:"field,omitempty" url:"field,omitempty"`
+	// Grain of the time field
+	Granularity *string `json:"granularity,omitempty" url:"granularity,omitempty"`
+	// Display label of the option
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportTimeOption) GetDescription() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Description
+}
+
+func (c *CustomReportTimeOption) GetField() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Field
+}
+
+func (c *CustomReportTimeOption) GetGranularity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Granularity
+}
+
+func (c *CustomReportTimeOption) GetLabel() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Label
+}
+
+func (c *CustomReportTimeOption) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportTimeOption) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportTimeOption) SetDescription(description *string) {
+	c.Description = description
+	c.require(customReportTimeOptionFieldDescription)
+}
+
+// SetField sets the Field field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportTimeOption) SetField(field *string) {
+	c.Field = field
+	c.require(customReportTimeOptionFieldField)
+}
+
+// SetGranularity sets the Granularity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportTimeOption) SetGranularity(granularity *string) {
+	c.Granularity = granularity
+	c.require(customReportTimeOptionFieldGranularity)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportTimeOption) SetLabel(label *string) {
+	c.Label = label
+	c.require(customReportTimeOptionFieldLabel)
+}
+
+func (c *CustomReportTimeOption) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportTimeOption
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportTimeOption(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportTimeOption) MarshalJSON() ([]byte, error) {
+	type embed CustomReportTimeOption
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportTimeOption) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportValidationFieldErrors = big.NewInt(1 << 0)
+	customReportValidationFieldValid  = big.NewInt(1 << 1)
+)
+
+type CustomReportValidation struct {
+	// Why the definition cannot be saved; empty when it is valid
+	Errors []string `json:"errors,omitempty" url:"errors,omitempty"`
+	// Whether the definition can be saved
+	Valid *bool `json:"valid,omitempty" url:"valid,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportValidation) GetErrors() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Errors
+}
+
+func (c *CustomReportValidation) GetValid() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Valid
+}
+
+func (c *CustomReportValidation) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportValidation) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetErrors sets the Errors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportValidation) SetErrors(errors []string) {
+	c.Errors = errors
+	c.require(customReportValidationFieldErrors)
+}
+
+// SetValid sets the Valid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportValidation) SetValid(valid *bool) {
+	c.Valid = valid
+	c.require(customReportValidationFieldValid)
+}
+
+func (c *CustomReportValidation) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportValidation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportValidation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportValidation) MarshalJSON() ([]byte, error) {
+	type embed CustomReportValidation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportValidation) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	customReportValidationEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type CustomReportValidationEnvelope struct {
+	// The validation result
+	Data *CustomReportValidation `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CustomReportValidationEnvelope) GetData() *CustomReportValidation {
+	if c == nil {
+		return nil
+	}
+	return c.Data
+}
+
+func (c *CustomReportValidationEnvelope) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CustomReportValidationEnvelope) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomReportValidationEnvelope) SetData(data *CustomReportValidation) {
+	c.Data = data
+	c.require(customReportValidationEnvelopeFieldData)
+}
+
+func (c *CustomReportValidationEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler CustomReportValidationEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CustomReportValidationEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CustomReportValidationEnvelope) MarshalJSON() ([]byte, error) {
+	type embed CustomReportValidationEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CustomReportValidationEnvelope) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
 	deletedHarborContextDraftEnvelopeFieldData = big.NewInt(1 << 0)
 )
 
@@ -21515,17 +22865,17 @@ var (
 )
 
 type LogsIndexResponse struct {
-	// Count and retrieval URL for the log of records deleted at the destination; omitted when no records were deleted
+	// Count and retrieval URL for the log of records deleted at the destination; omitted when the execution logged none
 	Deletes *LogsIndexEntry `json:"deletes,omitempty" url:"deletes,omitempty"`
-	// Count and retrieval URL for the log of records that failed to write; omitted when no errors were produced
+	// Count and retrieval URL for the log of records that failed to write; omitted when the execution logged none
 	Errors *LogsIndexEntry `json:"errors,omitempty" url:"errors,omitempty"`
-	// Count and retrieval URL for the log of records inserted at the destination; omitted when no records were inserted
+	// Count and retrieval URL for the log of records inserted at the destination; omitted when the execution logged none
 	Inserts *LogsIndexEntry `json:"inserts,omitempty" url:"inserts,omitempty"`
-	// Count and retrieval URL for the log of every record processed by the execution; omitted when no records were processed
+	// Count and retrieval URL for the log of every record processed by the execution; omitted when the execution logged none
 	Records *LogsIndexEntry `json:"records,omitempty" url:"records,omitempty"`
-	// Count and retrieval URL for the log of records updated at the destination; omitted when no records were updated
+	// Count and retrieval URL for the log of records updated at the destination; omitted when the execution logged none
 	Updates *LogsIndexEntry `json:"updates,omitempty" url:"updates,omitempty"`
-	// Count and retrieval URL for the log of records that produced warnings during the write; omitted when no warnings were produced
+	// Count and retrieval URL for the log of records that produced warnings during the write; omitted when the execution logged none
 	Warnings *LogsIndexEntry `json:"warnings,omitempty" url:"warnings,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -24749,6 +26099,1059 @@ func (s *SchemaOperationIdempotency) String() string {
 }
 
 type SchemaRecord = map[string]any
+
+var (
+	setSlackSyncNotificationRequestFieldChannelID      = big.NewInt(1 << 0)
+	setSlackSyncNotificationRequestFieldInstallationID = big.NewInt(1 << 1)
+)
+
+type SetSlackSyncNotificationRequest struct {
+	// ID of an eligible Slack channel where Polytomic is invited
+	ChannelID string `json:"channel_id" url:"channel_id"`
+	// Organization-specific installation ID from the Slack workspace list
+	InstallationID string `json:"installation_id" url:"installation_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SetSlackSyncNotificationRequest) GetChannelID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ChannelID
+}
+
+func (s *SetSlackSyncNotificationRequest) GetInstallationID() string {
+	if s == nil {
+		return ""
+	}
+	return s.InstallationID
+}
+
+func (s *SetSlackSyncNotificationRequest) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SetSlackSyncNotificationRequest) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSlackSyncNotificationRequest) SetChannelID(channelID string) {
+	s.ChannelID = channelID
+	s.require(setSlackSyncNotificationRequestFieldChannelID)
+}
+
+// SetInstallationID sets the InstallationID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSlackSyncNotificationRequest) SetInstallationID(installationID string) {
+	s.InstallationID = installationID
+	s.require(setSlackSyncNotificationRequestFieldInstallationID)
+}
+
+func (s *SetSlackSyncNotificationRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetSlackSyncNotificationRequest
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SetSlackSyncNotificationRequest(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SetSlackSyncNotificationRequest) MarshalJSON() ([]byte, error) {
+	type embed SetSlackSyncNotificationRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SetSlackSyncNotificationRequest) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	slackChannelFieldID         = big.NewInt(1 << 0)
+	slackChannelFieldName       = big.NewInt(1 << 1)
+	slackChannelFieldVisibility = big.NewInt(1 << 2)
+)
+
+type SlackChannel struct {
+	// Slack channel ID
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// Slack channel name
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Channel visibility
+	Visibility *SlackChannelVisibility `json:"visibility,omitempty" url:"visibility,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackChannel) GetID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ID
+}
+
+func (s *SlackChannel) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *SlackChannel) GetVisibility() *SlackChannelVisibility {
+	if s == nil {
+		return nil
+	}
+	return s.Visibility
+}
+
+func (s *SlackChannel) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackChannel) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackChannel) SetID(id *string) {
+	s.ID = id
+	s.require(slackChannelFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackChannel) SetName(name *string) {
+	s.Name = name
+	s.require(slackChannelFieldName)
+}
+
+// SetVisibility sets the Visibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackChannel) SetVisibility(visibility *SlackChannelVisibility) {
+	s.Visibility = visibility
+	s.require(slackChannelFieldVisibility)
+}
+
+func (s *SlackChannel) UnmarshalJSON(data []byte) error {
+	type unmarshaler SlackChannel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SlackChannel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackChannel) MarshalJSON() ([]byte, error) {
+	type embed SlackChannel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackChannel) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Channel visibility
+type SlackChannelVisibility string
+
+const (
+	SlackChannelVisibilityPublic  SlackChannelVisibility = "public"
+	SlackChannelVisibilityPrivate SlackChannelVisibility = "private"
+)
+
+func NewSlackChannelVisibilityFromString(s string) (SlackChannelVisibility, error) {
+	switch s {
+	case "public":
+		return SlackChannelVisibilityPublic, nil
+	case "private":
+		return SlackChannelVisibilityPrivate, nil
+	}
+	var t SlackChannelVisibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SlackChannelVisibility) Ptr() *SlackChannelVisibility {
+	return &s
+}
+
+var (
+	slackChannelsEnvelopeFieldData       = big.NewInt(1 << 0)
+	slackChannelsEnvelopeFieldPagination = big.NewInt(1 << 1)
+)
+
+type SlackChannelsEnvelope struct {
+	// Eligible channels on this page; may be empty even when another page exists
+	Data []*SlackChannel `json:"data,omitempty" url:"data,omitempty"`
+	// Continue until next_page_token is empty
+	Pagination *PaginationDetails `json:"pagination,omitempty" url:"pagination,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackChannelsEnvelope) GetData() []*SlackChannel {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SlackChannelsEnvelope) GetPagination() *PaginationDetails {
+	if s == nil {
+		return nil
+	}
+	return s.Pagination
+}
+
+func (s *SlackChannelsEnvelope) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackChannelsEnvelope) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackChannelsEnvelope) SetData(data []*SlackChannel) {
+	s.Data = data
+	s.require(slackChannelsEnvelopeFieldData)
+}
+
+// SetPagination sets the Pagination field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackChannelsEnvelope) SetPagination(pagination *PaginationDetails) {
+	s.Pagination = pagination
+	s.require(slackChannelsEnvelopeFieldPagination)
+}
+
+func (s *SlackChannelsEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler SlackChannelsEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SlackChannelsEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackChannelsEnvelope) MarshalJSON() ([]byte, error) {
+	type embed SlackChannelsEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackChannelsEnvelope) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	slackNotificationBindingFieldChannelID      = big.NewInt(1 << 0)
+	slackNotificationBindingFieldChannelName    = big.NewInt(1 << 1)
+	slackNotificationBindingFieldInstallationID = big.NewInt(1 << 2)
+	slackNotificationBindingFieldVisibility     = big.NewInt(1 << 3)
+	slackNotificationBindingFieldWorkspaceName  = big.NewInt(1 << 4)
+)
+
+type SlackNotificationBinding struct {
+	// Slack channel ID
+	ChannelID *string `json:"channel_id,omitempty" url:"channel_id,omitempty"`
+	// Channel name saved when this channel was selected
+	ChannelName *string `json:"channel_name,omitempty" url:"channel_name,omitempty"`
+	// Organization-specific installation ID from the Slack workspace list
+	InstallationID *string `json:"installation_id,omitempty" url:"installation_id,omitempty"`
+	// Channel visibility when it was selected
+	Visibility *SlackNotificationBindingVisibility `json:"visibility,omitempty" url:"visibility,omitempty"`
+	// Workspace name saved when this channel was selected
+	WorkspaceName *string `json:"workspace_name,omitempty" url:"workspace_name,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackNotificationBinding) GetChannelID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ChannelID
+}
+
+func (s *SlackNotificationBinding) GetChannelName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ChannelName
+}
+
+func (s *SlackNotificationBinding) GetInstallationID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.InstallationID
+}
+
+func (s *SlackNotificationBinding) GetVisibility() *SlackNotificationBindingVisibility {
+	if s == nil {
+		return nil
+	}
+	return s.Visibility
+}
+
+func (s *SlackNotificationBinding) GetWorkspaceName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.WorkspaceName
+}
+
+func (s *SlackNotificationBinding) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackNotificationBinding) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationBinding) SetChannelID(channelID *string) {
+	s.ChannelID = channelID
+	s.require(slackNotificationBindingFieldChannelID)
+}
+
+// SetChannelName sets the ChannelName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationBinding) SetChannelName(channelName *string) {
+	s.ChannelName = channelName
+	s.require(slackNotificationBindingFieldChannelName)
+}
+
+// SetInstallationID sets the InstallationID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationBinding) SetInstallationID(installationID *string) {
+	s.InstallationID = installationID
+	s.require(slackNotificationBindingFieldInstallationID)
+}
+
+// SetVisibility sets the Visibility field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationBinding) SetVisibility(visibility *SlackNotificationBindingVisibility) {
+	s.Visibility = visibility
+	s.require(slackNotificationBindingFieldVisibility)
+}
+
+// SetWorkspaceName sets the WorkspaceName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationBinding) SetWorkspaceName(workspaceName *string) {
+	s.WorkspaceName = workspaceName
+	s.require(slackNotificationBindingFieldWorkspaceName)
+}
+
+func (s *SlackNotificationBinding) UnmarshalJSON(data []byte) error {
+	type unmarshaler SlackNotificationBinding
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SlackNotificationBinding(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackNotificationBinding) MarshalJSON() ([]byte, error) {
+	type embed SlackNotificationBinding
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackNotificationBinding) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Channel visibility when it was selected
+type SlackNotificationBindingVisibility string
+
+const (
+	SlackNotificationBindingVisibilityPublic  SlackNotificationBindingVisibility = "public"
+	SlackNotificationBindingVisibilityPrivate SlackNotificationBindingVisibility = "private"
+)
+
+func NewSlackNotificationBindingVisibilityFromString(s string) (SlackNotificationBindingVisibility, error) {
+	switch s {
+	case "public":
+		return SlackNotificationBindingVisibilityPublic, nil
+	case "private":
+		return SlackNotificationBindingVisibilityPrivate, nil
+	}
+	var t SlackNotificationBindingVisibility
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SlackNotificationBindingVisibility) Ptr() *SlackNotificationBindingVisibility {
+	return &s
+}
+
+var (
+	slackNotificationEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type SlackNotificationEnvelope struct {
+	// Slack error notification configuration
+	Data *SlackNotificationSettings `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackNotificationEnvelope) GetData() *SlackNotificationSettings {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SlackNotificationEnvelope) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackNotificationEnvelope) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationEnvelope) SetData(data *SlackNotificationSettings) {
+	s.Data = data
+	s.require(slackNotificationEnvelopeFieldData)
+}
+
+func (s *SlackNotificationEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler SlackNotificationEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SlackNotificationEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackNotificationEnvelope) MarshalJSON() ([]byte, error) {
+	type embed SlackNotificationEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackNotificationEnvelope) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	slackNotificationSettingsFieldBinding          = big.NewInt(1 << 0)
+	slackNotificationSettingsFieldDefaultBinding   = big.NewInt(1 << 1)
+	slackNotificationSettingsFieldEffectiveBinding = big.NewInt(1 << 2)
+	slackNotificationSettingsFieldSource           = big.NewInt(1 << 3)
+)
+
+type SlackNotificationSettings struct {
+	// Channel explicitly selected at this scope, or null
+	Binding *SlackNotificationBinding `json:"binding,omitempty" url:"binding,omitempty"`
+	// Organization default for a sync, or null
+	DefaultBinding *SlackNotificationBinding `json:"default_binding,omitempty" url:"default_binding,omitempty"`
+	// Configured channel after applying inheritance; this is not a delivery health check
+	EffectiveBinding *SlackNotificationBinding `json:"effective_binding,omitempty" url:"effective_binding,omitempty"`
+	// Scope supplying the effective channel
+	Source *SlackNotificationSettingsSource `json:"source,omitempty" url:"source,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackNotificationSettings) GetBinding() *SlackNotificationBinding {
+	if s == nil {
+		return nil
+	}
+	return s.Binding
+}
+
+func (s *SlackNotificationSettings) GetDefaultBinding() *SlackNotificationBinding {
+	if s == nil {
+		return nil
+	}
+	return s.DefaultBinding
+}
+
+func (s *SlackNotificationSettings) GetEffectiveBinding() *SlackNotificationBinding {
+	if s == nil {
+		return nil
+	}
+	return s.EffectiveBinding
+}
+
+func (s *SlackNotificationSettings) GetSource() *SlackNotificationSettingsSource {
+	if s == nil {
+		return nil
+	}
+	return s.Source
+}
+
+func (s *SlackNotificationSettings) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackNotificationSettings) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetBinding sets the Binding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationSettings) SetBinding(binding *SlackNotificationBinding) {
+	s.Binding = binding
+	s.require(slackNotificationSettingsFieldBinding)
+}
+
+// SetDefaultBinding sets the DefaultBinding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationSettings) SetDefaultBinding(defaultBinding *SlackNotificationBinding) {
+	s.DefaultBinding = defaultBinding
+	s.require(slackNotificationSettingsFieldDefaultBinding)
+}
+
+// SetEffectiveBinding sets the EffectiveBinding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationSettings) SetEffectiveBinding(effectiveBinding *SlackNotificationBinding) {
+	s.EffectiveBinding = effectiveBinding
+	s.require(slackNotificationSettingsFieldEffectiveBinding)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackNotificationSettings) SetSource(source *SlackNotificationSettingsSource) {
+	s.Source = source
+	s.require(slackNotificationSettingsFieldSource)
+}
+
+func (s *SlackNotificationSettings) UnmarshalJSON(data []byte) error {
+	type unmarshaler SlackNotificationSettings
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SlackNotificationSettings(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackNotificationSettings) MarshalJSON() ([]byte, error) {
+	type embed SlackNotificationSettings
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackNotificationSettings) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Scope supplying the effective channel
+type SlackNotificationSettingsSource string
+
+const (
+	SlackNotificationSettingsSourceSync         SlackNotificationSettingsSource = "sync"
+	SlackNotificationSettingsSourceOrganization SlackNotificationSettingsSource = "organization"
+	SlackNotificationSettingsSourceNone         SlackNotificationSettingsSource = "none"
+)
+
+func NewSlackNotificationSettingsSourceFromString(s string) (SlackNotificationSettingsSource, error) {
+	switch s {
+	case "sync":
+		return SlackNotificationSettingsSourceSync, nil
+	case "organization":
+		return SlackNotificationSettingsSourceOrganization, nil
+	case "none":
+		return SlackNotificationSettingsSourceNone, nil
+	}
+	var t SlackNotificationSettingsSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SlackNotificationSettingsSource) Ptr() *SlackNotificationSettingsSource {
+	return &s
+}
+
+var (
+	slackWorkspaceFieldID          = big.NewInt(1 << 0)
+	slackWorkspaceFieldInstalledAt = big.NewInt(1 << 1)
+	slackWorkspaceFieldStatus      = big.NewInt(1 << 2)
+	slackWorkspaceFieldTeamID      = big.NewInt(1 << 3)
+	slackWorkspaceFieldTeamName    = big.NewInt(1 << 4)
+	slackWorkspaceFieldUpdatedAt   = big.NewInt(1 << 5)
+)
+
+type SlackWorkspace struct {
+	// Organization-specific Slack installation ID used to configure notifications
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// Time the workspace was authorized
+	InstalledAt *time.Time `json:"installed_at,omitempty" url:"installed_at,omitempty"`
+	// Last known connection status
+	Status *string `json:"status,omitempty" url:"status,omitempty"`
+	// Slack workspace ID
+	TeamID *string `json:"team_id,omitempty" url:"team_id,omitempty"`
+	// Slack workspace name
+	TeamName *string `json:"team_name,omitempty" url:"team_name,omitempty"`
+	// Time the connection metadata was updated
+	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackWorkspace) GetID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ID
+}
+
+func (s *SlackWorkspace) GetInstalledAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.InstalledAt
+}
+
+func (s *SlackWorkspace) GetStatus() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Status
+}
+
+func (s *SlackWorkspace) GetTeamID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.TeamID
+}
+
+func (s *SlackWorkspace) GetTeamName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.TeamName
+}
+
+func (s *SlackWorkspace) GetUpdatedAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.UpdatedAt
+}
+
+func (s *SlackWorkspace) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackWorkspace) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspace) SetID(id *string) {
+	s.ID = id
+	s.require(slackWorkspaceFieldID)
+}
+
+// SetInstalledAt sets the InstalledAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspace) SetInstalledAt(installedAt *time.Time) {
+	s.InstalledAt = installedAt
+	s.require(slackWorkspaceFieldInstalledAt)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspace) SetStatus(status *string) {
+	s.Status = status
+	s.require(slackWorkspaceFieldStatus)
+}
+
+// SetTeamID sets the TeamID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspace) SetTeamID(teamID *string) {
+	s.TeamID = teamID
+	s.require(slackWorkspaceFieldTeamID)
+}
+
+// SetTeamName sets the TeamName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspace) SetTeamName(teamName *string) {
+	s.TeamName = teamName
+	s.require(slackWorkspaceFieldTeamName)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspace) SetUpdatedAt(updatedAt *time.Time) {
+	s.UpdatedAt = updatedAt
+	s.require(slackWorkspaceFieldUpdatedAt)
+}
+
+func (s *SlackWorkspace) UnmarshalJSON(data []byte) error {
+	type embed SlackWorkspace
+	var unmarshaler = struct {
+		embed
+		InstalledAt *internal.DateTime `json:"installed_at,omitempty"`
+		UpdatedAt   *internal.DateTime `json:"updated_at,omitempty"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = SlackWorkspace(unmarshaler.embed)
+	s.InstalledAt = unmarshaler.InstalledAt.TimePtr()
+	s.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackWorkspace) MarshalJSON() ([]byte, error) {
+	type embed SlackWorkspace
+	var marshaler = struct {
+		embed
+		InstalledAt *internal.DateTime `json:"installed_at,omitempty"`
+		UpdatedAt   *internal.DateTime `json:"updated_at,omitempty"`
+	}{
+		embed:       embed(*s),
+		InstalledAt: internal.NewOptionalDateTime(s.InstalledAt),
+		UpdatedAt:   internal.NewOptionalDateTime(s.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackWorkspace) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	slackWorkspacesEnvelopeFieldConfigured = big.NewInt(1 << 0)
+	slackWorkspacesEnvelopeFieldData       = big.NewInt(1 << 1)
+)
+
+type SlackWorkspacesEnvelope struct {
+	// Whether Slack integration is configured for this deployment
+	Configured *bool `json:"configured,omitempty" url:"configured,omitempty"`
+	// Slack workspaces linked to your Organization, including disconnected workspaces
+	Data []*SlackWorkspace `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SlackWorkspacesEnvelope) GetConfigured() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Configured
+}
+
+func (s *SlackWorkspacesEnvelope) GetData() []*SlackWorkspace {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SlackWorkspacesEnvelope) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SlackWorkspacesEnvelope) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetConfigured sets the Configured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspacesEnvelope) SetConfigured(configured *bool) {
+	s.Configured = configured
+	s.require(slackWorkspacesEnvelopeFieldConfigured)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackWorkspacesEnvelope) SetData(data []*SlackWorkspace) {
+	s.Data = data
+	s.require(slackWorkspacesEnvelopeFieldData)
+}
+
+func (s *SlackWorkspacesEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler SlackWorkspacesEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SlackWorkspacesEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SlackWorkspacesEnvelope) MarshalJSON() ([]byte, error) {
+	type embed SlackWorkspacesEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SlackWorkspacesEnvelope) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
 
 var (
 	sourceMetaFieldHasItems      = big.NewInt(1 << 0)

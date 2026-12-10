@@ -11,6 +11,53 @@ import (
 )
 
 var (
+	activateHarborScheduledTaskRequestFieldActive = big.NewInt(1 << 0)
+)
+
+type ActivateHarborScheduledTaskRequest struct {
+	// Whether the scheduled task should be active
+	Active bool `json:"active" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (a *ActivateHarborScheduledTaskRequest) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetActive sets the Active field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ActivateHarborScheduledTaskRequest) SetActive(active bool) {
+	a.Active = active
+	a.require(activateHarborScheduledTaskRequestFieldActive)
+}
+
+func (a *ActivateHarborScheduledTaskRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler ActivateHarborScheduledTaskRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*a = ActivateHarborScheduledTaskRequest(body)
+	return nil
+}
+
+func (a *ActivateHarborScheduledTaskRequest) MarshalJSON() ([]byte, error) {
+	type embed ActivateHarborScheduledTaskRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	harborsCloseSessionRequestFieldPolytomicMcpKeyID          = big.NewInt(1 << 0)
 	harborsCloseSessionRequestFieldPolytomicMcpTimestamp      = big.NewInt(1 << 1)
 	harborsCloseSessionRequestFieldPolytomicMcpNonce          = big.NewInt(1 << 2)
@@ -164,6 +211,93 @@ func (c *CreateHarborRequest) UnmarshalJSON(data []byte) error {
 
 func (c *CreateHarborRequest) MarshalJSON() ([]byte, error) {
 	type embed CreateHarborRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createHarborScheduledTaskRequestFieldApproveRoute = big.NewInt(1 << 0)
+	createHarborScheduledTaskRequestFieldChannelID    = big.NewInt(1 << 1)
+	createHarborScheduledTaskRequestFieldName         = big.NewInt(1 << 2)
+	createHarborScheduledTaskRequestFieldPrompt       = big.NewInt(1 << 3)
+	createHarborScheduledTaskRequestFieldSchedule     = big.NewInt(1 << 4)
+)
+
+type CreateHarborScheduledTaskRequest struct {
+	// Approve a changed Slack channel binding or installation
+	ApproveRoute *bool `json:"approve_route,omitempty" url:"-"`
+	// Expected ID of the Harbor's linked Slack channel
+	ChannelID string `json:"channel_id" url:"-"`
+	// Name of the scheduled task within the Harbor
+	Name string `json:"name" url:"-"`
+	// Markdown instructions for the Harbor agent
+	Prompt string `json:"prompt" url:"-"`
+	// Recurring schedule in the specified time zone, at most once per hour
+	Schedule *ScheduledtaskScheduledTaskScheduleDefinition `json:"schedule" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateHarborScheduledTaskRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetApproveRoute sets the ApproveRoute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateHarborScheduledTaskRequest) SetApproveRoute(approveRoute *bool) {
+	c.ApproveRoute = approveRoute
+	c.require(createHarborScheduledTaskRequestFieldApproveRoute)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateHarborScheduledTaskRequest) SetChannelID(channelID string) {
+	c.ChannelID = channelID
+	c.require(createHarborScheduledTaskRequestFieldChannelID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateHarborScheduledTaskRequest) SetName(name string) {
+	c.Name = name
+	c.require(createHarborScheduledTaskRequestFieldName)
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateHarborScheduledTaskRequest) SetPrompt(prompt string) {
+	c.Prompt = prompt
+	c.require(createHarborScheduledTaskRequestFieldPrompt)
+}
+
+// SetSchedule sets the Schedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateHarborScheduledTaskRequest) SetSchedule(schedule *ScheduledtaskScheduledTaskScheduleDefinition) {
+	c.Schedule = schedule
+	c.require(createHarborScheduledTaskRequestFieldSchedule)
+}
+
+func (c *CreateHarborScheduledTaskRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateHarborScheduledTaskRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateHarborScheduledTaskRequest(body)
+	return nil
+}
+
+func (c *CreateHarborScheduledTaskRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateHarborScheduledTaskRequest
 	var marshaler = struct {
 		embed
 	}{
@@ -394,6 +528,53 @@ func (r *RunHarborQueryRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	runHarborScheduledTaskRequestFieldPublish = big.NewInt(1 << 0)
+)
+
+type RunHarborScheduledTaskRequest struct {
+	// Must be true to confirm publication to Slack
+	Publish bool `json:"publish" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RunHarborScheduledTaskRequest) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetPublish sets the Publish field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RunHarborScheduledTaskRequest) SetPublish(publish bool) {
+	r.Publish = publish
+	r.require(runHarborScheduledTaskRequestFieldPublish)
+}
+
+func (r *RunHarborScheduledTaskRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler RunHarborScheduledTaskRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*r = RunHarborScheduledTaskRequest(body)
+	return nil
+}
+
+func (r *RunHarborScheduledTaskRequest) MarshalJSON() ([]byte, error) {
+	type embed RunHarborScheduledTaskRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	updateHarborRequestFieldDescription = big.NewInt(1 << 0)
 	updateHarborRequestFieldName        = big.NewInt(1 << 1)
 )
@@ -441,6 +622,83 @@ func (u *UpdateHarborRequest) UnmarshalJSON(data []byte) error {
 
 func (u *UpdateHarborRequest) MarshalJSON() ([]byte, error) {
 	type embed UpdateHarborRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateHarborScheduledTaskRequestFieldApproveRoute = big.NewInt(1 << 0)
+	updateHarborScheduledTaskRequestFieldChannelID    = big.NewInt(1 << 1)
+	updateHarborScheduledTaskRequestFieldPrompt       = big.NewInt(1 << 2)
+	updateHarborScheduledTaskRequestFieldSchedule     = big.NewInt(1 << 3)
+)
+
+type UpdateHarborScheduledTaskRequest struct {
+	// Approve a changed Slack channel binding or installation
+	ApproveRoute *bool `json:"approve_route,omitempty" url:"-"`
+	// Expected ID of the Harbor's linked Slack channel
+	ChannelID string `json:"channel_id" url:"-"`
+	// Markdown instructions for the Harbor agent
+	Prompt string `json:"prompt" url:"-"`
+	// Recurring schedule in the specified time zone, at most once per hour
+	Schedule *ScheduledtaskScheduledTaskScheduleDefinition `json:"schedule" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateHarborScheduledTaskRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetApproveRoute sets the ApproveRoute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHarborScheduledTaskRequest) SetApproveRoute(approveRoute *bool) {
+	u.ApproveRoute = approveRoute
+	u.require(updateHarborScheduledTaskRequestFieldApproveRoute)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHarborScheduledTaskRequest) SetChannelID(channelID string) {
+	u.ChannelID = channelID
+	u.require(updateHarborScheduledTaskRequestFieldChannelID)
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHarborScheduledTaskRequest) SetPrompt(prompt string) {
+	u.Prompt = prompt
+	u.require(updateHarborScheduledTaskRequestFieldPrompt)
+}
+
+// SetSchedule sets the Schedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHarborScheduledTaskRequest) SetSchedule(schedule *ScheduledtaskScheduledTaskScheduleDefinition) {
+	u.Schedule = schedule
+	u.require(updateHarborScheduledTaskRequestFieldSchedule)
+}
+
+func (u *UpdateHarborScheduledTaskRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateHarborScheduledTaskRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateHarborScheduledTaskRequest(body)
+	return nil
+}
+
+func (u *UpdateHarborScheduledTaskRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateHarborScheduledTaskRequest
 	var marshaler = struct {
 		embed
 	}{
@@ -1736,6 +1994,358 @@ func (h *HarborResponse) String() string {
 }
 
 var (
+	harborScheduledTaskActivationFieldActive = big.NewInt(1 << 0)
+	harborScheduledTaskActivationFieldID     = big.NewInt(1 << 1)
+)
+
+type HarborScheduledTaskActivation struct {
+	Active *bool   `json:"active,omitempty" url:"active,omitempty"`
+	ID     *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (h *HarborScheduledTaskActivation) GetActive() *bool {
+	if h == nil {
+		return nil
+	}
+	return h.Active
+}
+
+func (h *HarborScheduledTaskActivation) GetID() *string {
+	if h == nil {
+		return nil
+	}
+	return h.ID
+}
+
+func (h *HarborScheduledTaskActivation) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
+	return h.extraProperties
+}
+
+func (h *HarborScheduledTaskActivation) require(field *big.Int) {
+	if h.explicitFields == nil {
+		h.explicitFields = big.NewInt(0)
+	}
+	h.explicitFields.Or(h.explicitFields, field)
+}
+
+// SetActive sets the Active field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HarborScheduledTaskActivation) SetActive(active *bool) {
+	h.Active = active
+	h.require(harborScheduledTaskActivationFieldActive)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HarborScheduledTaskActivation) SetID(id *string) {
+	h.ID = id
+	h.require(harborScheduledTaskActivationFieldID)
+}
+
+func (h *HarborScheduledTaskActivation) UnmarshalJSON(data []byte) error {
+	type unmarshaler HarborScheduledTaskActivation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*h = HarborScheduledTaskActivation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *h)
+	if err != nil {
+		return err
+	}
+	h.extraProperties = extraProperties
+	h.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (h *HarborScheduledTaskActivation) MarshalJSON() ([]byte, error) {
+	type embed HarborScheduledTaskActivation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*h),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, h.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (h *HarborScheduledTaskActivation) String() string {
+	if h == nil {
+		return "<nil>"
+	}
+	if len(h.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(h); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", h)
+}
+
+var (
+	harborScheduledTaskActivationEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type HarborScheduledTaskActivationEnvelope struct {
+	Data *HarborScheduledTaskActivation `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (h *HarborScheduledTaskActivationEnvelope) GetData() *HarborScheduledTaskActivation {
+	if h == nil {
+		return nil
+	}
+	return h.Data
+}
+
+func (h *HarborScheduledTaskActivationEnvelope) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
+	return h.extraProperties
+}
+
+func (h *HarborScheduledTaskActivationEnvelope) require(field *big.Int) {
+	if h.explicitFields == nil {
+		h.explicitFields = big.NewInt(0)
+	}
+	h.explicitFields.Or(h.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HarborScheduledTaskActivationEnvelope) SetData(data *HarborScheduledTaskActivation) {
+	h.Data = data
+	h.require(harborScheduledTaskActivationEnvelopeFieldData)
+}
+
+func (h *HarborScheduledTaskActivationEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler HarborScheduledTaskActivationEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*h = HarborScheduledTaskActivationEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *h)
+	if err != nil {
+		return err
+	}
+	h.extraProperties = extraProperties
+	h.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (h *HarborScheduledTaskActivationEnvelope) MarshalJSON() ([]byte, error) {
+	type embed HarborScheduledTaskActivationEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*h),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, h.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (h *HarborScheduledTaskActivationEnvelope) String() string {
+	if h == nil {
+		return "<nil>"
+	}
+	if len(h.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(h); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", h)
+}
+
+var (
+	harborScheduledTaskEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type HarborScheduledTaskEnvelope struct {
+	Data *ScheduledtaskScheduledTaskConfiguration `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (h *HarborScheduledTaskEnvelope) GetData() *ScheduledtaskScheduledTaskConfiguration {
+	if h == nil {
+		return nil
+	}
+	return h.Data
+}
+
+func (h *HarborScheduledTaskEnvelope) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
+	return h.extraProperties
+}
+
+func (h *HarborScheduledTaskEnvelope) require(field *big.Int) {
+	if h.explicitFields == nil {
+		h.explicitFields = big.NewInt(0)
+	}
+	h.explicitFields.Or(h.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HarborScheduledTaskEnvelope) SetData(data *ScheduledtaskScheduledTaskConfiguration) {
+	h.Data = data
+	h.require(harborScheduledTaskEnvelopeFieldData)
+}
+
+func (h *HarborScheduledTaskEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler HarborScheduledTaskEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*h = HarborScheduledTaskEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *h)
+	if err != nil {
+		return err
+	}
+	h.extraProperties = extraProperties
+	h.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (h *HarborScheduledTaskEnvelope) MarshalJSON() ([]byte, error) {
+	type embed HarborScheduledTaskEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*h),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, h.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (h *HarborScheduledTaskEnvelope) String() string {
+	if h == nil {
+		return "<nil>"
+	}
+	if len(h.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(h); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", h)
+}
+
+var (
+	harborScheduledTaskListEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type HarborScheduledTaskListEnvelope struct {
+	Data []*ScheduledtaskScheduledTaskConfiguration `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (h *HarborScheduledTaskListEnvelope) GetData() []*ScheduledtaskScheduledTaskConfiguration {
+	if h == nil {
+		return nil
+	}
+	return h.Data
+}
+
+func (h *HarborScheduledTaskListEnvelope) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
+	return h.extraProperties
+}
+
+func (h *HarborScheduledTaskListEnvelope) require(field *big.Int) {
+	if h.explicitFields == nil {
+		h.explicitFields = big.NewInt(0)
+	}
+	h.explicitFields.Or(h.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HarborScheduledTaskListEnvelope) SetData(data []*ScheduledtaskScheduledTaskConfiguration) {
+	h.Data = data
+	h.require(harborScheduledTaskListEnvelopeFieldData)
+}
+
+func (h *HarborScheduledTaskListEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler HarborScheduledTaskListEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*h = HarborScheduledTaskListEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *h)
+	if err != nil {
+		return err
+	}
+	h.extraProperties = extraProperties
+	h.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (h *HarborScheduledTaskListEnvelope) MarshalJSON() ([]byte, error) {
+	type embed HarborScheduledTaskListEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*h),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, h.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (h *HarborScheduledTaskListEnvelope) String() string {
+	if h == nil {
+		return "<nil>"
+	}
+	if len(h.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(h); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", h)
+}
+
+var (
 	harborStatusEnvelopeFieldData = big.NewInt(1 << 0)
 )
 
@@ -2244,6 +2854,174 @@ func (h *HarborStatusScheduleResponse) String() string {
 }
 
 var (
+	queuedHarborScheduledTaskFieldRunID = big.NewInt(1 << 0)
+)
+
+type QueuedHarborScheduledTask struct {
+	RunID *string `json:"run_id,omitempty" url:"run_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (q *QueuedHarborScheduledTask) GetRunID() *string {
+	if q == nil {
+		return nil
+	}
+	return q.RunID
+}
+
+func (q *QueuedHarborScheduledTask) GetExtraProperties() map[string]interface{} {
+	if q == nil {
+		return nil
+	}
+	return q.extraProperties
+}
+
+func (q *QueuedHarborScheduledTask) require(field *big.Int) {
+	if q.explicitFields == nil {
+		q.explicitFields = big.NewInt(0)
+	}
+	q.explicitFields.Or(q.explicitFields, field)
+}
+
+// SetRunID sets the RunID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (q *QueuedHarborScheduledTask) SetRunID(runID *string) {
+	q.RunID = runID
+	q.require(queuedHarborScheduledTaskFieldRunID)
+}
+
+func (q *QueuedHarborScheduledTask) UnmarshalJSON(data []byte) error {
+	type unmarshaler QueuedHarborScheduledTask
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*q = QueuedHarborScheduledTask(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *q)
+	if err != nil {
+		return err
+	}
+	q.extraProperties = extraProperties
+	q.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (q *QueuedHarborScheduledTask) MarshalJSON() ([]byte, error) {
+	type embed QueuedHarborScheduledTask
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*q),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, q.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (q *QueuedHarborScheduledTask) String() string {
+	if q == nil {
+		return "<nil>"
+	}
+	if len(q.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(q.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(q); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", q)
+}
+
+var (
+	queuedHarborScheduledTaskEnvelopeFieldData = big.NewInt(1 << 0)
+)
+
+type QueuedHarborScheduledTaskEnvelope struct {
+	Data *QueuedHarborScheduledTask `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (q *QueuedHarborScheduledTaskEnvelope) GetData() *QueuedHarborScheduledTask {
+	if q == nil {
+		return nil
+	}
+	return q.Data
+}
+
+func (q *QueuedHarborScheduledTaskEnvelope) GetExtraProperties() map[string]interface{} {
+	if q == nil {
+		return nil
+	}
+	return q.extraProperties
+}
+
+func (q *QueuedHarborScheduledTaskEnvelope) require(field *big.Int) {
+	if q.explicitFields == nil {
+		q.explicitFields = big.NewInt(0)
+	}
+	q.explicitFields.Or(q.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (q *QueuedHarborScheduledTaskEnvelope) SetData(data *QueuedHarborScheduledTask) {
+	q.Data = data
+	q.require(queuedHarborScheduledTaskEnvelopeFieldData)
+}
+
+func (q *QueuedHarborScheduledTaskEnvelope) UnmarshalJSON(data []byte) error {
+	type unmarshaler QueuedHarborScheduledTaskEnvelope
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*q = QueuedHarborScheduledTaskEnvelope(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *q)
+	if err != nil {
+		return err
+	}
+	q.extraProperties = extraProperties
+	q.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (q *QueuedHarborScheduledTaskEnvelope) MarshalJSON() ([]byte, error) {
+	type embed QueuedHarborScheduledTaskEnvelope
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*q),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, q.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (q *QueuedHarborScheduledTaskEnvelope) String() string {
+	if q == nil {
+		return "<nil>"
+	}
+	if len(q.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(q.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(q); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", q)
+}
+
+var (
 	registerHarborSessionEnvelopeFieldData = big.NewInt(1 << 0)
 )
 
@@ -2453,4 +3231,580 @@ func (r *RegisterHarborSessionResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	scheduledtaskScheduledTaskConfigurationFieldActive    = big.NewInt(1 << 0)
+	scheduledtaskScheduledTaskConfigurationFieldChannelID = big.NewInt(1 << 1)
+	scheduledtaskScheduledTaskConfigurationFieldID        = big.NewInt(1 << 2)
+	scheduledtaskScheduledTaskConfigurationFieldLatestRun = big.NewInt(1 << 3)
+	scheduledtaskScheduledTaskConfigurationFieldName      = big.NewInt(1 << 4)
+	scheduledtaskScheduledTaskConfigurationFieldNextDueAt = big.NewInt(1 << 5)
+	scheduledtaskScheduledTaskConfigurationFieldPrompt    = big.NewInt(1 << 6)
+	scheduledtaskScheduledTaskConfigurationFieldSchedule  = big.NewInt(1 << 7)
+)
+
+type ScheduledtaskScheduledTaskConfiguration struct {
+	Active    *bool                                         `json:"active,omitempty" url:"active,omitempty"`
+	ChannelID *string                                       `json:"channel_id,omitempty" url:"channel_id,omitempty"`
+	ID        *string                                       `json:"id,omitempty" url:"id,omitempty"`
+	LatestRun *ScheduledtaskScheduledTaskRunStatus          `json:"latest_run,omitempty" url:"latest_run,omitempty"`
+	Name      *string                                       `json:"name,omitempty" url:"name,omitempty"`
+	NextDueAt *time.Time                                    `json:"next_due_at,omitempty" url:"next_due_at,omitempty"`
+	Prompt    *string                                       `json:"prompt,omitempty" url:"prompt,omitempty"`
+	Schedule  *ScheduledtaskScheduledTaskScheduleDefinition `json:"schedule,omitempty" url:"schedule,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetActive() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Active
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetChannelID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ChannelID
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ID
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetLatestRun() *ScheduledtaskScheduledTaskRunStatus {
+	if s == nil {
+		return nil
+	}
+	return s.LatestRun
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetNextDueAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.NextDueAt
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetPrompt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Prompt
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetSchedule() *ScheduledtaskScheduledTaskScheduleDefinition {
+	if s == nil {
+		return nil
+	}
+	return s.Schedule
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetActive sets the Active field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetActive(active *bool) {
+	s.Active = active
+	s.require(scheduledtaskScheduledTaskConfigurationFieldActive)
+}
+
+// SetChannelID sets the ChannelID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetChannelID(channelID *string) {
+	s.ChannelID = channelID
+	s.require(scheduledtaskScheduledTaskConfigurationFieldChannelID)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetID(id *string) {
+	s.ID = id
+	s.require(scheduledtaskScheduledTaskConfigurationFieldID)
+}
+
+// SetLatestRun sets the LatestRun field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetLatestRun(latestRun *ScheduledtaskScheduledTaskRunStatus) {
+	s.LatestRun = latestRun
+	s.require(scheduledtaskScheduledTaskConfigurationFieldLatestRun)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetName(name *string) {
+	s.Name = name
+	s.require(scheduledtaskScheduledTaskConfigurationFieldName)
+}
+
+// SetNextDueAt sets the NextDueAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetNextDueAt(nextDueAt *time.Time) {
+	s.NextDueAt = nextDueAt
+	s.require(scheduledtaskScheduledTaskConfigurationFieldNextDueAt)
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetPrompt(prompt *string) {
+	s.Prompt = prompt
+	s.require(scheduledtaskScheduledTaskConfigurationFieldPrompt)
+}
+
+// SetSchedule sets the Schedule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskConfiguration) SetSchedule(schedule *ScheduledtaskScheduledTaskScheduleDefinition) {
+	s.Schedule = schedule
+	s.require(scheduledtaskScheduledTaskConfigurationFieldSchedule)
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) UnmarshalJSON(data []byte) error {
+	type embed ScheduledtaskScheduledTaskConfiguration
+	var unmarshaler = struct {
+		embed
+		NextDueAt *internal.DateTime `json:"next_due_at,omitempty"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = ScheduledtaskScheduledTaskConfiguration(unmarshaler.embed)
+	s.NextDueAt = unmarshaler.NextDueAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) MarshalJSON() ([]byte, error) {
+	type embed ScheduledtaskScheduledTaskConfiguration
+	var marshaler = struct {
+		embed
+		NextDueAt *internal.DateTime `json:"next_due_at,omitempty"`
+	}{
+		embed:     embed(*s),
+		NextDueAt: internal.NewOptionalDateTime(s.NextDueAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ScheduledtaskScheduledTaskConfiguration) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	scheduledtaskScheduledTaskRunStatusFieldFailureCategory = big.NewInt(1 << 0)
+	scheduledtaskScheduledTaskRunStatusFieldID              = big.NewInt(1 << 1)
+	scheduledtaskScheduledTaskRunStatusFieldScheduledFor    = big.NewInt(1 << 2)
+	scheduledtaskScheduledTaskRunStatusFieldSlackTs         = big.NewInt(1 << 3)
+	scheduledtaskScheduledTaskRunStatusFieldState           = big.NewInt(1 << 4)
+)
+
+type ScheduledtaskScheduledTaskRunStatus struct {
+	FailureCategory *string    `json:"failure_category,omitempty" url:"failure_category,omitempty"`
+	ID              *string    `json:"id,omitempty" url:"id,omitempty"`
+	ScheduledFor    *time.Time `json:"scheduled_for,omitempty" url:"scheduled_for,omitempty"`
+	SlackTs         *string    `json:"slack_ts,omitempty" url:"slack_ts,omitempty"`
+	State           *string    `json:"state,omitempty" url:"state,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) GetFailureCategory() *string {
+	if s == nil {
+		return nil
+	}
+	return s.FailureCategory
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) GetID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ID
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) GetScheduledFor() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.ScheduledFor
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) GetSlackTs() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SlackTs
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) GetState() *string {
+	if s == nil {
+		return nil
+	}
+	return s.State
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetFailureCategory sets the FailureCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskRunStatus) SetFailureCategory(failureCategory *string) {
+	s.FailureCategory = failureCategory
+	s.require(scheduledtaskScheduledTaskRunStatusFieldFailureCategory)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskRunStatus) SetID(id *string) {
+	s.ID = id
+	s.require(scheduledtaskScheduledTaskRunStatusFieldID)
+}
+
+// SetScheduledFor sets the ScheduledFor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskRunStatus) SetScheduledFor(scheduledFor *time.Time) {
+	s.ScheduledFor = scheduledFor
+	s.require(scheduledtaskScheduledTaskRunStatusFieldScheduledFor)
+}
+
+// SetSlackTs sets the SlackTs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskRunStatus) SetSlackTs(slackTs *string) {
+	s.SlackTs = slackTs
+	s.require(scheduledtaskScheduledTaskRunStatusFieldSlackTs)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskRunStatus) SetState(state *string) {
+	s.State = state
+	s.require(scheduledtaskScheduledTaskRunStatusFieldState)
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) UnmarshalJSON(data []byte) error {
+	type embed ScheduledtaskScheduledTaskRunStatus
+	var unmarshaler = struct {
+		embed
+		ScheduledFor *internal.DateTime `json:"scheduled_for,omitempty"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = ScheduledtaskScheduledTaskRunStatus(unmarshaler.embed)
+	s.ScheduledFor = unmarshaler.ScheduledFor.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) MarshalJSON() ([]byte, error) {
+	type embed ScheduledtaskScheduledTaskRunStatus
+	var marshaler = struct {
+		embed
+		ScheduledFor *internal.DateTime `json:"scheduled_for,omitempty"`
+	}{
+		embed:        embed(*s),
+		ScheduledFor: internal.NewOptionalDateTime(s.ScheduledFor),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ScheduledtaskScheduledTaskRunStatus) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	scheduledtaskScheduledTaskScheduleDefinitionFieldDayOfMonth = big.NewInt(1 << 0)
+	scheduledtaskScheduledTaskScheduleDefinitionFieldDayOfWeek  = big.NewInt(1 << 1)
+	scheduledtaskScheduledTaskScheduleDefinitionFieldFrequency  = big.NewInt(1 << 2)
+	scheduledtaskScheduledTaskScheduleDefinitionFieldHour       = big.NewInt(1 << 3)
+	scheduledtaskScheduledTaskScheduleDefinitionFieldMinute     = big.NewInt(1 << 4)
+	scheduledtaskScheduledTaskScheduleDefinitionFieldMonth      = big.NewInt(1 << 5)
+	scheduledtaskScheduledTaskScheduleDefinitionFieldTimezone   = big.NewInt(1 << 6)
+)
+
+type ScheduledtaskScheduledTaskScheduleDefinition struct {
+	// Required for custom schedules
+	DayOfMonth *string `json:"day_of_month,omitempty" url:"day_of_month,omitempty"`
+	// Required for weekly (0 Sunday through 6 Saturday) and custom schedules
+	DayOfWeek *string `json:"day_of_week,omitempty" url:"day_of_week,omitempty"`
+	// Task schedule frequency
+	Frequency ScheduledtaskScheduledTaskScheduleDefinitionFrequency `json:"frequency" url:"frequency"`
+	// Required for daily, weekly, and custom schedules
+	Hour *string `json:"hour,omitempty" url:"hour,omitempty"`
+	// Required for all schedules; custom cron must select one minute per hour
+	Minute *string `json:"minute,omitempty" url:"minute,omitempty"`
+	// Required for custom schedules
+	Month *string `json:"month,omitempty" url:"month,omitempty"`
+	// IANA time zone for the schedule and report dates
+	Timezone string `json:"timezone" url:"timezone"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetDayOfMonth() *string {
+	if s == nil {
+		return nil
+	}
+	return s.DayOfMonth
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetDayOfWeek() *string {
+	if s == nil {
+		return nil
+	}
+	return s.DayOfWeek
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetFrequency() ScheduledtaskScheduledTaskScheduleDefinitionFrequency {
+	if s == nil {
+		return ""
+	}
+	return s.Frequency
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetHour() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Hour
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetMinute() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Minute
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetMonth() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Month
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetTimezone() string {
+	if s == nil {
+		return ""
+	}
+	return s.Timezone
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetDayOfMonth sets the DayOfMonth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetDayOfMonth(dayOfMonth *string) {
+	s.DayOfMonth = dayOfMonth
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldDayOfMonth)
+}
+
+// SetDayOfWeek sets the DayOfWeek field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetDayOfWeek(dayOfWeek *string) {
+	s.DayOfWeek = dayOfWeek
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldDayOfWeek)
+}
+
+// SetFrequency sets the Frequency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetFrequency(frequency ScheduledtaskScheduledTaskScheduleDefinitionFrequency) {
+	s.Frequency = frequency
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldFrequency)
+}
+
+// SetHour sets the Hour field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetHour(hour *string) {
+	s.Hour = hour
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldHour)
+}
+
+// SetMinute sets the Minute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetMinute(minute *string) {
+	s.Minute = minute
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldMinute)
+}
+
+// SetMonth sets the Month field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetMonth(month *string) {
+	s.Month = month
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldMonth)
+}
+
+// SetTimezone sets the Timezone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) SetTimezone(timezone string) {
+	s.Timezone = timezone
+	s.require(scheduledtaskScheduledTaskScheduleDefinitionFieldTimezone)
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) UnmarshalJSON(data []byte) error {
+	type unmarshaler ScheduledtaskScheduledTaskScheduleDefinition
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ScheduledtaskScheduledTaskScheduleDefinition(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) MarshalJSON() ([]byte, error) {
+	type embed ScheduledtaskScheduledTaskScheduleDefinition
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ScheduledtaskScheduledTaskScheduleDefinition) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Task schedule frequency
+type ScheduledtaskScheduledTaskScheduleDefinitionFrequency string
+
+const (
+	ScheduledtaskScheduledTaskScheduleDefinitionFrequencyHourly ScheduledtaskScheduledTaskScheduleDefinitionFrequency = "hourly"
+	ScheduledtaskScheduledTaskScheduleDefinitionFrequencyDaily  ScheduledtaskScheduledTaskScheduleDefinitionFrequency = "daily"
+	ScheduledtaskScheduledTaskScheduleDefinitionFrequencyWeekly ScheduledtaskScheduledTaskScheduleDefinitionFrequency = "weekly"
+	ScheduledtaskScheduledTaskScheduleDefinitionFrequencyCustom ScheduledtaskScheduledTaskScheduleDefinitionFrequency = "custom"
+)
+
+func NewScheduledtaskScheduledTaskScheduleDefinitionFrequencyFromString(s string) (ScheduledtaskScheduledTaskScheduleDefinitionFrequency, error) {
+	switch s {
+	case "hourly":
+		return ScheduledtaskScheduledTaskScheduleDefinitionFrequencyHourly, nil
+	case "daily":
+		return ScheduledtaskScheduledTaskScheduleDefinitionFrequencyDaily, nil
+	case "weekly":
+		return ScheduledtaskScheduledTaskScheduleDefinitionFrequencyWeekly, nil
+	case "custom":
+		return ScheduledtaskScheduledTaskScheduleDefinitionFrequencyCustom, nil
+	}
+	var t ScheduledtaskScheduledTaskScheduleDefinitionFrequency
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ScheduledtaskScheduledTaskScheduleDefinitionFrequency) Ptr() *ScheduledtaskScheduledTaskScheduleDefinitionFrequency {
+	return &s
 }

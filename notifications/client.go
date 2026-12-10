@@ -38,6 +38,150 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Returns the Slack error notification channel and its inheritance settings.
+//
+// `binding` and `effective_binding` contain the Organization-wide default channel.
+// `default_binding` is always null at this scope. With no channel selected, all
+// three bindings are null and `source` is `none`.
+//
+// The response includes the explicit channel, the Organization default available to
+// a sync, and the effective channel after inheritance. A sync's explicit channel
+// takes precedence even if its workspace disconnects. `effective_binding` describes
+// configuration, not delivery health. Names reflect the last channel selection.
+//
+// Reading saved settings and removing a channel work even when Slack is disabled.
+// Setting a channel requires Slack to be enabled for your Organization and
+// configured for your deployment. These settings leave email subscribers unchanged.
+//
+// Organization members can read saved settings without additional permissions.
+// Changing a sync's channel requires Edit permission on that sync. Changing the
+// global channel requires Edit permission on Organization settings.
+// Organization-scoped credentials are also supported.
+// Read-only API keys can read settings and discover workspace channels but cannot
+// change notification settings.
+//
+// Slack authorization and reconnection remain available in Organization settings
+// in the web application.
+//
+// Example:
+//
+//	client.Notifications.GetGlobalErrorSlackChannel(
+//	    context.TODO(),
+//	)
+func (c *Client) GetGlobalErrorSlackChannel(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*polytomic.SlackNotificationEnvelope, error) {
+	response, err := c.WithRawResponse.GetGlobalErrorSlackChannel(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Replaces the Slack error notification channel at this scope.
+//
+// Send both `installation_id` and `channel_id`. Polytomic validates the channel
+// before replacing the selection. Failed validation leaves the current channel
+// unchanged. Syncs without an explicit channel inherit this selection.
+//
+// A missing installation returns `404`; a disconnected installation returns `409`.
+// An ineligible channel returns `400`. Slack rate limits return `429` with a
+// `Retry-After` header, and an unavailable Slack connection returns `503`.
+//
+// The response includes the explicit channel, the Organization default available to
+// a sync, and the effective channel after inheritance. A sync's explicit channel
+// takes precedence even if its workspace disconnects. `effective_binding` describes
+// configuration, not delivery health. Names reflect the last channel selection.
+//
+// Reading saved settings and removing a channel work even when Slack is disabled.
+// Setting a channel requires Slack to be enabled for your Organization and
+// configured for your deployment. These settings leave email subscribers unchanged.
+//
+// Organization members can read saved settings without additional permissions.
+// Changing a sync's channel requires Edit permission on that sync. Changing the
+// global channel requires Edit permission on Organization settings.
+// Organization-scoped credentials are also supported.
+// Read-only API keys can read settings and discover workspace channels but cannot
+// change notification settings.
+//
+// Slack authorization and reconnection remain available in Organization settings
+// in the web application.
+//
+// Example:
+//
+//	request := &polytomic.SetSlackNotificationRequest{
+//	    ChannelID: "channel_id",
+//	    InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
+//	}
+//	client.Notifications.SetGlobalErrorSlackChannel(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) SetGlobalErrorSlackChannel(
+	ctx context.Context,
+	request *polytomic.SetSlackNotificationRequest,
+	opts ...option.IdempotentRequestOption,
+) (*polytomic.SlackNotificationEnvelope, error) {
+	response, err := c.WithRawResponse.SetGlobalErrorSlackChannel(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Removes the explicit Slack error notification channel at this scope.
+//
+// Removing the Organization default preserves explicit Model Sync and Bulk Sync
+// channels. Syncs that inherit the default have no effective channel after removal.
+// The response contains null bindings and `source: "none"`. Repeated removal has
+// the same effect.
+//
+// The response includes the explicit channel, the Organization default available to
+// a sync, and the effective channel after inheritance. A sync's explicit channel
+// takes precedence even if its workspace disconnects. `effective_binding` describes
+// configuration, not delivery health. Names reflect the last channel selection.
+//
+// Reading saved settings and removing a channel work even when Slack is disabled.
+// Setting a channel requires Slack to be enabled for your Organization and
+// configured for your deployment. These settings leave email subscribers unchanged.
+//
+// Organization members can read saved settings without additional permissions.
+// Changing a sync's channel requires Edit permission on that sync. Changing the
+// global channel requires Edit permission on Organization settings.
+// Organization-scoped credentials are also supported.
+// Read-only API keys can read settings and discover workspace channels but cannot
+// change notification settings.
+//
+// Slack authorization and reconnection remain available in Organization settings
+// in the web application.
+//
+// Example:
+//
+//	client.Notifications.DeleteGlobalErrorSlackChannel(
+//	    context.TODO(),
+//	)
+func (c *Client) DeleteGlobalErrorSlackChannel(
+	ctx context.Context,
+	opts ...option.IdempotentRequestOption,
+) (*polytomic.SlackNotificationEnvelope, error) {
+	response, err := c.WithRawResponse.DeleteGlobalErrorSlackChannel(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Returns the list of email addresses subscribed to global sync error notifications for the caller's organization.
 //
 // To update the subscriber list, use

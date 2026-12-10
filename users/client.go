@@ -42,6 +42,9 @@ func NewClient(options *core.RequestOptions) *Client {
 //
 // Returns user records including each user's ID, email, and assigned roles.
 //
+// A user API key can read user records in its own Organization without `query`
+// permission on users.
+//
 // Example:
 //
 //	client.Users.ListCurrentOrgUsers(
@@ -92,6 +95,9 @@ func (c *Client) CreateCurrentOrgUser(
 }
 
 // Returns a single user from the caller's current organization.
+//
+// A user API key can read user records in its own Organization without `query`
+// permission on users.
 //
 // Example:
 //

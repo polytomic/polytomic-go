@@ -849,11 +849,11 @@
       }
     },
     {
-      "id": "2e5de047-3d18-45e7-b6fd-a0ad2f46a736",
-      "name": "Run Query - default",
+      "id": "76ba97ab-cb92-486c-bafe-4a10a233ebfd",
+      "name": "List Custom Reports - default",
       "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/query",
-        "method": "POST",
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports",
+        "method": "GET",
         "headers": {
           "Authorization": {
             "matches": "Bearer .+"
@@ -863,21 +863,16 @@
           "connection_id": {
             "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
           }
-        },
-        "queryParameters": {
-          "query": {
-            "equalTo": "SELECT * FROM table"
-          }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"count\": 10,\n    \"error\": \"error\",\n    \"expires\": \"2021-01-01T00:00:00Z\",\n    \"fields\": [\n      \"name\",\n      \"age\"\n    ],\n    \"id\": \"43d893ef-322b-47da-badb-3cf10d13a556\",\n    \"results\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"status\": \"created\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"breakdowns\": [\n        \"breakdowns\"\n      ],\n      \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"created_by_type\": \"created_by_type\",\n      \"dataset\": \"dataset\",\n      \"fields\": [\n        \"fields\"\n      ],\n      \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"name\": \"name\",\n      \"schema_id\": \"custom_report_daily_clicks\",\n      \"time_field\": \"time_field\",\n      \"time_granularity\": \"time_granularity\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"updated_by_type\": \"updated_by_type\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "2e5de047-3d18-45e7-b6fd-a0ad2f46a736",
+      "uuid": "76ba97ab-cb92-486c-bafe-4a10a233ebfd",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -890,10 +885,46 @@
       }
     },
     {
-      "id": "94d089df-1a81-4944-88bc-c6cda6be7a9b",
-      "name": "Get Query Results - default",
+      "id": "61d1fa12-e262-445a-871f-5b58d72855dc",
+      "name": "Create Custom Report - default",
       "request": {
-        "urlPathTemplate": "/api/queries/{id}",
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"breakdowns\": [\n      \"breakdowns\"\n    ],\n    \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_at\": \"2024-01-15T09:30:00Z\",\n    \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_by_type\": \"created_by_type\",\n    \"dataset\": \"dataset\",\n    \"fields\": [\n      \"fields\"\n    ],\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"name\": \"name\",\n    \"schema_id\": \"custom_report_daily_clicks\",\n    \"time_field\": \"time_field\",\n    \"time_granularity\": \"time_granularity\",\n    \"updated_at\": \"2024-01-15T09:30:00Z\",\n    \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"updated_by_type\": \"updated_by_type\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "61d1fa12-e262-445a-871f-5b58d72855dc",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "aff11104-1032-4349-846b-1e76c0135160",
+      "name": "List Custom Report Datasets - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/datasets",
         "method": "GET",
         "headers": {
           "Authorization": {
@@ -901,24 +932,213 @@
           }
         },
         "pathParameters": {
-          "id": {
+          "connection_id": {
             "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        },
-        "queryParameters": {
-          "page": {
-            "equalTo": "page"
           }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"count\": 10,\n    \"error\": \"error\",\n    \"expires\": \"2021-01-01T00:00:00Z\",\n    \"fields\": [\n      \"name\",\n      \"age\"\n    ],\n    \"id\": \"43d893ef-322b-47da-badb-3cf10d13a556\",\n    \"results\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"status\": \"created\"\n  },\n  \"links\": {\n    \"next\": \"/api/queries/43d893ef-322b-47da-badb-3cf10d13a556?page=MQ%3D%3D\",\n    \"previous\": \"previous\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"default\": true,\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"requires_metric\": true,\n      \"time_options\": [\n        {}\n      ]\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "94d089df-1a81-4944-88bc-c6cda6be7a9b",
+      "uuid": "aff11104-1032-4349-846b-1e76c0135160",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "9ddb6322-9b02-4128-9427-9ec46098d960",
+      "name": "List Custom Report Fields - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/fields",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        },
+        "queryParameters": {
+          "dataset": {
+            "equalTo": "campaign"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"group\": \"group\",\n      \"id\": \"id\",\n      \"incompatible_with\": [\n        \"incompatible_with\"\n      ],\n      \"kind\": \"ATTRIBUTE\",\n      \"label\": \"label\",\n      \"type\": \"unknown\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9ddb6322-9b02-4128-9427-9ec46098d960",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c8563749-faae-4850-a56f-9a114a667028",
+      "name": "Validate Custom Report - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/validate",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"errors\": [\n      \"errors\"\n    ],\n    \"valid\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c8563749-faae-4850-a56f-9a114a667028",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "730cdf1b-ce97-4ad8-ae9c-5a67d6d501b2",
+      "name": "Get Custom Report - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/{report_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          },
+          "report_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"breakdowns\": [\n      \"breakdowns\"\n    ],\n    \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_at\": \"2024-01-15T09:30:00Z\",\n    \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_by_type\": \"created_by_type\",\n    \"dataset\": \"dataset\",\n    \"fields\": [\n      \"fields\"\n    ],\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"name\": \"name\",\n    \"schema_id\": \"custom_report_daily_clicks\",\n    \"time_field\": \"time_field\",\n    \"time_granularity\": \"time_granularity\",\n    \"updated_at\": \"2024-01-15T09:30:00Z\",\n    \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"updated_by_type\": \"updated_by_type\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "730cdf1b-ce97-4ad8-ae9c-5a67d6d501b2",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e1a26d2a-32a4-4e77-a681-07948de5ce93",
+      "name": "Update Custom Report - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/{report_id}",
+        "method": "PUT",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          },
+          "report_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"breakdowns\": [\n      \"breakdowns\"\n    ],\n    \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_at\": \"2024-01-15T09:30:00Z\",\n    \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_by_type\": \"created_by_type\",\n    \"dataset\": \"dataset\",\n    \"fields\": [\n      \"fields\"\n    ],\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"name\": \"name\",\n    \"schema_id\": \"custom_report_daily_clicks\",\n    \"time_field\": \"time_field\",\n    \"time_granularity\": \"time_granularity\",\n    \"updated_at\": \"2024-01-15T09:30:00Z\",\n    \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"updated_by_type\": \"updated_by_type\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e1a26d2a-32a4-4e77-a681-07948de5ce93",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "441b6c8b-369c-47ea-8d73-59688803f104",
+      "name": "Delete Custom Report - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/{report_id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          },
+          "report_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "441b6c8b-369c-47ea-8d73-59688803f104",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -1270,6 +1490,88 @@
         }
       },
       "uuid": "63134b1b-49b1-4e8c-b935-c07b4e35b54f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2e5de047-3d18-45e7-b6fd-a0ad2f46a736",
+      "name": "Run Query - default",
+      "request": {
+        "urlPathTemplate": "/api/connections/{connection_id}/query",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connection_id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        },
+        "queryParameters": {
+          "query": {
+            "equalTo": "SELECT * FROM table"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"count\": 10,\n    \"error\": \"error\",\n    \"expires\": \"2021-01-01T00:00:00Z\",\n    \"fields\": [\n      \"name\",\n      \"age\"\n    ],\n    \"id\": \"43d893ef-322b-47da-badb-3cf10d13a556\",\n    \"results\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"status\": \"created\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2e5de047-3d18-45e7-b6fd-a0ad2f46a736",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "94d089df-1a81-4944-88bc-c6cda6be7a9b",
+      "name": "Get Query Results - default",
+      "request": {
+        "urlPathTemplate": "/api/queries/{id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        },
+        "queryParameters": {
+          "page": {
+            "equalTo": "page"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"count\": 10,\n    \"error\": \"error\",\n    \"expires\": \"2021-01-01T00:00:00Z\",\n    \"fields\": [\n      \"name\",\n      \"age\"\n    ],\n    \"id\": \"43d893ef-322b-47da-badb-3cf10d13a556\",\n    \"results\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"status\": \"created\"\n  },\n  \"links\": {\n    \"next\": \"/api/queries/43d893ef-322b-47da-badb-3cf10d13a556?page=MQ%3D%3D\",\n    \"previous\": \"previous\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "94d089df-1a81-4944-88bc-c6cda6be7a9b",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -4620,6 +4922,114 @@
       }
     },
     {
+      "id": "2da44e7b-3a90-4c54-a148-00d719b88902",
+      "name": "Returns the Slack error notification channel and its inheritance settings. - default",
+      "request": {
+        "urlPathTemplate": "/api/bulk/syncs/{id}/error-handling/slack",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2da44e7b-3a90-4c54-a148-00d719b88902",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "75cd4781-8faa-43e4-9756-37469c9b0864",
+      "name": "Replaces the Slack error notification channel at this scope. - default",
+      "request": {
+        "urlPathTemplate": "/api/bulk/syncs/{id}/error-handling/slack",
+        "method": "PUT",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "75cd4781-8faa-43e4-9756-37469c9b0864",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "97324183-b120-43a2-9e1c-6674196192ce",
+      "name": "Removes the explicit Slack error notification channel at this scope. - default",
+      "request": {
+        "urlPathTemplate": "/api/bulk/syncs/{id}/error-handling/slack",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "97324183-b120-43a2-9e1c-6674196192ce",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "465f03ef-5028-45d1-a5b9-7b5527cfe918",
       "name": "Get Bulk Sync Schemas - default",
       "request": {
@@ -4986,114 +5396,6 @@
         }
       },
       "uuid": "38d77a16-dbf1-4f19-a24a-5a5ee8554d78",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "024adb7a-8f0d-4b48-b1b8-a12b8c0250d6",
-      "name": "Returns the Slack error notification channel and its inheritance settings. - default",
-      "request": {
-        "urlPathTemplate": "/api/bulk/syncs/{id}/error-handling/slack",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "024adb7a-8f0d-4b48-b1b8-a12b8c0250d6",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "34cb85a7-79e3-4af7-8637-d6ca4c9b3eb3",
-      "name": "Replaces the Slack error notification channel at this scope. - default",
-      "request": {
-        "urlPathTemplate": "/api/bulk/syncs/{id}/error-handling/slack",
-        "method": "PUT",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "34cb85a7-79e3-4af7-8637-d6ca4c9b3eb3",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "86dccb4d-3ee6-4b5c-860d-2b63a902a552",
-      "name": "Removes the explicit Slack error notification channel at this scope. - default",
-      "request": {
-        "urlPathTemplate": "/api/bulk/syncs/{id}/error-handling/slack",
-        "method": "DELETE",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "86dccb4d-3ee6-4b5c-860d-2b63a902a552",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -7700,6 +8002,114 @@
       }
     },
     {
+      "id": "dfadca62-bc53-444b-84a7-56d24ba49354",
+      "name": "Returns the Slack error notification channel and its inheritance settings. - default",
+      "request": {
+        "urlPathTemplate": "/api/syncs/{id}/error-handling/slack",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "dfadca62-bc53-444b-84a7-56d24ba49354",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a34e7600-3304-4772-a76f-b2dfca6a7ca0",
+      "name": "Replaces the Slack error notification channel at this scope. - default",
+      "request": {
+        "urlPathTemplate": "/api/syncs/{id}/error-handling/slack",
+        "method": "PUT",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a34e7600-3304-4772-a76f-b2dfca6a7ca0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f7092a34-cdaa-4a9e-87c2-4ef57d8a15a8",
+      "name": "Removes the explicit Slack error notification channel at this scope. - default",
+      "request": {
+        "urlPathTemplate": "/api/syncs/{id}/error-handling/slack",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f7092a34-cdaa-4a9e-87c2-4ef57d8a15a8",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "a650364f-3123-48b5-b4d8-d1385fa672c8",
       "name": "List Executions - default",
       "request": {
@@ -7986,114 +8396,6 @@
         }
       },
       "uuid": "2c64337a-48c1-414c-9c95-6fe91f3d2fdc",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "94f34891-f9a5-42bd-a5a7-91d489568b51",
-      "name": "Returns the Slack error notification channel and its inheritance settings. - default",
-      "request": {
-        "urlPathTemplate": "/api/syncs/{id}/error-handling/slack",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "94f34891-f9a5-42bd-a5a7-91d489568b51",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "7d01c9f6-c883-4942-bb66-5c2a9d947399",
-      "name": "Replaces the Slack error notification channel at this scope. - default",
-      "request": {
-        "urlPathTemplate": "/api/syncs/{id}/error-handling/slack",
-        "method": "PUT",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "7d01c9f6-c883-4942-bb66-5c2a9d947399",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "b0480576-a26c-4400-8552-66ea82854887",
-      "name": "Removes the explicit Slack error notification channel at this scope. - default",
-      "request": {
-        "urlPathTemplate": "/api/syncs/{id}/error-handling/slack",
-        "method": "DELETE",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"default_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"effective_binding\": {\n      \"channel_id\": \"channel_id\",\n      \"channel_name\": \"channel_name\",\n      \"installation_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"visibility\": \"public\",\n      \"workspace_name\": \"workspace_name\"\n    },\n    \"source\": \"sync\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "b0480576-a26c-4400-8552-66ea82854887",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -8436,308 +8738,6 @@
         }
       },
       "uuid": "e9620bce-fe8e-4358-8063-91bb23d0c1af",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "8fc5c582-e636-4ad0-870d-0d39ccfc84af",
-      "name": "List Custom Reports - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"breakdowns\": [\n        \"breakdowns\"\n      ],\n      \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"created_by_type\": \"created_by_type\",\n      \"dataset\": \"dataset\",\n      \"fields\": [\n        \"fields\"\n      ],\n      \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"name\": \"name\",\n      \"schema_id\": \"custom_report_daily_clicks\",\n      \"time_field\": \"time_field\",\n      \"time_granularity\": \"time_granularity\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n      \"updated_by_type\": \"updated_by_type\"\n    }\n  ]\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "8fc5c582-e636-4ad0-870d-0d39ccfc84af",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "1b9fb4f8-daa5-4ead-ba00-1a87d5084e3f",
-      "name": "Create Custom Report - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports",
-        "method": "POST",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"breakdowns\": [\n      \"breakdowns\"\n    ],\n    \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_at\": \"2024-01-15T09:30:00Z\",\n    \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_by_type\": \"created_by_type\",\n    \"dataset\": \"dataset\",\n    \"fields\": [\n      \"fields\"\n    ],\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"name\": \"name\",\n    \"schema_id\": \"custom_report_daily_clicks\",\n    \"time_field\": \"time_field\",\n    \"time_granularity\": \"time_granularity\",\n    \"updated_at\": \"2024-01-15T09:30:00Z\",\n    \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"updated_by_type\": \"updated_by_type\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "1b9fb4f8-daa5-4ead-ba00-1a87d5084e3f",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "ce0e6a90-d5af-4097-b5a1-4ce7a88bcc64",
-      "name": "List Custom Report Datasets - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/datasets",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"default\": true,\n      \"id\": \"id\",\n      \"label\": \"label\",\n      \"requires_metric\": true,\n      \"time_options\": [\n        {}\n      ]\n    }\n  ]\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "ce0e6a90-d5af-4097-b5a1-4ce7a88bcc64",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "a48041c9-844f-4dcb-a276-5f78f1cb58ea",
-      "name": "List Custom Report Fields - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/fields",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        },
-        "queryParameters": {
-          "dataset": {
-            "equalTo": "campaign"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"group\": \"group\",\n      \"id\": \"id\",\n      \"incompatible_with\": [\n        \"incompatible_with\"\n      ],\n      \"kind\": \"ATTRIBUTE\",\n      \"label\": \"label\",\n      \"type\": \"unknown\"\n    }\n  ]\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "a48041c9-844f-4dcb-a276-5f78f1cb58ea",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "30b37b49-0947-46cd-b7f9-96193e80b800",
-      "name": "Validate Custom Report - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/validate",
-        "method": "POST",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"errors\": [\n      \"errors\"\n    ],\n    \"valid\": true\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "30b37b49-0947-46cd-b7f9-96193e80b800",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "2c43a4d7-bf1c-4c43-b1b8-36eb20c514cf",
-      "name": "Get Custom Report - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/{report_id}",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          },
-          "report_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"breakdowns\": [\n      \"breakdowns\"\n    ],\n    \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_at\": \"2024-01-15T09:30:00Z\",\n    \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_by_type\": \"created_by_type\",\n    \"dataset\": \"dataset\",\n    \"fields\": [\n      \"fields\"\n    ],\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"name\": \"name\",\n    \"schema_id\": \"custom_report_daily_clicks\",\n    \"time_field\": \"time_field\",\n    \"time_granularity\": \"time_granularity\",\n    \"updated_at\": \"2024-01-15T09:30:00Z\",\n    \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"updated_by_type\": \"updated_by_type\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "2c43a4d7-bf1c-4c43-b1b8-36eb20c514cf",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "e8aa4811-5c05-447e-9a9f-197e34721840",
-      "name": "Update Custom Report - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/{report_id}",
-        "method": "PUT",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          },
-          "report_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"data\": {\n    \"breakdowns\": [\n      \"breakdowns\"\n    ],\n    \"connection_id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_at\": \"2024-01-15T09:30:00Z\",\n    \"created_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"created_by_type\": \"created_by_type\",\n    \"dataset\": \"dataset\",\n    \"fields\": [\n      \"fields\"\n    ],\n    \"id\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"name\": \"name\",\n    \"schema_id\": \"custom_report_daily_clicks\",\n    \"time_field\": \"time_field\",\n    \"time_granularity\": \"time_granularity\",\n    \"updated_at\": \"2024-01-15T09:30:00Z\",\n    \"updated_by\": \"248df4b7-aa70-47b8-a036-33ac447e668d\",\n    \"updated_by_type\": \"updated_by_type\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "e8aa4811-5c05-447e-9a9f-197e34721840",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "356945ae-5cd1-4747-8b23-0c582de4f098",
-      "name": "Delete Custom Report - default",
-      "request": {
-        "urlPathTemplate": "/api/connections/{connection_id}/custom-reports/{report_id}",
-        "method": "DELETE",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "connection_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          },
-          "report_id": {
-            "equalTo": "248df4b7-aa70-47b8-a036-33ac447e668d"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "\"\"",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "356945ae-5cd1-4747-8b23-0c582de4f098",
       "persistent": true,
       "priority": 3,
       "metadata": {

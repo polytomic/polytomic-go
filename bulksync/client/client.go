@@ -6,7 +6,7 @@ import (
 	context "context"
 
 	polytomic "github.com/polytomic/polytomic-go/v25"
-	client "github.com/polytomic/polytomic-go/v25/bulksync/errorhandling/client"
+	errorhandling "github.com/polytomic/polytomic-go/v25/bulksync/errorhandling"
 	executions "github.com/polytomic/polytomic-go/v25/bulksync/executions"
 	schedules "github.com/polytomic/polytomic-go/v25/bulksync/schedules"
 	schemas "github.com/polytomic/polytomic-go/v25/bulksync/schemas"
@@ -18,7 +18,7 @@ import (
 type Client struct {
 	WithRawResponse *RawClient
 	Executions      *executions.Client
-	ErrorHandling   *client.Client
+	ErrorHandling   *errorhandling.Client
 	Schemas         *schemas.Client
 	Schedules       *schedules.Client
 
@@ -34,7 +34,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 	return &Client{
 		Executions:      executions.NewClient(options),
-		ErrorHandling:   client.NewClient(options),
+		ErrorHandling:   errorhandling.NewClient(options),
 		Schemas:         schemas.NewClient(options),
 		Schedules:       schedules.NewClient(options),
 		WithRawResponse: NewRawClient(options),

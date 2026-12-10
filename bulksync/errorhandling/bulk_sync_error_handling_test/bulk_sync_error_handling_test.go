@@ -10,6 +10,7 @@ import (
 	os "os"
 	testing "testing"
 
+	polytomic "github.com/polytomic/polytomic-go/v25"
 	bulksync "github.com/polytomic/polytomic-go/v25/bulksync"
 	client "github.com/polytomic/polytomic-go/v25/client"
 	option "github.com/polytomic/polytomic-go/v25/option"
@@ -123,4 +124,78 @@ func TestBulkSyncErrorHandlingUpdateWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestBulkSyncErrorHandlingUpdateWithWireMock", "PUT", "/api/bulk/syncs/248df4b7-aa70-47b8-a036-33ac447e668d/error-handling", nil, 1)
+}
+
+func TestBulkSyncErrorHandlingGetSlackWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.BulkSync.ErrorHandling.GetSlack(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestBulkSyncErrorHandlingGetSlackWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestBulkSyncErrorHandlingGetSlackWithWireMock", "GET", "/api/bulk/syncs/248df4b7-aa70-47b8-a036-33ac447e668d/error-handling/slack", nil, 1)
+}
+
+func TestBulkSyncErrorHandlingSetSlackWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.SetSlackSyncNotificationRequest{
+		ChannelID:      "channel_id",
+		InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
+	}
+	_, invocationErr := client.BulkSync.ErrorHandling.SetSlack(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestBulkSyncErrorHandlingSetSlackWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestBulkSyncErrorHandlingSetSlackWithWireMock", "PUT", "/api/bulk/syncs/248df4b7-aa70-47b8-a036-33ac447e668d/error-handling/slack", nil, 1)
+}
+
+func TestBulkSyncErrorHandlingDeleteSlackWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.BulkSync.ErrorHandling.DeleteSlack(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestBulkSyncErrorHandlingDeleteSlackWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestBulkSyncErrorHandlingDeleteSlackWithWireMock", "DELETE", "/api/bulk/syncs/248df4b7-aa70-47b8-a036-33ac447e668d/error-handling/slack", nil, 1)
 }

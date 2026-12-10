@@ -34,8 +34,23 @@ var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
 			APIError: apiError,
 		}
 	},
+	401: func(apiError *core.APIError) error {
+		return &polytomic.UnauthorizedError{
+			APIError: apiError,
+		}
+	},
 	409: func(apiError *core.APIError) error {
 		return &polytomic.ConflictError{
+			APIError: apiError,
+		}
+	},
+	429: func(apiError *core.APIError) error {
+		return &polytomic.TooManyRequestsError{
+			APIError: apiError,
+		}
+	},
+	503: func(apiError *core.APIError) error {
+		return &polytomic.ServiceUnavailableError{
 			APIError: apiError,
 		}
 	},

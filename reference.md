@@ -2410,213 +2410,696 @@ client.Connections.GetUsage(
 </dl>
 </details>
 
-## QueryRunner
-<details><summary><code>client.QueryRunner.RunQuery(ConnectionID, request) -> *polytomic.RunQueryEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Submits a query for asynchronous execution against the connection.
-
-This endpoint returns immediately with a query task ID. It does not wait for
-the query to finish. Poll [`GET /api/queries/{id}`](../../../../api-reference/query-runner/get-query) until `status`
-reaches `done`, `failed`, or `unknown`. These statuses are terminal.
-
-A Harbor-bound scoped credential can submit freeform SQL only against its
-Harbor's backing connection, even if its profile allows other connections.
-Other credentials retain their existing connection access. Query results are
-stored temporarily and may expire; use the `expires` field from the result
-endpoint to understand how long they remain available.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &polytomic.RunQueryRequest{
-    Query: polytomic.String(
-        "SELECT * FROM table",
-    ),
-}
-client.QueryRunner.RunQuery(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Unique identifier of the connection to run the query against
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**query:** `*string` — The query to execute against the connection
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**polytomicHarborSession:** `*string` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**polytomicActivityRequestID:** `*string` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.QueryRunner.GetQuery(ID) -> *polytomic.QueryResultsEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Fetches the latest status for a submitted query and, once complete, returns fields and paginated results.
-
-This endpoint is the second step of the query-runner flow. First call
-[`POST /api/connections/{connection_id}/query`](../../../api-reference/query-runner/run-query),
-then poll this endpoint with the returned ID.
-
-Results may be paginated across multiple blobs. When that happens, use the
-opaque `links.next` and `links.previous` URLs exactly as returned. Do not try to
-construct the `page` token yourself.
-
-Non-finite numeric results use JSON strings: `"NaN"`, `"Infinity"`, and
-`"-Infinity"`. Finite numbers remain JSON numbers, and SQL NULL remains `null`.
-This also applies inside lists, structs, and maps. These strings are
-indistinguishable from literal text with the same spelling.
-
-If the query is still running, the response may include only status metadata.
-The terminal statuses are `done`, `failed`, and `unknown`. An `unknown` status
-means execution started, but its durable terminal result was lost or expired.
-Stop polling when you receive any terminal status.
-
-If the task is complete but the caller is not the same user that created it,
-the endpoint returns `404`.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &polytomic.QueryRunnerGetQueryRequest{
-    Page: polytomic.String(
-        "page",
-    ),
-}
-client.QueryRunner.GetQuery(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `*string` — Opaque pagination token returned in the links.next or links.previous URL of the previous response
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**polytomicHarborSession:** `*string` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**polytomicActivityRequestID:** `*string` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Schemas
+<details><summary><code>client.Schemas.ListCustomReports(ConnectionID) -> *polytomic.CustomReportListEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the custom reports defined on a connection.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Schemas.ListCustomReports(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.CreateCustomReport(ConnectionID, request) -> *polytomic.CustomReportEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom report and lists it as a schema on the connection.
+
+A saved report is listed as a schema on the connection, so a bulk sync selects
+it like any other schema. Its `schema_id` is derived from the report's name,
+such as `custom_report_daily_clicks` for "Daily clicks", and destinations name
+its table after it. The name must contain at least one ASCII letter or digit to
+derive the ID from. When another report on the connection already has that ID,
+the new report gets the first free numbered ID, such as
+`custom_report_daily_clicks_2`. The ID never changes afterwards, even when the
+report is renamed. The dataset cannot change either; create a new report to
+change it.
+
+To build a definition:
+
+1. Call [List datasets](../../../../api-reference/schemas/list-custom-report-datasets)
+   to choose a dataset and a time breakdown.
+2. Call [List fields](../../../../api-reference/schemas/list-custom-report-fields) for
+   that dataset to choose its fields and a time field.
+3. Optionally call [Validate](../../../../api-reference/schemas/validate-custom-report)
+   to check the definition before saving it.
+
+Until the connection's schemas have been listed for the first time the request
+returns `409`; retry shortly.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.CreateCustomReportRequest{
+    Fields: []string{
+        "segments.device",
+        "campaign.name",
+        "metrics.clicks",
+    },
+    Name: "Daily campaign clicks",
+}
+client.Schemas.CreateCustomReport(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dataset:** `*string` — Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `[]string` — IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `string` — Display name of the report
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeField:** `*string` — Field the report is windowed and keyed on. Omit for running totals.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeGranularity:** `*string` — Grain of the time field, such as day or hour, where the platform distinguishes one
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.ListCustomReportDatasets(ConnectionID) -> *polytomic.CustomReportDatasetListEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the datasets a custom report on the connection may be built on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Schemas.ListCustomReportDatasets(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.ListCustomReportFields(ConnectionID) -> *polytomic.CustomReportFieldListEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists a dataset's fields for building custom reports.
+
+A report lists every field it includes in `fields`. Each field's `kind` says
+how it shapes the report:
+
+- The report groups its rows by `SEGMENT` fields: it has one row per
+  combination of their values and the time bucket. A saved report lists them
+  as `breakdowns`.
+- `ATTRIBUTE` fields describe the dataset's entity, such as a campaign's name,
+  and `METRIC` fields are values the report aggregates. Both add columns.
+- A `TIME` field may be the report's `time_field`.
+
+`incompatible_with` is symmetric. A field cannot be chosen when any field
+already chosen lists it, so a client can work out which fields remain
+available without calling the API again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.SchemasListCustomReportFieldsRequest{
+    Dataset: "campaign",
+}
+client.Schemas.ListCustomReportFields(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dataset:** `string` — Dataset ID, as returned by the list datasets endpoint
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.ValidateCustomReport(ConnectionID, request) -> *polytomic.CustomReportValidationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Checks a custom report definition against the connection's platform without saving it.
+
+A definition the platform would reject returns `200` with `valid` set to
+`false` and the reasons in `errors`. Errors that are not about the definition,
+such as an unsupported connection, return the same status codes as
+[Create](../../../../../api-reference/schemas/create-custom-report).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.ValidateCustomReportRequest{
+    Fields: []string{
+        "segments.device",
+        "campaign.name",
+        "metrics.clicks",
+    },
+    Name: "Daily campaign clicks",
+}
+client.Schemas.ValidateCustomReport(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dataset:** `*string` — Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `[]string` — IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `string` — Display name of the report
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeField:** `*string` — Field the report is windowed and keyed on. Omit for running totals.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeGranularity:** `*string` — Grain of the time field, such as day or hour, where the platform distinguishes one
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.GetCustomReport(ConnectionID, ReportID) -> *polytomic.CustomReportEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one custom report on a connection.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Schemas.GetCustomReport(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reportID:** `string` — Unique identifier of the custom report
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.UpdateCustomReport(ConnectionID, ReportID, request) -> *polytomic.CustomReportEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces a custom report's name, fields, and time field.
+
+Send the whole definition; it replaces the saved one. Renaming a report keeps
+its `schema_id`. `dataset` must match the report's dataset or be omitted. The
+report's schema is refreshed after it is saved, so the next sync usually
+receives the new fields. If that refresh fails, the report is still saved and
+its schema is updated by the connection's next scheduled schema refresh.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.UpdateCustomReportRequest{
+    Fields: []string{
+        "segments.device",
+        "campaign.name",
+        "metrics.clicks",
+    },
+    Name: "Daily campaign clicks",
+}
+client.Schemas.UpdateCustomReport(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reportID:** `string` — Unique identifier of the custom report
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dataset:** `*string` — Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `[]string` — IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `string` — Display name of the report
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeField:** `*string` — Field the report is windowed and keyed on. Omit for running totals.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeGranularity:** `*string` — Grain of the time field, such as day or hour, where the platform distinguishes one
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Schemas.RemoveCustomReport(ConnectionID, ReportID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom report and removes its schema from the connection.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Schemas.RemoveCustomReport(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Connection that holds the custom reports
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reportID:** `string` — Unique identifier of the custom report
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Schemas.UpsertField(ConnectionID, SchemaID, request) -> error</code></summary>
 <dl>
 <dd>
@@ -3343,6 +3826,212 @@ client.Schemas.GetRecords(
 <dd>
 
 **schemaID:** `string` — Identifier of the schema within the connection
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## QueryRunner
+<details><summary><code>client.QueryRunner.RunQuery(ConnectionID, request) -> *polytomic.RunQueryEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Submits a query for asynchronous execution against the connection.
+
+This endpoint returns immediately with a query task ID. It does not wait for
+the query to finish. Poll [`GET /api/queries/{id}`](../../../../api-reference/query-runner/get-query) until `status`
+reaches `done`, `failed`, or `unknown`. These statuses are terminal.
+
+A Harbor-bound scoped credential can submit freeform SQL only against its
+Harbor's backing connection, even if its profile allows other connections.
+Other credentials retain their existing connection access. Query results are
+stored temporarily and may expire; use the `expires` field from the result
+endpoint to understand how long they remain available.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.RunQueryRequest{
+    Query: polytomic.String(
+        "SELECT * FROM table",
+    ),
+}
+client.QueryRunner.RunQuery(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectionID:** `string` — Unique identifier of the connection to run the query against
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `*string` — The query to execute against the connection
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**polytomicHarborSession:** `*string` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**polytomicActivityRequestID:** `*string` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.QueryRunner.GetQuery(ID) -> *polytomic.QueryResultsEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches the latest status for a submitted query and, once complete, returns fields and paginated results.
+
+This endpoint is the second step of the query-runner flow. First call
+[`POST /api/connections/{connection_id}/query`](../../../api-reference/query-runner/run-query),
+then poll this endpoint with the returned ID.
+
+Results may be paginated across multiple blobs. When that happens, use the
+opaque `links.next` and `links.previous` URLs exactly as returned. Do not try to
+construct the `page` token yourself.
+
+Non-finite numeric results use JSON strings: `"NaN"`, `"Infinity"`, and
+`"-Infinity"`. Finite numbers remain JSON numbers, and SQL NULL remains `null`.
+This also applies inside lists, structs, and maps. These strings are
+indistinguishable from literal text with the same spelling.
+
+If the query is still running, the response may include only status metadata.
+The terminal statuses are `done`, `failed`, and `unknown`. An `unknown` status
+means execution started, but its durable terminal result was lost or expired.
+Stop polling when you receive any terminal status.
+
+If the task is complete but the caller is not the same user that created it,
+the endpoint returns `404`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.QueryRunnerGetQueryRequest{
+    Page: polytomic.String(
+        "page",
+    ),
+}
+client.QueryRunner.GetQuery(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `*string` — Opaque pagination token returned in the links.next or links.previous URL of the previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**polytomicHarborSession:** `*string` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**polytomicActivityRequestID:** `*string` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -11218,6 +11907,263 @@ client.BulkSync.ErrorHandling.Update(
 </dl>
 </details>
 
+<details><summary><code>client.BulkSync.ErrorHandling.GetSlack(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the Slack error notification channel and its inheritance settings.
+
+With no explicit channel, the Bulk Sync inherits the Organization default.
+`source` is `sync`, `organization`, or `none` according to the effective selection.
+
+The response includes the explicit channel, the Organization default available to
+a sync, and the effective channel after inheritance. A sync's explicit channel
+takes precedence even if its workspace disconnects. `effective_binding` describes
+configuration, not delivery health. Names reflect the last channel selection.
+
+Reading saved settings and removing a channel work even when Slack is disabled.
+Setting a channel requires Slack to be enabled for your Organization and
+configured for your deployment. These settings leave email subscribers unchanged.
+
+Organization members can read saved settings without additional permissions.
+Changing a sync's channel requires Edit permission on that sync. Changing the
+global channel requires Edit permission on Organization settings.
+Organization-scoped credentials are also supported.
+Read-only API keys can read settings and discover workspace channels but cannot
+change notification settings.
+
+Slack authorization and reconnection remain available in Organization settings
+in the web application.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.BulkSync.ErrorHandling.GetSlack(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Sync ID
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BulkSync.ErrorHandling.SetSlack(ID, request) -> *polytomic.SlackNotificationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the Slack error notification channel at this scope.
+
+Send both `installation_id` and `channel_id` to select an explicit channel for
+this Bulk Sync. Polytomic validates the channel before replacing the selection.
+Failed validation leaves the current channel unchanged. The Organization default
+and other syncs are unchanged.
+
+A missing installation returns `404`; a disconnected installation returns `409`.
+An ineligible channel returns `400`. Slack rate limits return `429` with a
+`Retry-After` header, and an unavailable Slack connection returns `503`.
+
+The response includes the explicit channel, the Organization default available to
+a sync, and the effective channel after inheritance. A sync's explicit channel
+takes precedence even if its workspace disconnects. `effective_binding` describes
+configuration, not delivery health. Names reflect the last channel selection.
+
+Reading saved settings and removing a channel work even when Slack is disabled.
+Setting a channel requires Slack to be enabled for your Organization and
+configured for your deployment. These settings leave email subscribers unchanged.
+
+Organization members can read saved settings without additional permissions.
+Changing a sync's channel requires Edit permission on that sync. Changing the
+global channel requires Edit permission on Organization settings.
+Organization-scoped credentials are also supported.
+Read-only API keys can read settings and discover workspace channels but cannot
+change notification settings.
+
+Slack authorization and reconnection remain available in Organization settings
+in the web application.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.SetSlackSyncNotificationRequest{
+    ChannelID: "channel_id",
+    InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
+}
+client.BulkSync.ErrorHandling.SetSlack(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Sync ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `*polytomic.SetSlackSyncNotificationRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BulkSync.ErrorHandling.DeleteSlack(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes the explicit Slack error notification channel at this scope.
+
+The Bulk Sync returns to inheriting the Organization default. `binding` becomes
+null. If no default exists, `effective_binding` is null and `source` is `none`.
+Repeated removal has the same effect.
+
+The response includes the explicit channel, the Organization default available to
+a sync, and the effective channel after inheritance. A sync's explicit channel
+takes precedence even if its workspace disconnects. `effective_binding` describes
+configuration, not delivery health. Names reflect the last channel selection.
+
+Reading saved settings and removing a channel work even when Slack is disabled.
+Setting a channel requires Slack to be enabled for your Organization and
+configured for your deployment. These settings leave email subscribers unchanged.
+
+Organization members can read saved settings without additional permissions.
+Changing a sync's channel requires Edit permission on that sync. Changing the
+global channel requires Edit permission on Organization settings.
+Organization-scoped credentials are also supported.
+Read-only API keys can read settings and discover workspace channels but cannot
+change notification settings.
+
+Slack authorization and reconnection remain available in Organization settings
+in the web application.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.BulkSync.ErrorHandling.DeleteSlack(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Sync ID
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## BulkSync Schemas
 <details><summary><code>client.BulkSync.Schemas.List(ID) -> *polytomic.ListBulkSchemaEnvelope</code></summary>
 <dl>
@@ -12069,264 +13015,6 @@ client.BulkSync.Schedules.Delete(
 <dd>
 
 **scheduleID:** `string` — Unique identifier of the schedule to delete
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## BulkSync ErrorHandling Slack
-<details><summary><code>client.BulkSync.ErrorHandling.Slack.Get(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the Slack error notification channel and its inheritance settings.
-
-With no explicit channel, the Bulk Sync inherits the Organization default.
-`source` is `sync`, `organization`, or `none` according to the effective selection.
-
-The response includes the explicit channel, the Organization default available to
-a sync, and the effective channel after inheritance. A sync's explicit channel
-takes precedence even if its workspace disconnects. `effective_binding` describes
-configuration, not delivery health. Names reflect the last channel selection.
-
-Reading saved settings and removing a channel work even when Slack is disabled.
-Setting a channel requires Slack to be enabled for your Organization and
-configured for your deployment. These settings leave email subscribers unchanged.
-
-Organization members can read saved settings without additional permissions.
-Changing a sync's channel requires Edit permission on that sync. Changing the
-global channel requires Edit permission on Organization settings.
-Organization-scoped credentials are also supported.
-Read-only API keys can read settings and discover workspace channels but cannot
-change notification settings.
-
-Slack authorization and reconnection remain available in Organization settings
-in the web application.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.BulkSync.ErrorHandling.Slack.Get(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Sync ID
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.BulkSync.ErrorHandling.Slack.Set(ID, request) -> *polytomic.SlackNotificationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replaces the Slack error notification channel at this scope.
-
-Send both `installation_id` and `channel_id` to select an explicit channel for
-this Bulk Sync. Polytomic validates the channel before replacing the selection.
-Failed validation leaves the current channel unchanged. The Organization default
-and other syncs are unchanged.
-
-A missing installation returns `404`; a disconnected installation returns `409`.
-An ineligible channel returns `400`. Slack rate limits return `429` with a
-`Retry-After` header, and an unavailable Slack connection returns `503`.
-
-The response includes the explicit channel, the Organization default available to
-a sync, and the effective channel after inheritance. A sync's explicit channel
-takes precedence even if its workspace disconnects. `effective_binding` describes
-configuration, not delivery health. Names reflect the last channel selection.
-
-Reading saved settings and removing a channel work even when Slack is disabled.
-Setting a channel requires Slack to be enabled for your Organization and
-configured for your deployment. These settings leave email subscribers unchanged.
-
-Organization members can read saved settings without additional permissions.
-Changing a sync's channel requires Edit permission on that sync. Changing the
-global channel requires Edit permission on Organization settings.
-Organization-scoped credentials are also supported.
-Read-only API keys can read settings and discover workspace channels but cannot
-change notification settings.
-
-Slack authorization and reconnection remain available in Organization settings
-in the web application.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &polytomic.SetSlackSyncNotificationRequest{
-    ChannelID: "channel_id",
-    InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
-}
-client.BulkSync.ErrorHandling.Slack.Set(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Sync ID
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `*polytomic.SetSlackSyncNotificationRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.BulkSync.ErrorHandling.Slack.Delete(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Removes the explicit Slack error notification channel at this scope.
-
-The Bulk Sync returns to inheriting the Organization default. `binding` becomes
-null. If no default exists, `effective_binding` is null and `source` is `none`.
-Repeated removal has the same effect.
-
-The response includes the explicit channel, the Organization default available to
-a sync, and the effective channel after inheritance. A sync's explicit channel
-takes precedence even if its workspace disconnects. `effective_binding` describes
-configuration, not delivery health. Names reflect the last channel selection.
-
-Reading saved settings and removing a channel work even when Slack is disabled.
-Setting a channel requires Slack to be enabled for your Organization and
-configured for your deployment. These settings leave email subscribers unchanged.
-
-Organization members can read saved settings without additional permissions.
-Changing a sync's channel requires Edit permission on that sync. Changing the
-global channel requires Edit permission on Organization settings.
-Organization-scoped credentials are also supported.
-Read-only API keys can read settings and discover workspace channels but cannot
-change notification settings.
-
-Slack authorization and reconnection remain available in Organization settings
-in the web application.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.BulkSync.ErrorHandling.Slack.Delete(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Sync ID
     
 </dd>
 </dl>
@@ -18655,6 +19343,263 @@ client.ModelSync.ErrorHandling.Update(
 </dl>
 </details>
 
+<details><summary><code>client.ModelSync.ErrorHandling.GetSlack(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the Slack error notification channel and its inheritance settings.
+
+With no explicit channel, the Model Sync inherits the Organization default.
+`source` is `sync`, `organization`, or `none` according to the effective selection.
+
+The response includes the explicit channel, the Organization default available to
+a sync, and the effective channel after inheritance. A sync's explicit channel
+takes precedence even if its workspace disconnects. `effective_binding` describes
+configuration, not delivery health. Names reflect the last channel selection.
+
+Reading saved settings and removing a channel work even when Slack is disabled.
+Setting a channel requires Slack to be enabled for your Organization and
+configured for your deployment. These settings leave email subscribers unchanged.
+
+Organization members can read saved settings without additional permissions.
+Changing a sync's channel requires Edit permission on that sync. Changing the
+global channel requires Edit permission on Organization settings.
+Organization-scoped credentials are also supported.
+Read-only API keys can read settings and discover workspace channels but cannot
+change notification settings.
+
+Slack authorization and reconnection remain available in Organization settings
+in the web application.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.ModelSync.ErrorHandling.GetSlack(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Sync ID
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ModelSync.ErrorHandling.SetSlack(ID, request) -> *polytomic.SlackNotificationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the Slack error notification channel at this scope.
+
+Send both `installation_id` and `channel_id` to select an explicit channel for
+this Model Sync. Polytomic validates the channel before replacing the selection.
+Failed validation leaves the current channel unchanged. The Organization default
+and other syncs are unchanged.
+
+A missing installation returns `404`; a disconnected installation returns `409`.
+An ineligible channel returns `400`. Slack rate limits return `429` with a
+`Retry-After` header, and an unavailable Slack connection returns `503`.
+
+The response includes the explicit channel, the Organization default available to
+a sync, and the effective channel after inheritance. A sync's explicit channel
+takes precedence even if its workspace disconnects. `effective_binding` describes
+configuration, not delivery health. Names reflect the last channel selection.
+
+Reading saved settings and removing a channel work even when Slack is disabled.
+Setting a channel requires Slack to be enabled for your Organization and
+configured for your deployment. These settings leave email subscribers unchanged.
+
+Organization members can read saved settings without additional permissions.
+Changing a sync's channel requires Edit permission on that sync. Changing the
+global channel requires Edit permission on Organization settings.
+Organization-scoped credentials are also supported.
+Read-only API keys can read settings and discover workspace channels but cannot
+change notification settings.
+
+Slack authorization and reconnection remain available in Organization settings
+in the web application.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &polytomic.SetSlackSyncNotificationRequest{
+    ChannelID: "channel_id",
+    InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
+}
+client.ModelSync.ErrorHandling.SetSlack(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Sync ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `*polytomic.SetSlackSyncNotificationRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ModelSync.ErrorHandling.DeleteSlack(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes the explicit Slack error notification channel at this scope.
+
+The Model Sync returns to inheriting the Organization default. `binding` becomes
+null. If no default exists, `effective_binding` is null and `source` is `none`.
+Repeated removal has the same effect.
+
+The response includes the explicit channel, the Organization default available to
+a sync, and the effective channel after inheritance. A sync's explicit channel
+takes precedence even if its workspace disconnects. `effective_binding` describes
+configuration, not delivery health. Names reflect the last channel selection.
+
+Reading saved settings and removing a channel work even when Slack is disabled.
+Setting a channel requires Slack to be enabled for your Organization and
+configured for your deployment. These settings leave email subscribers unchanged.
+
+Organization members can read saved settings without additional permissions.
+Changing a sync's channel requires Edit permission on that sync. Changing the
+global channel requires Edit permission on Organization settings.
+Organization-scoped credentials are also supported.
+Read-only API keys can read settings and discover workspace channels but cannot
+change notification settings.
+
+Slack authorization and reconnection remain available in Organization settings
+in the web application.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.ModelSync.ErrorHandling.DeleteSlack(
+    context.TODO(),
+    "248df4b7-aa70-47b8-a036-33ac447e668d",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Sync ID
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## ModelSync Executions
 <details><summary><code>client.ModelSync.Executions.List(SyncID) -> *polytomic.ListExecutionResponseEnvelope</code></summary>
 <dl>
@@ -19312,264 +20257,6 @@ client.ModelSync.Executions.GetLogs(
 <dd>
 
 **filename:** `string` — Log file name
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## ModelSync ErrorHandling Slack
-<details><summary><code>client.ModelSync.ErrorHandling.Slack.Get(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the Slack error notification channel and its inheritance settings.
-
-With no explicit channel, the Model Sync inherits the Organization default.
-`source` is `sync`, `organization`, or `none` according to the effective selection.
-
-The response includes the explicit channel, the Organization default available to
-a sync, and the effective channel after inheritance. A sync's explicit channel
-takes precedence even if its workspace disconnects. `effective_binding` describes
-configuration, not delivery health. Names reflect the last channel selection.
-
-Reading saved settings and removing a channel work even when Slack is disabled.
-Setting a channel requires Slack to be enabled for your Organization and
-configured for your deployment. These settings leave email subscribers unchanged.
-
-Organization members can read saved settings without additional permissions.
-Changing a sync's channel requires Edit permission on that sync. Changing the
-global channel requires Edit permission on Organization settings.
-Organization-scoped credentials are also supported.
-Read-only API keys can read settings and discover workspace channels but cannot
-change notification settings.
-
-Slack authorization and reconnection remain available in Organization settings
-in the web application.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.ModelSync.ErrorHandling.Slack.Get(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Sync ID
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.ModelSync.ErrorHandling.Slack.Set(ID, request) -> *polytomic.SlackNotificationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replaces the Slack error notification channel at this scope.
-
-Send both `installation_id` and `channel_id` to select an explicit channel for
-this Model Sync. Polytomic validates the channel before replacing the selection.
-Failed validation leaves the current channel unchanged. The Organization default
-and other syncs are unchanged.
-
-A missing installation returns `404`; a disconnected installation returns `409`.
-An ineligible channel returns `400`. Slack rate limits return `429` with a
-`Retry-After` header, and an unavailable Slack connection returns `503`.
-
-The response includes the explicit channel, the Organization default available to
-a sync, and the effective channel after inheritance. A sync's explicit channel
-takes precedence even if its workspace disconnects. `effective_binding` describes
-configuration, not delivery health. Names reflect the last channel selection.
-
-Reading saved settings and removing a channel work even when Slack is disabled.
-Setting a channel requires Slack to be enabled for your Organization and
-configured for your deployment. These settings leave email subscribers unchanged.
-
-Organization members can read saved settings without additional permissions.
-Changing a sync's channel requires Edit permission on that sync. Changing the
-global channel requires Edit permission on Organization settings.
-Organization-scoped credentials are also supported.
-Read-only API keys can read settings and discover workspace channels but cannot
-change notification settings.
-
-Slack authorization and reconnection remain available in Organization settings
-in the web application.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &polytomic.SetSlackSyncNotificationRequest{
-    ChannelID: "channel_id",
-    InstallationID: "248df4b7-aa70-47b8-a036-33ac447e668d",
-}
-client.ModelSync.ErrorHandling.Slack.Set(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Sync ID
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `*polytomic.SetSlackSyncNotificationRequest` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.ModelSync.ErrorHandling.Slack.Delete(ID) -> *polytomic.SlackNotificationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Removes the explicit Slack error notification channel at this scope.
-
-The Model Sync returns to inheriting the Organization default. `binding` becomes
-null. If no default exists, `effective_binding` is null and `source` is `none`.
-Repeated removal has the same effect.
-
-The response includes the explicit channel, the Organization default available to
-a sync, and the effective channel after inheritance. A sync's explicit channel
-takes precedence even if its workspace disconnects. `effective_binding` describes
-configuration, not delivery health. Names reflect the last channel selection.
-
-Reading saved settings and removing a channel work even when Slack is disabled.
-Setting a channel requires Slack to be enabled for your Organization and
-configured for your deployment. These settings leave email subscribers unchanged.
-
-Organization members can read saved settings without additional permissions.
-Changing a sync's channel requires Edit permission on that sync. Changing the
-global channel requires Edit permission on Organization settings.
-Organization-scoped credentials are also supported.
-Read-only API keys can read settings and discover workspace channels but cannot
-change notification settings.
-
-Slack authorization and reconnection remain available in Organization settings
-in the web application.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.ModelSync.ErrorHandling.Slack.Delete(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — Sync ID
     
 </dd>
 </dl>
@@ -20255,696 +20942,6 @@ client.Permissions.Roles.Delete(
 <dd>
 
 **id:** `string` — Role ID
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Schemas CustomReports
-<details><summary><code>client.Schemas.CustomReports.List(ConnectionID) -> *polytomic.CustomReportListEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists the custom reports defined on a connection.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.Schemas.CustomReports.List(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.Create(ConnectionID, request) -> *polytomic.CustomReportEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a custom report and lists it as a schema on the connection.
-
-A saved report is listed as a schema on the connection, so a bulk sync selects
-it like any other schema. Its `schema_id` is derived from the report's name,
-such as `custom_report_daily_clicks` for "Daily clicks", and destinations name
-its table after it. The name must contain at least one ASCII letter or digit to
-derive the ID from. When another report on the connection already has that ID,
-the new report gets the first free numbered ID, such as
-`custom_report_daily_clicks_2`. The ID never changes afterwards, even when the
-report is renamed. The dataset cannot change either; create a new report to
-change it.
-
-To build a definition:
-
-1. Call [List datasets](../../../../api-reference/schemas/custom-reports/list-datasets)
-   to choose a dataset and a time breakdown.
-2. Call [List fields](../../../../api-reference/schemas/custom-reports/list-fields) for
-   that dataset to choose its fields and a time field.
-3. Optionally call [Validate](../../../../api-reference/schemas/custom-reports/validate)
-   to check the definition before saving it.
-
-Until the connection's schemas have been listed for the first time the request
-returns `409`; retry shortly.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &schemas.CreateCustomReportRequest{
-    Fields: []string{
-        "segments.device",
-        "campaign.name",
-        "metrics.clicks",
-    },
-    Name: "Daily campaign clicks",
-}
-client.Schemas.CustomReports.Create(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dataset:** `*string` — Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fields:** `[]string` — IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `string` — Display name of the report
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**timeField:** `*string` — Field the report is windowed and keyed on. Omit for running totals.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**timeGranularity:** `*string` — Grain of the time field, such as day or hour, where the platform distinguishes one
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.ListDatasets(ConnectionID) -> *polytomic.CustomReportDatasetListEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists the datasets a custom report on the connection may be built on.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.Schemas.CustomReports.ListDatasets(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.ListFields(ConnectionID) -> *polytomic.CustomReportFieldListEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists a dataset's fields for building custom reports.
-
-A report lists every field it includes in `fields`. Each field's `kind` says
-how it shapes the report:
-
-- The report groups its rows by `SEGMENT` fields: it has one row per
-  combination of their values and the time bucket. A saved report lists them
-  as `breakdowns`.
-- `ATTRIBUTE` fields describe the dataset's entity, such as a campaign's name,
-  and `METRIC` fields are values the report aggregates. Both add columns.
-- A `TIME` field may be the report's `time_field`.
-
-`incompatible_with` is symmetric. A field cannot be chosen when any field
-already chosen lists it, so a client can work out which fields remain
-available without calling the API again.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &schemas.CustomReportsListFieldsRequest{
-    Dataset: "campaign",
-}
-client.Schemas.CustomReports.ListFields(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dataset:** `string` — Dataset ID, as returned by the list datasets endpoint
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.Validate(ConnectionID, request) -> *polytomic.CustomReportValidationEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Checks a custom report definition against the connection's platform without saving it.
-
-A definition the platform would reject returns `200` with `valid` set to
-`false` and the reasons in `errors`. Errors that are not about the definition,
-such as an unsupported connection, return the same status codes as
-[Create](../../../../../api-reference/schemas/custom-reports/create).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &schemas.ValidateCustomReportRequest{
-    Fields: []string{
-        "segments.device",
-        "campaign.name",
-        "metrics.clicks",
-    },
-    Name: "Daily campaign clicks",
-}
-client.Schemas.CustomReports.Validate(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dataset:** `*string` — Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fields:** `[]string` — IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `string` — Display name of the report
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**timeField:** `*string` — Field the report is windowed and keyed on. Omit for running totals.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**timeGranularity:** `*string` — Grain of the time field, such as day or hour, where the platform distinguishes one
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.Get(ConnectionID, ReportID) -> *polytomic.CustomReportEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns one custom report on a connection.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.Schemas.CustomReports.Get(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**reportID:** `string` — Unique identifier of the custom report
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.Update(ConnectionID, ReportID, request) -> *polytomic.CustomReportEnvelope</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replaces a custom report's name, fields, and time field.
-
-Send the whole definition; it replaces the saved one. Renaming a report keeps
-its `schema_id`. `dataset` must match the report's dataset or be omitted. The
-report's schema is refreshed after it is saved, so the next sync usually
-receives the new fields. If that refresh fails, the report is still saved and
-its schema is updated by the connection's next scheduled schema refresh.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &schemas.UpdateCustomReportRequest{
-    Fields: []string{
-        "segments.device",
-        "campaign.name",
-        "metrics.clicks",
-    },
-    Name: "Daily campaign clicks",
-}
-client.Schemas.CustomReports.Update(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**reportID:** `string` — Unique identifier of the custom report
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dataset:** `*string` — Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fields:** `[]string` — IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `string` — Display name of the report
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**timeField:** `*string` — Field the report is windowed and keyed on. Omit for running totals.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**timeGranularity:** `*string` — Grain of the time field, such as day or hour, where the platform distinguishes one
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.Schemas.CustomReports.Remove(ConnectionID, ReportID) -> error</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes a custom report and removes its schema from the connection.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.Schemas.CustomReports.Remove(
-    context.TODO(),
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-    "248df4b7-aa70-47b8-a036-33ac447e668d",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**connectionID:** `string` — Connection that holds the custom reports
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**reportID:** `string` — Unique identifier of the custom report
     
 </dd>
 </dl>

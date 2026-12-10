@@ -22,7 +22,7 @@ import (
 	permissionsclient "github.com/polytomic/polytomic-go/v25/permissions/client"
 	queryrunner "github.com/polytomic/polytomic-go/v25/queryrunner"
 	recordviewlinks "github.com/polytomic/polytomic-go/v25/recordviewlinks"
-	schemasclient "github.com/polytomic/polytomic-go/v25/schemas/client"
+	schemas "github.com/polytomic/polytomic-go/v25/schemas"
 	temporarycredentials "github.com/polytomic/polytomic-go/v25/temporarycredentials"
 	users "github.com/polytomic/polytomic-go/v25/users"
 	webhooks "github.com/polytomic/polytomic-go/v25/webhooks"
@@ -31,8 +31,8 @@ import (
 type Client struct {
 	BulkSync             *client.Client
 	Connections          *connectionsclient.Client
+	Schemas              *schemas.Client
 	QueryRunner          *queryrunner.Client
-	Schemas              *schemasclient.Client
 	Models               *models.Client
 	ModelSync            *modelsyncclient.Client
 	Entities             *entities.Client
@@ -64,8 +64,8 @@ func NewClient(opts ...option.RequestOption) *Client {
 	return &Client{
 		BulkSync:             client.NewClient(options),
 		Connections:          connectionsclient.NewClient(options),
+		Schemas:              schemas.NewClient(options),
 		QueryRunner:          queryrunner.NewClient(options),
-		Schemas:              schemasclient.NewClient(options),
 		Models:               models.NewClient(options),
 		ModelSync:            modelsyncclient.NewClient(options),
 		Entities:             entities.NewClient(options),

@@ -77,6 +77,224 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
+func TestSchemasListCustomReportsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Schemas.ListCustomReports(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasListCustomReportsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasListCustomReportsWithWireMock", "GET", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports", nil, 1)
+}
+
+func TestSchemasCreateCustomReportWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.CreateCustomReportRequest{
+		Fields: []string{
+			"segments.device",
+			"campaign.name",
+			"metrics.clicks",
+		},
+		Name: "Daily campaign clicks",
+	}
+	_, invocationErr := client.Schemas.CreateCustomReport(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasCreateCustomReportWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasCreateCustomReportWithWireMock", "POST", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports", nil, 1)
+}
+
+func TestSchemasListCustomReportDatasetsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Schemas.ListCustomReportDatasets(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasListCustomReportDatasetsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasListCustomReportDatasetsWithWireMock", "GET", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports/datasets", nil, 1)
+}
+
+func TestSchemasListCustomReportFieldsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.SchemasListCustomReportFieldsRequest{
+		Dataset: "campaign",
+	}
+	_, invocationErr := client.Schemas.ListCustomReportFields(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasListCustomReportFieldsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasListCustomReportFieldsWithWireMock", "GET", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports/fields", map[string]interface{}{"dataset": "campaign"}, 1)
+}
+
+func TestSchemasValidateCustomReportWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.ValidateCustomReportRequest{
+		Fields: []string{
+			"segments.device",
+			"campaign.name",
+			"metrics.clicks",
+		},
+		Name: "Daily campaign clicks",
+	}
+	_, invocationErr := client.Schemas.ValidateCustomReport(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasValidateCustomReportWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasValidateCustomReportWithWireMock", "POST", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports/validate", nil, 1)
+}
+
+func TestSchemasGetCustomReportWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	_, invocationErr := client.Schemas.GetCustomReport(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasGetCustomReportWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasGetCustomReportWithWireMock", "GET", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports/248df4b7-aa70-47b8-a036-33ac447e668d", nil, 1)
+}
+
+func TestSchemasUpdateCustomReportWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &polytomic.UpdateCustomReportRequest{
+		Fields: []string{
+			"segments.device",
+			"campaign.name",
+			"metrics.clicks",
+		},
+		Name: "Daily campaign clicks",
+	}
+	_, invocationErr := client.Schemas.UpdateCustomReport(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasUpdateCustomReportWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasUpdateCustomReportWithWireMock", "PUT", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports/248df4b7-aa70-47b8-a036-33ac447e668d", nil, 1)
+}
+
+func TestSchemasRemoveCustomReportWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	invocationErr := client.Schemas.RemoveCustomReport(
+		context.TODO(),
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		"248df4b7-aa70-47b8-a036-33ac447e668d",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSchemasRemoveCustomReportWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSchemasRemoveCustomReportWithWireMock", "DELETE", "/api/connections/248df4b7-aa70-47b8-a036-33ac447e668d/custom-reports/248df4b7-aa70-47b8-a036-33ac447e668d", nil, 1)
+}
+
 func TestSchemasUpsertFieldWithWireMock(
 	t *testing.T,
 ) {
